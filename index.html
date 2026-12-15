@@ -296,6 +296,7 @@
   .quase{margin:.7rem 0 0; padding:.55rem .75rem; border-left:2px solid var(--ouro); font-family:var(--dado); font-size:.88rem; color:var(--giz); background:color-mix(in srgb, var(--ouro) 7%, transparent)}
   .bilhete[data-estado="nocaute"] .faixa{color:var(--c,var(--cor-ativa))}
   .outras-lojas{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.2rem 0 0}
+  .outras-lojas[hidden]{display:none}
   .outras-lojas a,.loja-extra{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; color:var(--ciano)}
   .medidor{display:flex; align-items:center; gap:.55rem; margin:.55rem 0 0; min-width:0}
   .medidor .rot{flex:none; font-family:var(--dado); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--fumaca)}
@@ -848,9 +849,21 @@
     return t;
   }
   function marcoColeta(){
-    const nums = CHAVES.map(k => Date.parse(isoColeta(P.itens[k])));
-    nums.push(Date.parse(P.coletado_em));
-    return Math.max.apply(null, nums.filter(n => !Number.isNaN(n)));
+    return CHAVES.map(k => {
+      const it = P.itens[k] || {};
+      return k + "=" + (it.preco == null ? "" : it.preco) + "@" + (it.coleta_iso || "");
+    }).join("|");
+  }
+  function coletaLegada(valor){
+    return typeof valor === "string" && valor.indexOf("=") < 0;
+  }
+  function relidoDesde(salvo){
+    const t = Date.parse(salvo);
+    if (Number.isNaN(t)) return false;
+    return CHAVES.some(k => {
+      const iso = P.itens[k] && P.itens[k].coleta_iso;
+      return iso && Date.parse(iso) > t;
+    });
   }
   function avisoSuspeito(it){
     if (!it || !it.suspeito) return "";
@@ -1329,15 +1342,17 @@
     const mesmoJogo = anterior.uso === usoAtual && reqsSalvos().join() === reqsAtivos.join();
     const c = criterios[anterior.uso];
     const marco = marcoColeta();
-    const antesMarco = typeof anterior.coleta === "number" ? anterior.coleta : Date.parse(anterior.coleta);
-    if (antesMarco === marco){
+    const legado = coletaLegada(anterior.coleta);
+    const igual = legado ? !relidoDesde(anterior.coleta) : anterior.coleta === marco;
+    if (igual){
       escreve("aberto", "Seu campeão continua valendo a pena?",
         "Round aberto: seu palpite de " + new Date(anterior.em).toLocaleDateString("pt-BR") + " foi " + aparelhos[anterior.campeao].curto +
         " em " + c.titulo + ", e a coleta no ar ainda é a de " + dia(P.coletado_em) + ". Nada mudou desde então.");
       return;
     }
     const agora = calcula(anterior.uso, reqsSalvos());
-    const partes = ["Palpite de " + dia(anterior.coleta) + " · " + c.titulo,
+    const quando = legado || typeof anterior.coleta === "number" ? dia(anterior.coleta) : dia(anterior.em);
+    const partes = ["Palpite de " + quando + " · " + c.titulo,
       "Antes: " + aparelhos[anterior.campeao].curto + (anterior.delta != null ? ", folga " + c.dist(anterior.delta).replace(/^[+−]/, "") : "")];
     let t;
     if (agora.campeao !== anterior.campeao){
