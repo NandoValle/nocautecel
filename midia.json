@@ -1,31 +1,90 @@
 {
-  "_leia": "abertura fica vazia até existir um clipe mudo de 6 a 10 s em MP4 e WebM, hospedado no site (não baixar do YouTube). aparelhos.youtube recebe só o ID de 11 caracteres de um vídeo oficial do fabricante, já conferido. Vazio esconde o bloco.",
+  "_leia": "abertura.largo é o 16:9 do desktop e abertura.estreito é o 9:16 do celular. clipe é ilustração por IA, com selo na tela. youtube continua sendo o vídeo oficial do fabricante, separado do clipe.",
   "abertura": {
-    "mp4": "",
-    "webm": "",
-    "poster": "",
-    "legenda": ""
+    "legenda": "Loop sem som de celulares genéricos, sem marca.",
+    "largo": {
+      "webm": "midia/hero-16x9.webm",
+      "mp4": "midia/hero-16x9.mp4",
+      "poster": "midia/hero-16x9.webp"
+    },
+    "estreito": {
+      "webm": "midia/hero-9x16.webm",
+      "mp4": "midia/hero-9x16.mp4",
+      "poster": "midia/hero-9x16.webp"
+    }
   },
   "aparelhos": {
     "edge": {
       "youtube": "BEESbo9P6_o",
       "titulo": "Unboxing Galaxy S25 Edge",
-      "canal": "Samsung"
+      "canal": "Samsung",
+      "clipe": {
+        "largo": {
+          "webm": "midia/s25edge-16x9.webm",
+          "mp4": "midia/s25edge-16x9.mp4",
+          "poster": "midia/s25edge-16x9.webp"
+        },
+        "estreito": {
+          "webm": "midia/s25edge-9x16.webm",
+          "mp4": "midia/s25edge-9x16.mp4",
+          "poster": "midia/s25edge-9x16.webp"
+        },
+        "selo": "ilustração IA"
+      }
     },
     "pura": {
       "youtube": "NtE5BpMGj68",
       "titulo": "HUAWEI Pura 80 Series - Grace of Glaze",
-      "canal": "Huawei Mobile"
+      "canal": "Huawei Mobile",
+      "clipe": {
+        "largo": {
+          "webm": "midia/pura80pro-16x9.webm",
+          "mp4": "midia/pura80pro-16x9.mp4",
+          "poster": "midia/pura80pro-16x9.webp"
+        },
+        "estreito": {
+          "webm": "midia/pura80pro-9x16.webm",
+          "mp4": "midia/pura80pro-9x16.mp4",
+          "poster": "midia/pura80pro-9x16.webp"
+        },
+        "selo": "ilustração IA"
+      }
     },
     "ultra": {
       "youtube": "2gYqEi8-am4",
       "titulo": "Introducing Galaxy S26 Ultra",
-      "canal": "Samsung"
+      "canal": "Samsung",
+      "clipe": {
+        "largo": {
+          "webm": "midia/s26ultra-16x9.webm",
+          "mp4": "midia/s26ultra-16x9.mp4",
+          "poster": "midia/s26ultra-16x9.webp"
+        },
+        "estreito": {
+          "webm": "midia/s26ultra-9x16.webm",
+          "mp4": "midia/s26ultra-9x16.mp4",
+          "poster": "midia/s26ultra-9x16.webp"
+        },
+        "selo": "ilustração IA"
+      }
     },
     "s26u1t": {
       "youtube": "2gYqEi8-am4",
       "titulo": "Introducing Galaxy S26 Ultra",
-      "canal": "Samsung"
+      "canal": "Samsung",
+      "clipe": {
+        "largo": {
+          "webm": "midia/s26ultra-16x9.webm",
+          "mp4": "midia/s26ultra-16x9.mp4",
+          "poster": "midia/s26ultra-16x9.webp"
+        },
+        "estreito": {
+          "webm": "midia/s26ultra-9x16.webm",
+          "mp4": "midia/s26ultra-9x16.mp4",
+          "poster": "midia/s26ultra-9x16.webp"
+        },
+        "selo": "ilustração IA"
+      }
     },
     "matext": {
       "youtube": "",

@@ -45,7 +45,16 @@
   p{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
   :focus-visible{outline:2px solid var(--scan); outline-offset:3px}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .moldura{max-width:1320px; min-width:0; margin:0 auto; padding:0 clamp(1rem,3vw,2rem)}
+  .moldura{max-width:1320px; min-width:0; margin:0 auto; padding:0 clamp(1rem,3vw,2rem); display:flex; flex-direction:column}
+  .moldura > .topo{order:1}
+  .moldura > .video-abertura{order:2}
+  .moldura > .slip{order:3}
+  .moldura > .palco{order:4}
+  .moldura > .instrumentos{order:5}
+  .moldura > #fita{order:6}
+  .moldura > #replay{order:7}
+  .moldura > #bilheteria{order:8}
+  .moldura > .laudo{order:9}
 
   /* ---------- Cabeçalho de laboratório ---------- */
   .topo{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto); align-items:center; gap:1rem 2rem; padding:1rem 0; border-bottom:var(--hairline) solid var(--corda)}
@@ -301,8 +310,15 @@
   .rodape a:hover,.rodape a:focus-visible{color:var(--ciano)}
   .autor{font-family:var(--dado); font-size:.8rem; color:var(--fumaca)}
   .autor a{color:var(--ciano)}
-  .video-aparelho,.video-abertura{margin:.7rem 0 0}
-  .video-abertura video,.video-aparelho iframe,.capa-video{display:block; width:100%; max-width:28rem; aspect-ratio:16/9; border:0; background:#0D1117}
+  .comissao{margin:.35rem 0 0; font-family:var(--dado); font-size:.75rem; color:var(--fumaca)}
+  .video-abertura,.video-aparelho{margin:.75rem 0 0}
+  .clipe,.video-abertura{position:relative}
+  .clipe video,.clipe img,.video-abertura video,.video-abertura img{width:100%; background:#07090D; object-fit:cover}
+  .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:block; aspect-ratio:16/9; max-height:220px}
+  .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:none; aspect-ratio:9/16; max-height:520px}
+  .selo-ia{position:absolute; z-index:2; left:.55rem; top:.55rem; background:#07090D; color:#00E5FF; border:1px solid #00E5FF; font-family:var(--dado); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:.35rem .55rem}
+  .yt-oficial{margin-top:.45rem}
+  .video-aparelho iframe,.capa-video{display:block; width:100%; max-width:28rem; aspect-ratio:16/9; border:0; background:#0D1117}
   .capa-video{position:relative; padding:0; cursor:pointer; color:#07090D}
   .capa-video img{width:100%; height:100%; object-fit:cover}
   .capa-video span{position:absolute; left:.6rem; bottom:.6rem; background:#00E5FF; color:#07090D; font-family:var(--dado); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; padding:.45rem .7rem; min-height:44px; display:inline-flex; align-items:center}
@@ -316,6 +332,15 @@
     .bilhete .frase{margin:.35rem 0 .5rem}
     .rola-dica{display:block}
     .topo .marca b{letter-spacing:.16em}
+    .moldura > .video-abertura{order:4}
+    .moldura > .palco{order:5}
+    .moldura > .instrumentos{order:6}
+    .moldura > #fita{order:7}
+    .moldura > #replay{order:8}
+    .moldura > #bilheteria{order:9}
+    .moldura > .laudo{order:10}
+    .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:none}
+    .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:block}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important; transition:none !important}
@@ -442,6 +467,7 @@
       <div class="pesagem-hora" id="coleta-stamp">ÚLTIMA COLETA 11.09.2026 14h45</div>
     </div>
   </header>
+  <figure class="video-abertura" id="video-abertura" hidden></figure>
 
   <section class="slip" id="palpite" aria-labelledby="t-palpite">
     <h2 id="t-palpite">Qual merece o seu dinheiro?</h2>
@@ -490,7 +516,6 @@
         <span class="trilho" aria-hidden="true"><i id="s-medidor-barra"></i></span>
         <span class="num" id="s-medidor-num"></span>
       </div>
-      <figure class="video-abertura" id="video-abertura" hidden></figure>
       <div class="video-aparelho" id="video-aparelho" hidden></div>
       <ul class="saldo" id="s-saldo">
         <li class="mais"><span class="rot">Leva também</span><span id="s-mais">—</span></li>
@@ -831,49 +856,82 @@
     if (!it || !it.suspeito) return "";
     return "Preço acima de um modelo mais novo da mesma marca. Confira o anúncio antes de comprar.";
   }
-  function montaAbertura(){
-    const fig = document.getElementById("video-abertura");
-    if (!fig) return;
-    const a = MIDIA.abertura || {};
-    const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!a.mp4 && !a.webm){ fig.hidden = true; fig.textContent = ""; return; }
-    fig.hidden = false;
-    fig.textContent = "";
+  const movimentoReduzido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ligaClipe(video){
+    if (!video || movimentoReduzido()) return;
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(es => {
+        es.forEach(e => {
+          const visivel = getComputedStyle(video).display !== "none";
+          if (e.isIntersecting && visivel){ video.preload = "metadata"; video.play().catch(() => {}); }
+          else video.pause();
+        });
+      }, {threshold:.35}).observe(video);
+    }
+  }
+  function criaVideo(arq, legenda, classe){
     const v = document.createElement("video");
-    v.poster = a.poster || "";
+    v.className = classe;
     v.muted = true;
     v.defaultMuted = true;
     v.loop = true;
     v.playsInline = true;
     v.setAttribute("playsinline", "");
     v.preload = "none";
-    v.setAttribute("aria-label", a.legenda || "Vídeo de abertura, sem som");
-    if (a.webm){ const s = document.createElement("source"); s.src = a.webm; s.type = "video/webm"; v.appendChild(s); }
-    if (a.mp4){ const s = document.createElement("source"); s.src = a.mp4; s.type = "video/mp4"; v.appendChild(s); }
-    fig.appendChild(v);
-    if (reduz) return;
-    if ("IntersectionObserver" in window){
-      new IntersectionObserver(es => {
-        es.forEach(e => { if (e.isIntersecting){ v.preload = "metadata"; v.play().catch(() => {}); } else v.pause(); });
-      }, {threshold:.4}).observe(v);
-    }
+    v.poster = arq.poster || "";
+    v.setAttribute("aria-label", legenda);
+    if (arq.webm){ const s = document.createElement("source"); s.src = arq.webm; s.type = "video/webm"; v.appendChild(s); }
+    if (arq.mp4){ const s = document.createElement("source"); s.src = arq.mp4; s.type = "video/mp4"; v.appendChild(s); }
+    ligaClipe(v);
+    return v;
   }
-  function montaVideoAparelho(k){
-    const box = document.getElementById("video-aparelho");
-    if (!box) return;
-    const m = (MIDIA.aparelhos && MIDIA.aparelhos[k]) || {};
+  function criaPoster(arq, legenda, classe){
+    const img = document.createElement("img");
+    img.className = classe;
+    img.src = arq.poster || "";
+    img.alt = legenda;
+    return img;
+  }
+  function parDeArquivos(spec){
+    if (!spec) return null;
+    if (spec.largo || spec.estreito) return spec;
+    if (spec.webm || spec.mp4) return {largo: spec, estreito: spec};
+    return null;
+  }
+  function montaPar(destino, spec, legenda, selo){
+    const par = parDeArquivos(spec);
+    if (!par || !(par.largo || par.estreito)) return false;
+    const reduz = movimentoReduzido();
+    if (par.largo) destino.appendChild(reduz ? criaPoster(par.largo, legenda, "clip-largo") : criaVideo(par.largo, legenda, "clip-largo"));
+    if (par.estreito) destino.appendChild(reduz ? criaPoster(par.estreito, legenda, "clip-estreito") : criaVideo(par.estreito, legenda, "clip-estreito"));
+    if (selo){
+      const marca = document.createElement("span");
+      marca.className = "selo-ia";
+      marca.textContent = "ilustração IA";
+      destino.appendChild(marca);
+    }
+    return true;
+  }
+  function montaAbertura(){
+    const fig = document.getElementById("video-abertura");
+    if (!fig) return;
+    const a = MIDIA.abertura || {};
+    fig.textContent = "";
+    fig.hidden = !montaPar(fig, a, a.legenda || "Loop sem som de celulares genéricos, sem marca.", false);
+  }
+  function botaoYoutube(box, m, k){
     const id = String(m.youtube || "").trim();
-    if (!/^[A-Za-z0-9_-]{11}$/.test(id)){ box.hidden = true; box.textContent = ""; return; }
-    box.hidden = false;
-    box.textContent = "";
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return false;
+    const yt = document.createElement("div");
+    yt.className = "yt-oficial";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "capa-video";
     const img = document.createElement("img");
-    img.src = fotoDe(k);
+    img.src = fotoDe(k) || "";
     img.alt = "Capa do vídeo oficial: " + (m.titulo || aparelhos[k].nome);
     const leg = document.createElement("span");
-    leg.textContent = "Assistir · " + (m.canal || "fabricante");
+    leg.textContent = "Vídeo oficial · " + (m.canal || "fabricante");
     btn.append(img, leg);
     btn.addEventListener("click", () => {
       const frame = document.createElement("iframe");
@@ -882,10 +940,29 @@
       frame.allowFullscreen = true;
       frame.setAttribute("allow", "fullscreen; picture-in-picture");
       frame.referrerPolicy = "strict-origin-when-cross-origin";
-      box.textContent = "";
-      box.appendChild(frame);
+      yt.textContent = "";
+      yt.appendChild(frame);
     });
-    box.appendChild(btn);
+    yt.appendChild(btn);
+    box.appendChild(yt);
+    return true;
+  }
+  function montaVideoAparelho(k){
+    const box = document.getElementById("video-aparelho");
+    if (!box) return;
+    const m = (MIDIA.aparelhos && MIDIA.aparelhos[k]) || {};
+    box.textContent = "";
+    let tem = false;
+    if (m.clipe){
+      const fig = document.createElement("figure");
+      fig.className = "clipe";
+      if (montaPar(fig, m.clipe, "Ilustração por IA do " + aparelhos[k].nome + ", sem som.", true)){
+        box.appendChild(fig);
+        tem = true;
+      }
+    }
+    if (botaoYoutube(box, m, k)) tem = true;
+    box.hidden = !tem;
   }
 
   // Cada critério: como ordenar, o que mostrar, a distância até o segundo e o limiar da ameaça.
