@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nocautecel — escolha 2 ou 3 celulares e veja quem leva o cinturão</title>
-<meta name="description" content="Compare 2 ou 3 celulares: pesagem em escala, ficha oficial de cada fabricante e preço coletado na Amazon, com data.">
+<meta name="description" content="Compare 2 ou 3 celulares para comprar no Brasil: ficha oficial, preço com data da coleta e link para a loja.">
+<link rel="canonical" href="https://nocautecel.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Nocautecel">
+<meta property="og:title" content="Nocautecel — compare 2 ou 3 celulares">
+<meta property="og:description" content="Compare 2 ou 3 celulares para comprar no Brasil: ficha oficial, preço com data da coleta e link para a loja.">
+<meta property="og:url" content="https://nocautecel.com/">
+<meta property="og:image" content="https://nocautecel.com/fotos/edge.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Archivo:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
@@ -17,35 +26,45 @@
     --s0:var(--edge); --s1:var(--pura); --s2:var(--ultra);   /* cor por posição na arena */
     --arena:#07090D; --lona:#0D1117; --lona-2:#131922;
     --corda:#222C3A; --corda-forte:#3A4A5E; --hairline:1px;
-    --scan:#7EC8E8; --incerteza:#8494A5;
+    --scan:#00E5FF; --ciano:#00E5FF; --incerteza:#8494A5;
     --giz:#E7EDF4; --giz-2:#B7C2CE; --fumaca:#8C98A6;
     --ouro:#D9B872;
     --raio:2px;
     --sai-rapido:cubic-bezier(.25,1,.5,1); --sai-longo:cubic-bezier(.16,1,.3,1);
-    --t-load:900ms; --t-criterio:220ms; --fora-op:.55;
+    --t-load:0ms; --t-criterio:200ms; --fora-op:.55;
     --cor-ativa:var(--edge);
     --metal-1:#E6D4A3; --metal-2:#C9B07A; --metal-3:#9C8250; --metal-borda:#6E5A33; --metal-tinta:#241C0E;
   }
   @media (prefers-reduced-motion:reduce){ :root{--t-load:1ms; --t-criterio:1ms} }
   .edge{--c:var(--edge)} .pura{--c:var(--pura)} .ultra{--c:var(--ultra)}
   *{box-sizing:border-box}
-  html{background:var(--arena)}
-  body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased;
+  html{background:var(--arena); overflow-x:clip}
+  body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip}
     background:radial-gradient(1100px 520px at 45% 78%, rgba(90,140,190,.10), transparent 70%), var(--arena)}
   a{color:inherit}
   p{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
   :focus-visible{outline:2px solid var(--scan); outline-offset:3px}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .moldura{max-width:1320px; margin:0 auto; padding:0 clamp(1rem,3vw,2rem)}
+  .moldura{max-width:1320px; min-width:0; margin:0 auto; padding:0 clamp(1rem,3vw,2rem); display:flex; flex-direction:column}
+  .moldura > .topo{order:1}
+  .moldura > .video-abertura{order:2}
+  .moldura > .slip{order:3}
+  .moldura > .palco{order:4}
+  .moldura > .instrumentos{order:5}
+  .moldura > #fita{order:6}
+  .moldura > #replay{order:7}
+  .moldura > #bilheteria{order:8}
+  .moldura > .laudo{order:9}
 
   /* ---------- Cabeçalho de laboratório ---------- */
-  .topo{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem 2rem; padding:1rem 0; border-bottom:var(--hairline) solid var(--corda)}
+  .topo{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto); align-items:center; gap:1rem 2rem; padding:1rem 0; border-bottom:var(--hairline) solid var(--corda)}
+  .topo>*{min-width:0}
   .marca{display:flex; align-items:center; gap:.85rem; text-decoration:none}
   .marca svg{width:44px; height:44px}
   .marca b{display:block; font-family:var(--texto); font-weight:500; font-size:1.35rem; letter-spacing:.32em; line-height:1}
   .marca b span{color:var(--scan)}
   .marca small{display:block; font-family:var(--dado); font-size:.7rem; letter-spacing:.2em; color:var(--fumaca); margin-top:.35rem}
-  .nav{display:flex; justify-content:center; gap:.25rem 1.5rem; flex-wrap:wrap}
+  .nav{display:flex; justify-content:center; gap:.25rem 1.5rem; flex-wrap:wrap; min-width:0}
   .nav a{font-family:var(--dado); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--giz-2); padding:.5rem 0; border-bottom:2px solid transparent}
   .nav a:hover{color:var(--giz)}
   .nav a[aria-current="page"]{color:var(--scan); border-bottom-color:var(--scan)}
@@ -67,9 +86,7 @@
   .mono{font-family:var(--dado)}
   .regua-linha{stroke:var(--corda-forte)}
   .regua-num{fill:var(--giz-2); font-family:var(--dado)}
-  .corpo{transform-box:fill-box; transform-origin:50% 100%; animation:sobe var(--t-load) var(--sai-longo) backwards; transition:opacity var(--t-criterio) var(--sai-rapido)}
-  .corpo.pura{animation-delay:90ms} .corpo.ultra{animation-delay:180ms}
-  @keyframes sobe{from{transform:scaleY(0)}}
+  .corpo{transform-box:fill-box; transform-origin:50% 100%}
   :root[data-foco="edge"] .corpo:not(.edge),
   :root[data-foco="pura"] .corpo:not(.pura),
   :root[data-foco="ultra"] .corpo:not(.ultra){opacity:var(--fora-op)}
@@ -88,8 +105,7 @@
   .tabela-cab{fill:var(--fumaca); font-family:var(--dado); letter-spacing:.08em}
   .tabela-v{fill:var(--giz-2); font-family:var(--dado)}
   .tabela-linha{stroke:var(--corda-forte)}
-  .leitura{transform:translateY(var(--leitura-y,-348px)); transition:transform var(--t-criterio) var(--sai-longo); animation:le var(--t-load) var(--sai-longo) 150ms backwards}
-  @keyframes le{from{transform:translateY(0)}}
+  .leitura{transform:translateY(var(--leitura-y,-348px))}
   .leitura line{stroke:var(--cor-ativa); stroke-width:1; filter:drop-shadow(0 0 5px var(--cor-ativa))}
 
   /* ---------- Faixa de instrumentos ---------- */
@@ -107,8 +123,9 @@
   .sec-topo{display:flex; justify-content:space-between; align-items:flex-end; gap:.75rem 2rem; flex-wrap:wrap; margin-bottom:1.1rem}
   h2{font-family:var(--poster); font-weight:800; letter-spacing:-.01em; text-transform:uppercase; font-size:clamp(2rem,4.5vw,3.2rem); line-height:.95; margin:0}
   .sec-topo p{margin:0; max-width:36rem; color:var(--giz-2)}
-  .comprar{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.1rem; border-radius:var(--raio); text-decoration:none; font-weight:600; color:var(--arena); background:var(--c, var(--cor-ativa)); white-space:nowrap; transition:filter .2s var(--sai-rapido), transform .12s var(--sai-rapido)}
-  .comprar:hover{filter:brightness(1.1)} .comprar:active{transform:scale(.98)}
+  .comprar{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.1rem; border-radius:var(--raio); text-decoration:none; font-weight:600; color:#07090D; background:#00E5FF; white-space:nowrap}
+  .comprar:hover,.comprar:focus-visible{filter:brightness(1.08)}
+  .comprar:active{transform:scale(.98)}
   .comprar .num{font-family:var(--dado); font-size:.875rem}
 
   /* ---------- Telemetria ---------- */
@@ -120,6 +137,10 @@
   .tl .rot small{display:block; color:var(--incerteza); font-family:var(--dado); font-size:.8125rem}
   .v{display:flex; flex-direction:column; gap:.3rem; min-width:0}
   .v .val{font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:.9375rem}
+  .val-linha{display:flex; align-items:center; gap:.45rem; min-width:0}
+  .val-linha .val{flex:none}
+  .trilho{flex:1; min-width:1.5rem; height:4px; background:var(--corda-forte); border-radius:2px}
+  .trilho i{display:block; height:100%; width:var(--p,0%); background:var(--c, var(--ciano)); border-radius:2px}
   .v .delta{font-family:var(--dado); font-size:.875rem; color:var(--fumaca)}
   .v .nota{font-family:var(--dado); font-size:.8125rem; color:var(--incerteza)}
   .v .barra{display:block; height:2px; width:var(--p,0%); background:var(--corda-forte); margin-top:.15rem}
@@ -136,7 +157,7 @@
   :root[data-foco="edge"] .ingresso.edge,:root[data-foco="pura"] .ingresso.pura,:root[data-foco="ultra"] .ingresso.ultra{opacity:1; background:color-mix(in srgb, var(--c) 7%, transparent); box-shadow:inset 0 0 0 var(--hairline) var(--c)}
   .ingresso h3{margin:0; font-family:var(--poster); font-weight:800; font-size:1.45rem; text-transform:uppercase; line-height:1; color:var(--c)}
   .ingresso .obs{margin:0; color:var(--fumaca); font-size:.9375rem}
-  .ingresso .preco{font-family:var(--poster); font-weight:900; font-size:2.2rem; line-height:1}
+  .ingresso .preco{font-family:var(--poster); font-weight:900; font-size:2.2rem; line-height:1; font-variant-numeric:tabular-nums}
   .ingresso .preco small{display:block; font-family:var(--dado); font-weight:400; font-size:.8125rem; color:var(--incerteza); margin-top:.3rem}
 
   /* ---------- Laudo ---------- */
@@ -184,12 +205,12 @@
     .laudo dt{border-bottom:0; padding-bottom:0}
   }
   @media (max-width:47.99rem){
-    .nav{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:1.1rem; -webkit-overflow-scrolling:touch}
-    .versoes{display:none}
-    .topo{padding:.7rem 0}
-    .selo .caixa{display:none}
+    .nav{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:1.1rem; max-width:100%; -webkit-overflow-scrolling:touch; mask-image:linear-gradient(to right, #000 calc(100% - 1.6rem), transparent)}
+    .topo{grid-template-columns:minmax(0,1fr); align-items:start; padding:.7rem 0}
+    .topo .nav{grid-column:auto; grid-row:auto}
     .selo{justify-items:start}
-    .selo .pesagem-hora{font-size:.75rem; letter-spacing:.08em; white-space:nowrap}
+    .selo .caixa{display:none}
+    .selo .pesagem-hora{font-size:.75rem; letter-spacing:.04em; white-space:normal}
   }
   @media (prefers-reduced-motion:reduce){ .corpo,.leitura,.placa.salta{animation:none} }
   /* ---------- Bilhete: o palpite acima da dobra ---------- */
@@ -199,13 +220,13 @@
   .chips{display:flex; gap:.5rem; overflow-x:auto; overflow-y:hidden; padding-bottom:.5rem; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
   .chips button{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.45rem; font:inherit; font-size:.9375rem; color:var(--giz-2); background:var(--lona); border:var(--hairline) solid var(--corda); border-radius:999px; padding:.55rem 1rem; cursor:pointer; white-space:nowrap; transition:color var(--t-criterio) var(--sai-rapido), border-color var(--t-criterio) var(--sai-rapido), background-color var(--t-criterio) var(--sai-rapido)}
   .chips button:hover{color:var(--giz); border-color:var(--corda-forte)}
-  .chips button[aria-pressed="true"]{color:var(--arena); background:var(--cor-ativa); border-color:var(--cor-ativa); font-weight:600}
+  .chips button[aria-pressed="true"]{color:#07090D; background:#00E5FF; border-color:#00E5FF; font-weight:600}
   .bilhete{margin-top:.9rem; padding:1.1rem 1.1rem 1.25rem; background:var(--lona); border:var(--hairline) solid var(--c,var(--cor-ativa)); border-radius:var(--raio); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c,var(--cor-ativa)) 22%, transparent)}
   .bilhete .faixa{margin:0 0 .5rem; display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:baseline; font-family:var(--dado); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro)}
   .bilhete .estado{color:var(--incerteza)}
   .bilhete .estado[data-t="ameacado"]{color:var(--ouro)}
   .bilhete .campeao{display:block; font-family:var(--poster); font-weight:900; font-size:clamp(2rem,8vw,3rem); line-height:.95; text-transform:uppercase; color:var(--c,var(--cor-ativa))}
-  .bilhete .linha{margin:.3rem 0 0; font-family:var(--dado); font-size:1rem; color:var(--giz)}
+  .bilhete .linha{margin:.3rem 0 0; font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:1rem; color:var(--giz)}
   .bilhete .frase{margin:.55rem 0 .9rem; color:var(--giz-2)}
   .bilhete .comprar{display:flex; width:100%}
   .mercado,.conta{margin:.8rem 0 0; font-family:var(--dado); font-size:.82rem; line-height:1.5; color:var(--incerteza)}
@@ -274,7 +295,57 @@
   .round[data-t="nocaute"]{border-left-color:var(--c,var(--cor-ativa)); color:var(--giz)}
   .quase{margin:.7rem 0 0; padding:.55rem .75rem; border-left:2px solid var(--ouro); font-family:var(--dado); font-size:.88rem; color:var(--giz); background:color-mix(in srgb, var(--ouro) 7%, transparent)}
   .bilhete[data-estado="nocaute"] .faixa{color:var(--c,var(--cor-ativa))}
-  .mini{margin:.9rem 0 0; font-family:var(--dado); font-size:.75rem; line-height:1.55; color:var(--fumaca)}
+  .outras-lojas{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.2rem 0 0}
+  .outras-lojas[hidden]{display:none}
+  .outras-lojas a,.loja-extra{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; color:var(--ciano)}
+  .medidor{display:flex; align-items:center; gap:.55rem; margin:.55rem 0 0; min-width:0}
+  .medidor .rot{flex:none; font-family:var(--dado); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--fumaca)}
+  .medidor .num{flex:none; font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--giz)}
+  .aviso-arena{margin:.7rem 0 0; padding:.55rem .7rem; border:1px solid var(--ouro); color:var(--giz); font-family:var(--dado); font-size:.82rem}
+  .preco-velho{margin:.45rem 0 0; font-family:var(--dado); font-size:.78rem; color:var(--ouro)}
+  .rola{overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch}
+  .rola-dica{display:none; margin:.35rem 0 .2rem; font-family:var(--dado); font-size:.75rem; letter-spacing:.04em; color:var(--fumaca)}
+  .laudo a{display:inline-flex; align-items:center; min-height:44px; padding:0 .15rem}
+  .rodape{display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin:.4rem 0 .8rem}
+  .rodape a{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--giz-2)}
+  .rodape a:hover,.rodape a:focus-visible{color:var(--ciano)}
+  .autor{font-family:var(--dado); font-size:.8rem; color:var(--fumaca)}
+  .autor a{color:var(--ciano)}
+  .comissao{margin:.35rem 0 0; font-family:var(--dado); font-size:.75rem; color:var(--fumaca)}
+  .video-abertura,.video-aparelho,.clipe{margin:.75rem 0 0}
+  .clipe,.video-abertura{position:relative}
+  .clipe video,.clipe img,.video-abertura video,.video-abertura img{width:100%; height:auto; background:#07090D; object-fit:contain}
+  .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:block; aspect-ratio:16/9}
+  .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:none; aspect-ratio:9/16}
+  .selo-ia{position:absolute; z-index:2; left:.55rem; top:.55rem; background:#07090D; color:#00E5FF; border:1px solid #00E5FF; font-family:var(--dado); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:.35rem .55rem}
+  .yt-oficial{margin-top:.45rem}
+  .video-aparelho iframe,.capa-video{display:block; width:100%; max-width:28rem; aspect-ratio:16/9; border:0; background:#0D1117}
+  .capa-video{position:relative; padding:0; cursor:pointer; color:#07090D}
+  .capa-video img{width:100%; height:100%; object-fit:cover}
+  .capa-video span{position:absolute; left:.6rem; bottom:.6rem; background:#00E5FF; color:#07090D; font-family:var(--dado); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; padding:.45rem .7rem; min-height:44px; display:inline-flex; align-items:center}
+  .palco,.palco-rolo{max-width:100%; min-width:0}
+  @media (max-width:760px){
+    .slip{padding:.55rem 0 .15rem}
+    .slip .sub{margin:.2rem 0 .45rem}
+    .exigencias{margin-top:.4rem}
+    .bilhete{margin-top:.55rem; padding:.75rem .8rem .85rem}
+    .round{margin:0 0 .4rem; padding:.35rem .55rem}
+    .bilhete .frase{margin:.35rem 0 .5rem}
+    .rola-dica{display:block}
+    .topo .marca b{letter-spacing:.16em}
+    .moldura > .video-abertura{order:4}
+    .moldura > .palco{order:5}
+    .moldura > .instrumentos{order:6}
+    .moldura > #fita{order:7}
+    .moldura > #replay{order:8}
+    .moldura > #bilheteria{order:9}
+    .moldura > .laudo{order:10}
+    .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:none}
+    .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+  }
 
   /* ---------- Luz da arena: a cor do campeão acende o palco ---------- */
   .bilhete{background:linear-gradient(180deg, color-mix(in srgb, var(--c,var(--cor-ativa)) 9%, var(--lona)) 0, var(--lona) 55%);
@@ -304,8 +375,7 @@
   /* ---------- Resumo do campeão, sempre à mão no celular ---------- */
   .resumo{position:fixed; inset:auto 0 0 0; z-index:30; display:none; align-items:center; gap:.75rem;
     padding:.55rem clamp(.75rem,3vw,1rem); padding-bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
-    background:color-mix(in srgb, var(--arena) 92%, transparent); backdrop-filter:blur(8px);
-    border-top:1px solid var(--c,var(--cor-ativa)); transform:translateY(115%); transition:transform .24s var(--sai-longo)}
+    background:#0D1117; border-top:1px solid #00E5FF; transform:translateY(110%); transition:transform .2s var(--sai-rapido)}
   .resumo.vem{transform:none}
   .resumo .quem{flex:1; min-width:0}
   .resumo b{display:block; font-family:var(--poster); font-weight:800; font-size:1.15rem; line-height:1.05; text-transform:uppercase; color:var(--c,var(--cor-ativa)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -398,10 +468,13 @@
       <div class="pesagem-hora" id="coleta-stamp">ÚLTIMA COLETA 11.09.2026 14h45</div>
     </div>
   </header>
+  <figure class="video-abertura" id="video-abertura" hidden></figure>
 
   <section class="slip" id="palpite" aria-labelledby="t-palpite">
     <h2 id="t-palpite">Qual merece o seu dinheiro?</h2>
     <p class="sub">Escolha o que importa. Veja quem leva o cinturão.</p>
+    <p class="aviso-arena" id="arena-aviso" hidden></p>
+    <p class="preco-velho" id="preco-velho" hidden></p>
     <details class="escolha" id="escolha">
       <summary><b>Na arena</b><span id="escolha-resumo">S25 Edge × Pura 80 Pro × S26 Ultra</span></summary>
       <p class="aviso-sel" id="escolha-aviso" hidden></p>
@@ -414,6 +487,7 @@
       <button type="button" data-uso="bateria" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15v9H3zM18 11h3v3h-3zM6 11v3"/></svg>Capacidade da bateria</button>
       <button type="button" data-uso="anos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Durar anos</button>
     </div>
+    <p class="rola-dica">Deslize para o lado para ver todos os critérios.</p>
 
     <div class="exigencias">
       <span class="rot" id="rot-exig">Indispensável para mim</span>
@@ -425,7 +499,6 @@
     </div>
 
     <div class="bilhete" id="bilhete" aria-live="polite">
-      <p class="round" id="s-round"></p>
       <p class="faixa"><span id="s-titulo">Cinturão · gastar menos</span><span class="estado" id="s-estado"></span></p>
       <div class="topo-cartao">
         <img class="foto" id="s-foto" src="fotos/edge.webp" width="495" height="660" alt="Traseira do Galaxy S25 Edge, em foto de loja." decoding="async" fetchpriority="high">
@@ -435,8 +508,16 @@
         </div>
       </div>
       <p class="frase" id="s-frase"></p>
-      <!-- AFILIADO: href montado no script a partir de pesagem.json + TAG_AMAZON. -->
       <a class="comprar" id="s-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K" target="_blank" rel="noopener sponsored nofollow">Ver na Amazon <span class="num" id="s-preco">R$ 3.799,05</span></a>
+      <p class="comissao" id="s-comissao" hidden>(link de afiliado: ganhamos comissão)</p>
+      <p class="outras-lojas" id="s-lojas" hidden></p>
+      <p class="round" id="s-round"></p>
+      <div class="medidor" id="s-medidor">
+        <span class="rot" id="s-medidor-rot">Critério</span>
+        <span class="trilho" aria-hidden="true"><i id="s-medidor-barra"></i></span>
+        <span class="num" id="s-medidor-num"></span>
+      </div>
+      <div class="video-aparelho" id="video-aparelho" hidden></div>
       <ul class="saldo" id="s-saldo">
         <li class="mais"><span class="rot">Leva também</span><span id="s-mais">—</span></li>
         <li class="menos"><span class="rot">Abre mão de</span><span id="s-menos">—</span></li>
@@ -452,7 +533,7 @@
         <summary>De onde vem o preço · afiliação</summary>
         <p class="mercado" id="s-mercado"></p>
         <p class="mercado" id="s-proxima"></p>
-        <p class="mini">Coleta na Amazon em 11/09/2026 14h45, CEP padrão de São Paulo. Os preços e a disponibilidade valem para a data e a hora indicadas e podem mudar: confira vendedor, condição e capacidade antes de pagar. Comprar pelos links não custa nada a mais para você.<span id="s-demo"> Nesta demonstração os links ainda não têm o ID de Associado, então não rastreiam comissão.</span></p>
+        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Nesta demonstração os links ainda não são os links curtos de afiliado, então não rastreiam comissão.</span></p>
       </details>
     </div>
 
@@ -518,7 +599,7 @@
     </p>
   </div>
 
-  <div class="instrumentos" role="list">
+    <div class="instrumentos" role="list">
     <div class="inst" role="listitem">
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 4h14l8 8v24H10Z"/><path d="M24 4v8h8M15 20h12M15 25h12M15 30h8"/></svg>
       <div><b>Fonte: fichas oficiais</b><span>fabricante de cada aparelho · acesso 11 e 12/09/2026</span></div>
@@ -529,7 +610,7 @@
     </div>
     <div class="inst" role="listitem">
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10"/></svg>
-      <div><b>Preço do dia</b><span>Amazon · data da coleta em cada aparelho</span></div>
+      <div><b id="rot-preco">Coleta 11/09/2026, 14h45</b><span id="rot-preco-sub">Amazon · confira a data de cada aparelho</span></div>
     </div>
     <div class="lema"><p>Precisão não é opinião. É fonte. <span aria-hidden="true">✦</span></p></div>
   </div>
@@ -538,9 +619,10 @@
   <section id="fita" aria-labelledby="t-fita">
     <div class="sec-topo">
       <h2 id="t-fita">A fita métrica</h2>
-      <p>O que o fabricante declara. Em cada linha, o melhor aparece na cor dele; os outros mostram a distância até o melhor. Barra = mesma escala dentro da linha.</p>
+      <p>O que o fabricante declara. Em cada linha, o melhor aparece na cor dele; os outros mostram a distância até o melhor. A barra segue o valor, na mesma escala da linha.</p>
     </div>
-    <div class="telemetria" id="fita-tabela" role="table" aria-label="Ficha oficial comparada"></div>
+    <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
+    <div class="telemetria rola" id="fita-tabela" role="table" aria-label="Ficha oficial comparada"></div>
   </section>
 
   <section id="replay" aria-labelledby="t-replay">
@@ -548,15 +630,17 @@
       <h2 id="t-replay">O que a ficha não mostra</h2>
       <p>O que não é tamanho nem preço. "Sem dado" = não consta na ficha oficial ou não foi conferido.</p>
     </div>
-    <div class="telemetria" id="replay-tabela" role="table" aria-label="Fatos fora da ficha"></div>
+    <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
+    <div class="telemetria rola" id="replay-tabela" role="table" aria-label="Fatos fora da ficha"></div>
   </section>
 
   <section id="bilheteria" aria-labelledby="t-bilheteria">
     <div class="sec-topo">
       <h2 id="t-bilheteria">Bilheteria</h2>
-      <p>O preço aceso é o do seu critério. Preço muda todo dia: confira na loja antes de pagar.</p>
+      <p>O preço aceso é o do seu critério. A data ao lado é a da coleta: confira na loja antes de pagar.</p>
     </div>
-    <div class="bilheteria" id="bilheteria-lista"></div>
+    <p class="rola-dica">Deslize para o lado para ver os preços.</p>
+    <div class="bilheteria rola" id="bilheteria-lista"></div>
   </section>
 
   <footer class="laudo" id="laudo" aria-labelledby="t-laudo">
@@ -565,8 +649,8 @@
       <summary>Método, escala, preço, bateria, fontes e fotos</summary>
     <dl>
       <dt>Método</dt><dd>Comparação das fichas oficiais de cada fabricante, sem medição em bancada. Não somos laboratório acreditado. A régua desenha as medidas declaradas, na mesma escala para todos os aparelhos da arena; dobráveis aparecem dobrados.</dd>
-      <dt>Escala</dt><dd>1 mm = 2,2 unidades do desenho; zero da régua no chão da plataforma. O tamanho de cada corpo vem das medidas declaradas. S25 Edge, Pura 80 Pro e S26 Ultra têm a textura de uma foto recortada rente ao aparelho; os demais aparecem só em contorno.</dd>
-      <dt>Preço</dt><dd>Amazon.com.br, CEP padrão de São Paulo. S25 Edge, Pura 80 Pro e S26 Ultra 256 GB: coleta de 11/09/2026 às 14h45, reconferida na página de cada produto em 12/09/2026. Os demais: preço lido na página de busca em 12/09/2026 à noite, com vendedor e condição não conferidos. Quatro deles aparecem marcados como preço suspeito — anunciados acima de um modelo mais novo e mais completo da mesma marca.</dd>
+      <dt>Escala</dt><dd>1 mm = 2,2 unidades do desenho; zero da régua no chão da plataforma. O tamanho de cada corpo vem das medidas declaradas. Quando há foto do aparelho, ela preenche o corpo; sem foto, fica só o contorno.</dd>
+      <dt>Preço</dt><dd id="laudo-preco">Cada preço mostra a data da coleta. Em 15/12/2026 a Amazon bloqueou a leitura automática, então os preços da Amazon continuam os de 11/09/2026 14h45 e de 12/09/2026 à noite. O Motorola Signature 512 GB foi lido na loja oficial em 15/12/2026 às 14h28. Treze anúncios seguem marcados: o preço estava acima de um modelo mais novo da mesma marca.</dd>
       <dt>Bateria</dt><dd>O critério chama-se <b>capacidade da bateria</b> porque compara mAh declarados, não autonomia: mAh não é hora de tela. Há fabricantes que informam capacidade típica e outros nominal, que são medidas diferentes. A Apple não declara mAh, só horas de vídeo — por isso iPhone aparece "sem mAh declarado" nesse critério, em vez de uma estimativa. "Autonomia" fica reservada a teste comparável, e o único conferido é o do Tom's Guide com o S25 Edge.</dd>
       <dt>Fontes</dt><dd id="laudo-fontes"></dd>
       <dt>Fotos</dt><dd id="laudo-fotos"></dd>
@@ -576,9 +660,15 @@
     </details>
     <div class="laudo-acoes">
       <button type="button" class="baixar" id="baixar">Baixar a pesagem (.txt)</button>
-      <span class="aviso" id="aviso-demo">Demo: links ainda sem o ID de Associado</span>
-      <span class="versoes" aria-label="Versões do design">Versão <a href="./" aria-current="page">A</a><a href="b/">B</a><a href="c/">C</a></span>
+      <span class="aviso" id="aviso-demo">Demo: links ainda sem o link curto de afiliado</span>
     </div>
+    <nav class="rodape" aria-label="Institucional">
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="divulgacao.html">Divulgação de afiliado</a>
+    </nav>
+    <p class="autor">Feito por Fernando Vale · <a href="mailto:fernando@hermesia.ia.br">fernando@hermesia.ia.br</a></p>
     <p class="fecho" id="fecho-afiliado">Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Comprar pelos links desta página não custa nada a mais para você. Os preços e a disponibilidade valem para a data e a hora indicadas em cada coleta e podem mudar.</p>
   </footer>
 </div>
@@ -640,9 +730,9 @@
     anterior:{coletado_em:"2026-09-10T00:00:00-03:00", itens:{edge:{preco:3799.05}, pura:{preco:3999.00}, ultra:{preco:10092.90}}}
   };
 
-  const brl = n => "R$ " + n.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
-  const dia = iso => new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"});
-  const hora = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}).replace(":", "h");
+  const brl = n => n == null || Number.isNaN(Number(n)) ? "preço indisponível" : "R$ " + Number(n).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+  const dia = iso => new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit", timeZone:"America/Sao_Paulo"});
+  const hora = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"}).replace(":", "h");
 
   // Ficha: vem de catalogo.js (lida na ficha oficial de cada fabricante). Preço entra pela pesagem.
   // A arena usa só os escolhidos (2 ou 3); a cor segue a posição, não o aparelho.
@@ -657,38 +747,235 @@
   const busca = {};
 
   let P = PESAGEM_LOCAL;
-  const preco = (k, fonte) => (fonte || P).itens[k].preco;
+  let LINKS = {aparelhos:{}};
+  let MIDIA = {abertura:{}, aparelhos:{}};
+  const preco = (k, fonte) => { const it = (fonte || P).itens[k]; return it ? it.preco : null; };
 
-  // ---------- Amazon Associados ----------
-  // Cole aqui, entre as aspas, o ID de Associado (também chamado de ID de rastreamento ou
-  // store ID) da conta do Amazon Associados, em associados.amazon.com.br. O jeito mais direto
-  // de descobrir: gerar um link pelo SiteStripe e ler o que vem depois de "tag=" na URL.
-  // A Amazon entrega no formato XXXXX-20, ou outro que ela designar; use o que estiver lá.
-  // Esta é a ÚNICA linha a mexer: todos os botões da página passam por ela.
-  // Enquanto estiver vazia, a página assume que é demonstração e avisa isso ao leitor.
-  const TAG_AMAZON = "nocautecel-20";
-
-  // Acrescenta ?tag= na URL da Amazon, sem duplicar parâmetro e sem tocar em outro domínio.
-  function comTag(url){
-    if (!TAG_AMAZON) return url;
+  // Links de compra: só links.json. Nunca acrescenta ?tag= e recusa as tags proibidas.
+  function urlHttps(url){
+    if (!url || typeof url !== "string") return "";
+    const t = url.trim();
+    if (/nocautecel-20|achadospraz01-20/i.test(t)) return "";
+    if (/amazon\.com\.br/i.test(t) && /[?&]tag=/i.test(t)) return "";
     try {
-      const u = new URL(url, location.href);
-      if (!/(^|\.)amazon\.com\.br$/i.test(u.hostname)) return url;
-      u.searchParams.set("tag", TAG_AMAZON);
+      const u = new URL(t);
+      if (u.protocol !== "https:") return "";
       return u.toString();
-    } catch(e){ return url; }
+    } catch(e){ return ""; }
   }
-
-  const link = k => comTag(P.itens[k].asin ? "https://www.amazon.com.br/dp/" + P.itens[k].asin : busca[k]);
-
-  // Bilheteria e avisos: uma fonte só para link e para o texto de divulgação.
+  function linkCurtoAmazon(url){
+    const t = urlHttps(url);
+    if (!t) return "";
+    try {
+      const h = new URL(t).hostname.replace(/^www\./, "").toLowerCase();
+      if (h === "amzn.to" || h === "link.amazon" || h.endsWith(".link.amazon")) return t;
+    } catch(e){}
+    return "";
+  }
+  function link(k){
+    const item = (LINKS.aparelhos && LINKS.aparelhos[k]) || {};
+    const curto = linkCurtoAmazon(item.amazon_curto);
+    if (curto) return curto;
+    const produto = urlHttps(item.amazon_produto);
+    if (produto) return produto;
+    const asin = P.itens[k] && P.itens[k].asin;
+    return asin ? "https://www.amazon.com.br/dp/" + encodeURIComponent(asin) : "#";
+  }
+  function destino(k){
+    const it = P.itens[k] || {};
+    const curto = linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto);
+    if (it.preco_origem === "motorola" && urlHttps(it.preco_url)) return {nome:"Motorola", href: urlHttps(it.preco_url), afiliado:false};
+    if (curto) return {nome:"Amazon", href: curto, afiliado:true};
+    return {nome:"Amazon", href: link(k), afiliado:false};
+  }
+  const LOJAS_EXTRA = [["kabum","KaBuM!"],["samsung","Samsung"],["motorola","Motorola"],["fastshop","Fast Shop"],["lg","LG"]];
+  function lojasExtras(k){
+    const item = (LINKS.aparelhos && LINKS.aparelhos[k]) || {};
+    const principal = destino(k).href;
+    return LOJAS_EXTRA.map(([id, nome]) => {
+      const href = urlHttps(item[id]);
+      return href && href !== principal ? {nome, href} : null;
+    }).filter(Boolean);
+  }
+  function montaLojas(k){
+    const box = document.getElementById("s-lojas");
+    if (!box) return;
+    const extras = lojasExtras(k);
+    box.textContent = "";
+    box.hidden = !extras.length;
+    extras.forEach(l => {
+      const a = document.createElement("a");
+      a.href = l.href; a.target = "_blank"; a.rel = "noopener sponsored nofollow";
+      a.textContent = "Ver na " + l.nome;
+      box.appendChild(a);
+    });
+  }
+  function demoAfiliado(){
+    return Object.keys(P.itens).some(k => !linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto));
+  }
   function afiliado(){
-    document.querySelectorAll("a[data-loja]").forEach(a => { a.href = link(a.dataset.loja); });
-    const demo = !TAG_AMAZON;
+    const demo = demoAfiliado();
     const aviso = document.getElementById("aviso-demo");
     const nota = document.getElementById("s-demo");
     if (aviso) aviso.hidden = !demo;
     if (nota) nota.hidden = !demo;
+  }
+  function isoColeta(it){
+    if (it && it.coleta_iso) return it.coleta_iso;
+    const m = it && it.coleta && /(\d{2})\/(\d{2})\/(\d{4})/.exec(it.coleta);
+    if (m) return m[3] + "-" + m[2] + "-" + m[1] + "T12:00:00-03:00";
+    return P.coletado_em;
+  }
+  function rotuloColeta(it){
+    if (it && it.coleta) return it.coleta;
+    return dia(P.coletado_em) + "/" + new Date(P.coletado_em).getFullYear() + " " + hora(P.coletado_em);
+  }
+  function coletaVelha(iso){
+    const t = Date.parse(iso);
+    if (Number.isNaN(t)) return false;
+    return (Date.now() - t) > 7 * 24 * 60 * 60 * 1000;
+  }
+  function condicaoPublica(it){
+    if (!it || !it.condicao) return "";
+    let t = it.condicao;
+    t = t.replace(/\s*(?:a\s+vers[aã]o\s+(?:preta|vermelha)\b|outro\s+ASIN\b).*/i, "");
+    t = t.replace(/\s*\([A-Z0-9]{10}\)/g, "");
+    t = t.replace(/conferir reputa[cç][aã]o/gi, "");
+    t = t.replace(/pre[cç]o da p[aá]gina de busca;?/gi, "");
+    t = t.replace(/vendedor,? cor e capacidade n[aã]o conferidos/gi, "");
+    t = t.replace(/vendedor,? cor n[aã]o conferidos/gi, "");
+    t = t.replace(/vendedor e condi[cç][aã]o n[aã]o conferidos/gi, "");
+    t = t.replace(/\s{2,}/g, " ").replace(/\s+([,;])/g, "$1").replace(/^[,;\s.]+|[,;\s.]+$/g, "");
+    return t;
+  }
+  function marcoColeta(){
+    return CHAVES.map(k => {
+      const it = P.itens[k] || {};
+      return k + "=" + (it.preco == null ? "" : it.preco) + "@" + (it.coleta_iso || "");
+    }).join("|");
+  }
+  function coletaLegada(valor){
+    return typeof valor === "string" && valor.indexOf("=") < 0;
+  }
+  function relidoDesde(salvo){
+    const t = Date.parse(salvo);
+    if (Number.isNaN(t)) return false;
+    return CHAVES.some(k => {
+      const iso = P.itens[k] && P.itens[k].coleta_iso;
+      return iso && Date.parse(iso) > t;
+    });
+  }
+  function avisoSuspeito(it){
+    if (!it || !it.suspeito) return "";
+    return "Preço acima de um modelo mais novo da mesma marca. Confira o anúncio antes de comprar.";
+  }
+  const movimentoReduzido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ligaClipe(video){
+    if (!video || movimentoReduzido()) return;
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(es => {
+        es.forEach(e => {
+          const visivel = getComputedStyle(video).display !== "none";
+          if (e.isIntersecting && visivel){ video.preload = "metadata"; video.play().catch(() => {}); }
+          else video.pause();
+        });
+      }, {threshold:.35}).observe(video);
+    }
+  }
+  function criaVideo(arq, legenda, classe){
+    const v = document.createElement("video");
+    v.className = classe;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.preload = "none";
+    v.poster = arq.poster || "";
+    v.setAttribute("aria-label", legenda);
+    if (arq.webm){ const s = document.createElement("source"); s.src = arq.webm; s.type = "video/webm"; v.appendChild(s); }
+    if (arq.mp4){ const s = document.createElement("source"); s.src = arq.mp4; s.type = "video/mp4"; v.appendChild(s); }
+    ligaClipe(v);
+    return v;
+  }
+  function criaPoster(arq, legenda, classe){
+    const img = document.createElement("img");
+    img.className = classe;
+    img.src = arq.poster || "";
+    img.alt = legenda;
+    return img;
+  }
+  function parDeArquivos(spec){
+    if (!spec) return null;
+    if (spec.largo || spec.estreito) return spec;
+    if (spec.webm || spec.mp4) return {largo: spec, estreito: spec};
+    return null;
+  }
+  function montaPar(destino, spec, legenda, selo){
+    const par = parDeArquivos(spec);
+    if (!par || !(par.largo || par.estreito)) return false;
+    const reduz = movimentoReduzido();
+    if (par.largo) destino.appendChild(reduz ? criaPoster(par.largo, legenda, "clip-largo") : criaVideo(par.largo, legenda, "clip-largo"));
+    if (par.estreito) destino.appendChild(reduz ? criaPoster(par.estreito, legenda, "clip-estreito") : criaVideo(par.estreito, legenda, "clip-estreito"));
+    if (selo){
+      const marca = document.createElement("span");
+      marca.className = "selo-ia";
+      marca.textContent = "ilustração IA";
+      destino.appendChild(marca);
+    }
+    return true;
+  }
+  function montaAbertura(){
+    const fig = document.getElementById("video-abertura");
+    if (!fig) return;
+    const a = MIDIA.abertura || {};
+    fig.textContent = "";
+    fig.hidden = !montaPar(fig, a, a.legenda || "Loop sem som de celulares genéricos, sem marca.", false);
+  }
+  function botaoYoutube(box, m, k){
+    const id = String(m.youtube || "").trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return false;
+    const yt = document.createElement("div");
+    yt.className = "yt-oficial";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "capa-video";
+    const img = document.createElement("img");
+    img.src = fotoDe(k) || "";
+    img.alt = "Capa do vídeo oficial: " + (m.titulo || aparelhos[k].nome);
+    const leg = document.createElement("span");
+    leg.textContent = "Vídeo oficial · " + (m.canal || "fabricante");
+    btn.append(img, leg);
+    btn.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
+      frame.title = m.titulo || aparelhos[k].nome;
+      frame.allowFullscreen = true;
+      frame.setAttribute("allow", "fullscreen; picture-in-picture");
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      yt.textContent = "";
+      yt.appendChild(frame);
+    });
+    yt.appendChild(btn);
+    box.appendChild(yt);
+    return true;
+  }
+  function montaVideoAparelho(k){
+    const box = document.getElementById("video-aparelho");
+    if (!box) return;
+    const m = (MIDIA.aparelhos && MIDIA.aparelhos[k]) || {};
+    box.textContent = "";
+    let tem = false;
+    if (m.clipe){
+      const fig = document.createElement("figure");
+      fig.className = "clipe";
+      if (montaPar(fig, m.clipe, "Ilustração por IA do " + aparelhos[k].nome + ", sem som.", true)){
+        box.appendChild(fig);
+        tem = true;
+      }
+    }
+    if (botaoYoutube(box, m, k)) tem = true;
+    box.hidden = !tem;
   }
 
   // Cada critério: como ordenar, o que mostrar, a distância até o segundo e o limiar da ameaça.
@@ -898,7 +1185,7 @@
       if (P.itens[k].suspeito){
         const sus = document.createElement("p");
         sus.className = "suspeito";
-        sus.textContent = "⚠ Preço suspeito: " + P.itens[k].suspeito + ".";
+        sus.textContent = "⚠ " + avisoSuspeito(P.itens[k]);
         li.appendChild(sus);
       }
       caixa.appendChild(li);
@@ -937,8 +1224,29 @@
     document.getElementById("s-quem").textContent = r.c.valor(r.campeao) == null ? "Sem cinturão" : a.nome;
     document.getElementById("s-linha").textContent = r.c.linha(r.campeao);
     document.getElementById("s-frase").textContent = frase(r);
+    const dest = destino(r.campeao);
     document.getElementById("s-preco").textContent = brl(preco(r.campeao));
-    document.getElementById("s-comprar").href = link(r.campeao);
+    const comprar = document.getElementById("s-comprar");
+    comprar.href = dest.href;
+    if (comprar.childNodes[0]) comprar.childNodes[0].nodeValue = "Ver na " + dest.nome + " ";
+    const comissao = document.getElementById("s-comissao");
+    if (comissao) comissao.hidden = !dest.afiliado;
+    montaLojas(r.campeao);
+    const vals = CHAVES.map(k => r.c.valor(k)).filter(v => v != null).map(v => Math.abs(v));
+    const topo = vals.length ? Math.max.apply(null, vals) : 0;
+    const meu = r.c.valor(r.campeao);
+    const barra = document.getElementById("s-medidor-barra");
+    if (barra) barra.style.setProperty("--p", (meu == null || !topo ? 0 : Math.abs(meu) / topo * 100).toFixed(1) + "%");
+    const mrot = document.getElementById("s-medidor-rot");
+    if (mrot) mrot.textContent = r.c.curto;
+    const mnum = document.getElementById("s-medidor-num");
+    if (mnum) mnum.textContent = r.c.medida(r.campeao);
+    const quando = document.getElementById("s-coleta-quando");
+    if (quando){
+      const it = P.itens[r.campeao];
+      quando.textContent = "Coleta em " + rotuloColeta(it) + (it.preco_origem === "motorola" ? ", loja oficial Motorola. " : ", Amazon. ") + "O preço pode mudar. ";
+    }
+    montaVideoAparelho(r.campeao);
 
     const quase = document.getElementById("s-quase");
     quase.textContent = r.estado === "ameacado" && r.segundo ? r.c.quase(r.segundo, r.delta) : "";
@@ -979,7 +1287,9 @@
       res.style.setProperty("--c", cor(r.campeao));
       document.getElementById("r-quem").textContent = a.nome;
       document.getElementById("r-nota").textContent = "Cinturão · " + r.c.titulo + " · " + r.c.medida(r.campeao);
-      document.getElementById("r-comprar").href = link(r.campeao);
+      const rc = document.getElementById("r-comprar");
+      rc.href = dest.href;
+      rc.textContent = "Ver na " + dest.nome;
     }
 
     // A URL guarda a disputa: quem receber o link vê a mesma comparação.
@@ -1009,7 +1319,7 @@
 
   function guarda(r){
     try {
-      localStorage.setItem(CHAVE, JSON.stringify({coleta:P.coletado_em, uso:usoAtual, reqs:reqsAtivos, sel:CHAVES.slice(),
+      localStorage.setItem(CHAVE, JSON.stringify({coleta:marcoColeta(), uso:usoAtual, reqs:reqsAtivos, sel:CHAVES.slice(),
         campeao:r.campeao, segundo:r.segundo || null, delta:r.delta, estado:r.estado, em:new Date().toISOString()}));
     } catch(e){}
   }
@@ -1026,20 +1336,23 @@
     };
     const ok = anterior && CHAVES.indexOf(anterior.campeao) >= 0 && criterios[anterior.uso] && (anterior.sel ? anterior.sel.join() === CHAVES.join() : CHAVES.join() === PADRAO.join());
     if (!ok){
-      escreve("novo", "Este palpite fica salvo neste navegador.",
-        "Quando entrar uma coleta nova, a conferência aparece aqui: se o preço mexeu e se o cinturão trocou.");
+      escreve("novo", "Palpite salvo neste aparelho.", "");
       return;
     }
     const mesmoJogo = anterior.uso === usoAtual && reqsSalvos().join() === reqsAtivos.join();
     const c = criterios[anterior.uso];
-    if (anterior.coleta === P.coletado_em){
+    const marco = marcoColeta();
+    const legado = coletaLegada(anterior.coleta);
+    const igual = legado ? !relidoDesde(anterior.coleta) : anterior.coleta === marco;
+    if (igual){
       escreve("aberto", "Seu campeão continua valendo a pena?",
         "Round aberto: seu palpite de " + new Date(anterior.em).toLocaleDateString("pt-BR") + " foi " + aparelhos[anterior.campeao].curto +
         " em " + c.titulo + ", e a coleta no ar ainda é a de " + dia(P.coletado_em) + ". Nada mudou desde então.");
       return;
     }
     const agora = calcula(anterior.uso, reqsSalvos());
-    const partes = ["Palpite de " + dia(anterior.coleta) + " · " + c.titulo,
+    const quando = legado || typeof anterior.coleta === "number" ? dia(anterior.coleta) : dia(anterior.em);
+    const partes = ["Palpite de " + quando + " · " + c.titulo,
       "Antes: " + aparelhos[anterior.campeao].curto + (anterior.delta != null ? ", folga " + c.dist(anterior.delta).replace(/^[+−]/, "") : "")];
     let t;
     if (agora.campeao !== anterior.campeao){
@@ -1057,16 +1370,27 @@
   }
 
   function carimbo(){
-    const el = document.getElementById("coleta-stamp");
-    if (el) el.textContent = "PESAGEM " + dia(P.coletado_em) + " " + hora(P.coletado_em);
+    const stamp = document.getElementById("coleta-stamp");
+    const quando = new Date(P.coletado_em).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"}).replace(",", "").replace(":", "h");
+    if (stamp) stamp.textContent = "COLETA " + quando;
+    const rot = document.getElementById("rot-preco");
+    if (rot) rot.textContent = "Coleta " + quando;
+    const sub = document.getElementById("rot-preco-sub");
+    if (sub) sub.textContent = "A data de cada aparelho está na tabela";
+    const aviso = document.getElementById("preco-velho");
+    if (aviso){
+      const velha = Object.keys(P.itens).some(k => coletaVelha(isoColeta(P.itens[k])));
+      aviso.hidden = !velha;
+      aviso.textContent = velha ? "Esta coleta tem mais de 7 dias. O preço pode ter mudado: confira na loja." : "";
+    }
     const p = document.getElementById("s-proxima");
     if (!p) return;
     if (!P.proxima){
-      p.textContent = "Próxima coleta: sem hora marcada. Os preços acima são os da coleta de " + dia(P.coletado_em) + ".";
+      p.textContent = "Próxima coleta: sem hora marcada. Os preços acima são os da coleta de " + quando + ".";
     } else if (new Date(P.proxima) > new Date()){
       p.textContent = "Próxima coleta: " + dia(P.proxima) + " às " + hora(P.proxima) + ".";
     } else {
-      p.textContent = "A coleta marcada para " + dia(P.proxima) + " às " + hora(P.proxima) + " ainda não entrou: o que está no ar é a de " + dia(P.coletado_em) + ".";
+      p.textContent = "A coleta marcada para " + dia(P.proxima) + " às " + hora(P.proxima) + " ainda não entrou: o que está no ar é a de " + quando + ".";
     }
   }
 
@@ -1104,7 +1428,18 @@
     // "req=google,5g" é a forma nova; "r=1" veio dos links de 12/09 e valia os dois juntos.
     const pedidos = q.get("req") ? q.get("req").split(",").map(x => x.trim()) : (q.get("r") === "1" ? ORDEM_REQ.slice() : []);
     // "p=edge,pura,ultra" diz quem está na arena; links antigos, sem p, abrem a arena original.
-    const pedidosSel = [...new Set((q.get("p") || "").split(",").filter(k => aparelhos[k] && P.itens[k]))].slice(0, 3);
+    const bruto = (q.get("p") || "").split(",").map(s => s.trim()).filter(Boolean);
+    const invalidos = bruto.filter(k => !(aparelhos[k] && P.itens[k]));
+    const pedidosSel = [...new Set(bruto.filter(k => aparelhos[k] && P.itens[k]))].slice(0, 3);
+    const avisoArena = document.getElementById("arena-aviso");
+    if (avisoArena){
+      if (bruto.length && invalidos.length){
+        avisoArena.hidden = false;
+        avisoArena.textContent = pedidosSel.length >= 2
+          ? "Não reconheci este código na arena: " + invalidos.join(", ") + ". Os demais continuam na comparação."
+          : "Não reconheci este código na arena: " + invalidos.join(", ") + ". Mostrando a comparação padrão.";
+      } else avisoArena.hidden = true;
+    }
     CHAVES = pedidosSel.length >= 2 ? pedidosSel : PADRAO.filter(k => P.itens[k]);
     montaCatalogo(sel => {
       CHAVES = CHAVES.filter(k => sel.indexOf(k) >= 0).concat(sel.filter(k => CHAVES.indexOf(k) < 0));   // quem já estava mantém a cor
@@ -1114,17 +1449,26 @@
     focaPalco(rodada.campeao);   // no celular o palco já abre no campeão, não no vazio
     const res = document.getElementById("resumo");
     if (res && "IntersectionObserver" in window){
+      const alvo = document.getElementById("s-comprar");
       new IntersectionObserver(es => {
-        es.forEach(e => res.classList.toggle("vem", !e.isIntersecting && e.boundingClientRect.top < 0));
-      }, {threshold:0}).observe(bilhete);
+        es.forEach(e => {
+          const saiuPorCima = !e.isIntersecting && e.boundingClientRect.top < 0;
+          res.classList.toggle("vem", saiuPorCima);
+        });
+      }, {threshold:0}).observe(alvo || bilhete);
     }
   }
 
-  fetch("pesagem.json", {cache:"no-store"})
-    .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
-    .then(j => { if (j && j.itens && j.coletado_em) P = j; })
-    .catch(() => {})
-    .finally(liga);
+  function pega(url){
+    return fetch(url, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  Promise.all([pega("pesagem.json"), pega("links.json"), pega("midia.json")])
+    .then(([j, links, midia]) => {
+      if (j && j.itens && j.coletado_em) P = j;
+      if (links && links.aparelhos) LINKS = links;
+      if (midia && midia.aparelhos) MIDIA = midia;
+    })
+    .finally(() => { montaAbertura(); liga(); });
 
   // ---------- Cartão do campeão: a decisão de alguém, em uma imagem ----------
   const tinta = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();

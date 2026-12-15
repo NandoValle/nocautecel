@@ -1,0 +1,23 @@
+:root{
+  --poster:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --texto:"Archivo","Segoe UI",system-ui,sans-serif;
+  --dado:"Chivo Mono",ui-monospace,Consolas,monospace;
+  --arena:#07090D; --lona:#0D1117; --corda:#222C3A; --ciano:#00E5FF;
+  --giz:#E7EDF4; --giz-2:#B7C2CE; --fumaca:#8C98A6;
+}
+*{box-sizing:border-box}
+html{background:var(--arena); overflow-x:clip}
+body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.65; background:var(--arena)}
+a{color:var(--ciano)}
+.moldura{max-width:46rem; margin:0 auto; padding:1.25rem clamp(1rem,3vw,2rem) 3rem}
+.marca{display:inline-flex; align-items:center; gap:.7rem; color:var(--giz); text-decoration:none; font-weight:500; letter-spacing:.22em}
+.marca span{color:var(--ciano)}
+h1{font-family:var(--poster); font-weight:800; font-size:clamp(2.2rem,6vw,3.4rem); line-height:.95; text-transform:uppercase; margin:1.2rem 0 .8rem}
+h2{font-family:var(--poster); font-weight:800; font-size:1.6rem; text-transform:uppercase; margin:1.6rem 0 .4rem}
+p,li{color:var(--giz-2)}
+.rodape{display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--corda)}
+.rodape a{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--giz-2)}
+.rodape a[aria-current="page"]{color:var(--ciano)}
+.contato{display:inline-flex; align-items:center; min-height:48px; padding:.6rem 1rem; background:#00E5FF; color:#07090D; text-decoration:none; font-weight:600}
+.contato:hover,.contato:focus-visible{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}

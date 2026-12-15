@@ -2,6 +2,8 @@
   "coletado_em": "2026-09-11T14:45:00-03:00",
   "proxima": null,
   "fonte": "amazon.com.br, CEP padrao de Sao Paulo",
+  "revisao_em": "2026-12-15T14:28:00-03:00",
+  "revisao": "Em 15/12/2026 as 14h28 (horario de Brasilia) a Amazon.com.br devolveu captcha ou erro 503 para leitura automatizada. A busca da KaBuM nao trouxe preco no HTML. Nenhum preco da Amazon foi alterado. Unica excecao: Motorola Signature 512 GB, lido na loja oficial.",
   "observacao": "Coleta manual. Enquanto proxima for null, a pagina diz que nao ha hora marcada em vez de inventar relogio. ASIN de pura e ultra conferidos em 12/09/2026 07h00, com os mesmos precos da coleta de 11/09 -- por isso coletado_em nao mudou. Em 12/09/2026 à noite entraram 13 aparelhos com preço lido na busca da Amazon (campo coleta por item). Ainda em 12/09/2026 à noite entraram mais 74 aparelhos (iPhone, Samsung, Motorola, Huawei) com preço da busca por marca, todas as páginas; Galaxy A35 5G, S20 FE, A04, Moto g22 e g52 ficaram de fora por falta de ficha oficial lida.",
   "itens": {
     "edge": {
@@ -543,12 +545,16 @@
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "signature": {
-      "preco": 5799.08,
+      "preco": 5399.1,
       "asin": "B0GMKS98D5",
-      "tipo": "busca",
+      "tipo": "produto",
       "gb": 512,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
-      "condicao": "preço da página de busca; vendedor, cor não conferidos"
+      "coleta": "15/12/2026 14h28",
+      "coleta_iso": "2026-12-15T14:28:00-03:00",
+      "preco_origem": "motorola",
+      "preco_url": "https://www.motorola.com.br/smartphone-motorola-signature/p",
+      "condicao": "Novo, 512 GB, loja oficial Motorola, em estoque",
+      "preco_amazon_12_09": 5799.08
     },
     "edge50u": {
       "preco": 5995.0,
