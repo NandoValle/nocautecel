@@ -312,11 +312,11 @@
   .autor{font-family:var(--dado); font-size:.8rem; color:var(--fumaca)}
   .autor a{color:var(--ciano)}
   .comissao{margin:.35rem 0 0; font-family:var(--dado); font-size:.75rem; color:var(--fumaca)}
-  .video-abertura,.video-aparelho{margin:.75rem 0 0}
+  .video-abertura,.video-aparelho,.clipe{margin:.75rem 0 0}
   .clipe,.video-abertura{position:relative}
-  .clipe video,.clipe img,.video-abertura video,.video-abertura img{width:100%; background:#07090D; object-fit:cover}
-  .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:block; aspect-ratio:16/9; max-height:220px}
-  .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:none; aspect-ratio:9/16; max-height:520px}
+  .clipe video,.clipe img,.video-abertura video,.video-abertura img{width:100%; height:auto; background:#07090D; object-fit:contain}
+  .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:block; aspect-ratio:16/9}
+  .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:none; aspect-ratio:9/16}
   .selo-ia{position:absolute; z-index:2; left:.55rem; top:.55rem; background:#07090D; color:#00E5FF; border:1px solid #00E5FF; font-family:var(--dado); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:.35rem .55rem}
   .yt-oficial{margin-top:.45rem}
   .video-aparelho iframe,.capa-video{display:block; width:100%; max-width:28rem; aspect-ratio:16/9; border:0; background:#0D1117}
