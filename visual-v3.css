@@ -1,0 +1,65 @@
+/* Nocautecel · camada visual v3 (DNA "super tech")
+   Carrega depois do CSS inline de index.html e do institucional.css. Só visual: não toca em conteúdo, links, SEO ou JS. */
+:root{
+  --fora-op:.8; /* disputas fora do critério ativo: menos apagadas, para manter contraste AA */
+  --ciano-suave:rgba(0,229,255,.14);
+  --grade:rgba(231,237,244,.035);
+  --textura:none; /* preenchido pelo tema com a textura escolhida (arquivo local, webp) */
+}
+
+/* 1) Fundo com textura leve: grade de laboratório, sem peso extra */
+html{background:var(--arena)}
+body{background:transparent !important}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1100px 520px at 45% 8%, var(--ciano-suave), transparent 70%),
+    radial-gradient(900px 480px at 85% 70%, rgba(196,168,255,.07), transparent 70%),
+    linear-gradient(var(--grade) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px) 0 0/48px 48px,
+    var(--textura);
+  background-blend-mode:normal,normal,normal,normal,screen;
+}
+
+/* 2) Links de texto: o reset "a{color:inherit}" voltou a valer, então o corpo do texto precisa de destaque próprio */
+.laudo p a, .laudo dd a, .laudo li a, .credito a, .mercado a, .conta a, main p a, .moldura p a{color:var(--ciano); text-decoration-thickness:1px; text-underline-offset:.2em}
+.laudo p a:hover, .laudo dd a:hover, .moldura p a:hover{color:#fff}
+
+/* 3) Marca */
+.marca b{font-family:var(--poster); font-weight:900; font-size:1.7rem; letter-spacing:.14em}
+.marca b span{color:var(--ciano)}
+.marca svg{filter:drop-shadow(0 0 8px rgba(0,229,255,.35))}
+
+/* 4) Abertura em vídeo: bordas que se dissolvem no fundo em vez de caixa dura */
+.video-abertura{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%)}
+
+/* 5) Títulos de seção: filete ciano + número técnico */
+h2{position:relative}
+#fita h2::before,#replay h2::before,#bilheteria h2::before{content:""; display:block; width:2.5rem; height:3px; background:var(--ciano); margin-bottom:.7rem; box-shadow:0 0 14px rgba(0,229,255,.55)}
+
+/* 6) Cartões e painéis: borda fina com brilho no foco/hover (até 200 ms) */
+.desafiante,.ingresso,.inst{transition:border-color .2s, box-shadow .2s}
+.desafiante:hover,.inst:hover{border-color:var(--corda-forte); box-shadow:0 0 0 1px var(--corda-forte), 0 10px 30px -12px rgba(0,229,255,.25)}
+
+/* 7) Botões de compra: texto sempre #07090D sobre ciano pleno (12,95:1); sem esmaecer o botão das disputas */
+.comprar{background:var(--ciano); color:#07090D; box-shadow:0 0 0 0 rgba(0,229,255,0); transition:box-shadow .2s, filter .2s}
+.comprar:hover,.comprar:focus-visible{filter:brightness(1.08); box-shadow:0 0 22px 0 rgba(0,229,255,.35)}
+
+@media (prefers-reduced-motion:reduce){ .desafiante,.ingresso,.inst,.comprar{transition:none} }
+@media (max-width:760px){
+  .marca b{font-size:1.45rem}
+}
+
+/* 8) Ícones (Envato Elements · "50 Smartphone Line Icons", IconBunny): traço fino em ciano, via sprite icones.svg */
+.ico{flex:none; fill:currentColor; color:var(--ciano); width:1.6rem; height:2.6rem}
+.ico-inst{width:2.1rem; height:3.2rem; margin-right:.2rem; opacity:.95}
+.ico-h2{display:inline-block; vertical-align:-.1em; width:.5em; height:.8em; margin-right:.3em}
+
+/* 9) Fundo tecnológico (Envato Elements · "Abstract Monochrome Tech Grid Background", NeoSketch): só no topo, sem fixed (barato no celular) */
+.moldura{position:relative}
+.moldura::before{content:""; position:absolute; left:50%; top:0; width:min(100vw,1600px); height:min(100vw,900px); transform:translateX(-50%); z-index:-1; pointer-events:none;
+  background:url(fundos/tech-hex.svg) center top/cover no-repeat; opacity:.28; mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 40%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0,#000 40%,transparent 100%)}
+
+/* 10) Contraste AA nas linhas fora do critério da Bilheteria (antes: opacity .55, botão a 3,98:1) */
+.ingresso{opacity:.82}
+.ingresso:hover,.ingresso:focus-within{opacity:1}
