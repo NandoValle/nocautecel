@@ -286,7 +286,8 @@
   .round[data-t="nocaute"]{border-left-color:var(--c,var(--cor-ativa)); color:var(--giz)}
   .quase{margin:.7rem 0 0; padding:.55rem .75rem; border-left:2px solid var(--ouro); font-family:var(--dado); font-size:.88rem; color:var(--giz); background:color-mix(in srgb, var(--ouro) 7%, transparent)}
   .bilhete[data-estado="nocaute"] .faixa{color:var(--c,var(--cor-ativa))}
-  .comissao{margin:.35rem 0 0; font-family:var(--dado); font-size:.75rem; color:var(--fumaca)}
+  .outras-lojas{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.2rem 0 0}
+  .outras-lojas a,.loja-extra{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; color:var(--ciano)}
   .medidor{display:flex; align-items:center; gap:.55rem; margin:.55rem 0 0; min-width:0}
   .medidor .rot{flex:none; font-family:var(--dado); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--fumaca)}
   .medidor .num{flex:none; font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--giz)}
@@ -481,7 +482,8 @@
       </div>
       <p class="frase" id="s-frase"></p>
       <a class="comprar" id="s-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K" target="_blank" rel="noopener sponsored nofollow">Ver na Amazon <span class="num" id="s-preco">R$ 3.799,05</span></a>
-      <p class="comissao" id="s-comissao">(link de afiliado: ganhamos comissão)</p>
+      <p class="comissao" id="s-comissao" hidden>(link de afiliado: ganhamos comissão)</p>
+      <p class="outras-lojas" id="s-lojas" hidden></p>
       <p class="round" id="s-round"></p>
       <div class="medidor" id="s-medidor">
         <span class="rot" id="s-medidor-rot">Critério</span>
@@ -755,9 +757,32 @@
   }
   function destino(k){
     const it = P.itens[k] || {};
-    if (it.preco_origem === "motorola" && urlHttps(it.preco_url)) return {nome:"Motorola", href: urlHttps(it.preco_url), afiliado:false};
     const curto = linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto);
-    return {nome:"Amazon", href: curto || link(k), afiliado:true};
+    if (it.preco_origem === "motorola" && urlHttps(it.preco_url)) return {nome:"Motorola", href: urlHttps(it.preco_url), afiliado:false};
+    if (curto) return {nome:"Amazon", href: curto, afiliado:true};
+    return {nome:"Amazon", href: link(k), afiliado:false};
+  }
+  const LOJAS_EXTRA = [["kabum","KaBuM!"],["samsung","Samsung"],["motorola","Motorola"],["fastshop","Fast Shop"],["lg","LG"]];
+  function lojasExtras(k){
+    const item = (LINKS.aparelhos && LINKS.aparelhos[k]) || {};
+    const principal = destino(k).href;
+    return LOJAS_EXTRA.map(([id, nome]) => {
+      const href = urlHttps(item[id]);
+      return href && href !== principal ? {nome, href} : null;
+    }).filter(Boolean);
+  }
+  function montaLojas(k){
+    const box = document.getElementById("s-lojas");
+    if (!box) return;
+    const extras = lojasExtras(k);
+    box.textContent = "";
+    box.hidden = !extras.length;
+    extras.forEach(l => {
+      const a = document.createElement("a");
+      a.href = l.href; a.target = "_blank"; a.rel = "noopener sponsored nofollow";
+      a.textContent = "Ver na " + l.nome;
+      box.appendChild(a);
+    });
   }
   function demoAfiliado(){
     return Object.keys(P.itens).some(k => !linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto));
@@ -787,15 +812,20 @@
   function condicaoPublica(it){
     if (!it || !it.condicao) return "";
     let t = it.condicao;
+    t = t.replace(/\s*(?:a\s+vers[aã]o\s+(?:preta|vermelha)\b|outro\s+ASIN\b).*/i, "");
+    t = t.replace(/\s*\([A-Z0-9]{10}\)/g, "");
     t = t.replace(/conferir reputa[cç][aã]o/gi, "");
-    t = t.replace(/outro ASIN \([^)]*\)[^.]*/gi, "");
-    t = t.replace(/a vers[aã]o (preta|vermelha)[^.]*\./gi, "");
     t = t.replace(/pre[cç]o da p[aá]gina de busca;?/gi, "");
     t = t.replace(/vendedor,? cor e capacidade n[aã]o conferidos/gi, "");
     t = t.replace(/vendedor,? cor n[aã]o conferidos/gi, "");
     t = t.replace(/vendedor e condi[cç][aã]o n[aã]o conferidos/gi, "");
-    t = t.replace(/\s{2,}/g, " ").replace(/\s+([,;])/g, "$1").replace(/^[,;\s]+|[,;\s]+$/g, "");
+    t = t.replace(/\s{2,}/g, " ").replace(/\s+([,;])/g, "$1").replace(/^[,;\s.]+|[,;\s.]+$/g, "");
     return t;
+  }
+  function marcoColeta(){
+    const nums = CHAVES.map(k => Date.parse(isoColeta(P.itens[k])));
+    nums.push(Date.parse(P.coletado_em));
+    return Math.max.apply(null, nums.filter(n => !Number.isNaN(n)));
   }
   function avisoSuspeito(it){
     if (!it || !it.suspeito) return "";
@@ -1111,6 +1141,7 @@
     if (comprar.childNodes[0]) comprar.childNodes[0].nodeValue = "Ver na " + dest.nome + " ";
     const comissao = document.getElementById("s-comissao");
     if (comissao) comissao.hidden = !dest.afiliado;
+    montaLojas(r.campeao);
     const vals = CHAVES.map(k => r.c.valor(k)).filter(v => v != null).map(v => Math.abs(v));
     const topo = vals.length ? Math.max.apply(null, vals) : 0;
     const meu = r.c.valor(r.campeao);
@@ -1198,7 +1229,7 @@
 
   function guarda(r){
     try {
-      localStorage.setItem(CHAVE, JSON.stringify({coleta:P.coletado_em, uso:usoAtual, reqs:reqsAtivos, sel:CHAVES.slice(),
+      localStorage.setItem(CHAVE, JSON.stringify({coleta:marcoColeta(), uso:usoAtual, reqs:reqsAtivos, sel:CHAVES.slice(),
         campeao:r.campeao, segundo:r.segundo || null, delta:r.delta, estado:r.estado, em:new Date().toISOString()}));
     } catch(e){}
   }
@@ -1220,7 +1251,9 @@
     }
     const mesmoJogo = anterior.uso === usoAtual && reqsSalvos().join() === reqsAtivos.join();
     const c = criterios[anterior.uso];
-    if (anterior.coleta === P.coletado_em){
+    const marco = marcoColeta();
+    const antesMarco = typeof anterior.coleta === "number" ? anterior.coleta : Date.parse(anterior.coleta);
+    if (antesMarco === marco){
       escreve("aberto", "Seu campeão continua valendo a pena?",
         "Round aberto: seu palpite de " + new Date(anterior.em).toLocaleDateString("pt-BR") + " foi " + aparelhos[anterior.campeao].curto +
         " em " + c.titulo + ", e a coleta no ar ainda é a de " + dia(P.coletado_em) + ". Nada mudou desde então.");
@@ -1326,8 +1359,11 @@
     if (res && "IntersectionObserver" in window){
       const alvo = document.getElementById("s-comprar");
       new IntersectionObserver(es => {
-        es.forEach(e => res.classList.toggle("vem", !e.isIntersecting));
-      }, {threshold:0.5}).observe(alvo || bilhete);
+        es.forEach(e => {
+          const saiuPorCima = !e.isIntersecting && e.boundingClientRect.top < 0;
+          res.classList.toggle("vem", saiuPorCima);
+        });
+      }, {threshold:0}).observe(alvo || bilhete);
     }
   }
 

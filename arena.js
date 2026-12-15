@@ -250,7 +250,9 @@ function desenhaBilheteria(){
     return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + (condicaoPublica(it) ? ' · ' + htmlEsc(condicaoPublica(it)) : '') +
       (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
       '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(rotuloColeta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
-      '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a></article>';
+      '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a>' +
+      lojasExtras(k).map(l => '<a class="loja-extra" href="' + l.href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(l.nome) + '</a>').join("") +
+      '</article>';
   }).join("");
 }
 
@@ -274,7 +276,7 @@ function textoPesagem(){
     "Método: fichas oficiais comparadas, sem medição em bancada. Não somos laboratório acreditado.", ""];
   const lin = (rot, f) => L.push(col(rot, 22) + CHAVES.map(k => col(f(k), 26)).join(""));
   lin("", k => aparelhos[k].curto);
-  lin("Preço (Amazon)", k => brl(P.itens[k].preco) + (P.itens[k].suspeito ? " (!)" : ""));
+  lin("Preço", k => brl(P.itens[k].preco) + " · " + (P.itens[k].preco_origem === "motorola" ? "Motorola" : "Amazon") + (P.itens[k].suspeito ? " (!)" : ""));
   lin("Coleta", k => P.itens[k].coleta || dia(P.coletado_em));
   lin("A x L x E (mm)", k => fmt(aparelhos[k].alt) + "x" + fmt(aparelhos[k].larg) + "x" + fmt(aparelhos[k].esp));
   lin("Peso", k => pesoTxt(aparelhos[k]));
@@ -286,6 +288,6 @@ function textoPesagem(){
   lin("Segurança até", k => aparelhos[k].seg ? dataBR(aparelhos[k].seg) : "não consta");
   L.push("", "Fontes:");
   CHAVES.forEach(k => L.push("- " + aparelhos[k].nome + ": " + aparelhos[k].fonte.url + " (acesso " + aparelhos[k].fonte.acesso + ")"));
-  L.push("", "(!) preço acima de modelo mais novo e mais completo da mesma marca: conferir o vendedor.", "Preço muda todo dia. Confira na loja antes de pagar.");
+  L.push("", "(!) preço acima de um modelo mais novo da mesma marca. Confira o anúncio antes de comprar.", "Preço muda. Confira na loja antes de pagar.");
   return L.join("\r\n");
 }
