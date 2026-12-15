@@ -32,9 +32,9 @@ function montaCatalogo(aoMudar){
     const a = aparelhos[k], it = P.itens[k], li = document.createElement("li");
     const f = fotoDe(k);
     li.innerHTML = '<label class="opcao"><input type="checkbox" value="' + k + '">' +
-      (f ? '<img class="mini-foto" src="' + f + '" alt="" loading="lazy" decoding="async" width="60" height="80">' : '<span class="mini-foto">' + silhueta(k) + '</span>') +
+      (f ? '<img class="mini-foto" src="' + f + '" alt="' + htmlEsc(a.foto && a.foto.alt ? a.foto.alt : a.nome) + '" loading="lazy" decoding="async" width="60" height="80">' : '<span class="mini-foto">' + silhueta(k) + '</span>') +
       '<span class="txt">' + htmlEsc(a.nome) + '<small>' + brl(it.preco) + (capTxt(it) ? ' · ' + capTxt(it) : '') +
-      (it.suspeito ? ' · <em>preço suspeito</em>' : '') + (a.foto?.tipo === 'ia' ? ' · ilustração IA' : '') + '</small></span></label>';
+      (it.suspeito ? ' · <em>preço a conferir</em>' : '') + (a.foto?.tipo === 'ia' ? ' · ilustração IA' : '') + '</small></span></label>';
     li.dataset.marca = a.marca;
     li.dataset.busca = tiraAcento(a.nome + " " + a.curto + " " + a.marca);
     lista.appendChild(li);
@@ -135,12 +135,12 @@ function desenhaPalco(){
     grupo.appendChild(el("path", {class: "lado", d: "M" + (x + w) + " " + (y + 10) + " L" + (x + w + d) + " " + (y + 10 - sk) + " L" + (x + w + d) + " " + (CHAO - sk) + " L" + (x + w) + " " + CHAO + " Z"}));
     grupo.appendChild(el("path", {class: "lado", d: "M" + (x + 10) + " " + y + " L" + (x + 10 + d) + " " + (y - sk) + " L" + (x + w + d) + " " + (y - sk) + " L" + (x + w) + " " + y + " Z"}));
     grupo.appendChild(el("rect", {class: "face", x: x, y: y, width: w, height: h, rx: 14}));
-    if (TEXTURA[k]){
+    if (TEXTURA[k] || fotoDe(k)){
       const clip = "c-" + k + "-" + i;
       const cp = el("clipPath", {id: clip}); cp.appendChild(el("rect", {x: x, y: y, width: w, height: h, rx: 14}));
       grupo.appendChild(cp);
       const gi = el("g", {"clip-path": "url(#" + clip + ")"});
-      gi.appendChild(el("image", {href: "fotos/" + k + "-corpo.webp", x: x, y: y, width: w, height: h, preserveAspectRatio: "xMidYMid slice"}));
+      gi.appendChild(el("image", {href: TEXTURA[k] ? "fotos/" + k + "-corpo.webp" : fotoDe(k), x: x, y: y, width: w, height: h, preserveAspectRatio: "xMidYMid slice"}));
       grupo.appendChild(gi);
     }
     grupo.appendChild(el("rect", {class: "contorno", x: x, y: y, width: w, height: h, rx: 14}));
@@ -192,10 +192,10 @@ function desenhaFita(){
     h += '<div class="tl' + (grande ? ' grande' : '') + '" role="row"><div class="rot" role="rowheader">' + rot + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
     CHAVES.forEach((k, i) => {
       const v = vs[i], ganha = v != null && v === melhor;
-      h += '<div class="v s' + i + (ganha ? ' ganha' : '') + (v == null ? ' sem' : '') + '" role="cell"><span class="val">' + (v == null ? 'não consta' : mostra(k)) + '</span>' +
+      h += '<div class="v s' + i + (ganha ? ' ganha' : '') + (v == null ? ' sem' : '') + '" role="cell"><span class="val-linha"><span class="val">' + (v == null ? 'não consta' : mostra(k)) + '</span>' +
+        (v != null && teto ? '<span class="trilho" aria-hidden="true"><i style="--p:' + (Math.abs(v) / teto * 100).toFixed(1) + '%"></i></span>' : '') + '</span>' +
         (v != null && melhor != null && v !== melhor ? '<span class="delta">' + (menor ? '+' : '−') + unid(Math.abs(v - melhor)) + '</span>' : '') +
         (nota && nota(k) ? '<span class="nota">' + htmlEsc(nota(k)) + '</span>' : '') +
-        (v != null && teto ? '<i class="barra" style="--p:' + (v / teto * 100).toFixed(1) + '%"></i>' : '') +
         (ganha ? '<span class="sr">melhor nesta linha</span>' : '') + '</div>';
     });
     h += '</div>';
@@ -205,8 +205,9 @@ function desenhaFita(){
       CHAVES.map((k, i) => { const r = f(k); return '<div class="v s' + i + (r[1] || '') + '" role="cell"><span class="val">' + htmlEsc(r[0]) + '</span></div>'; }).join("") + '</div>';
   };
 
-  num("Preço hoje", "Amazon · data em cada coluna", k => P.itens[k].preco, k => brl(P.itens[k].preco).replace(/,\d\d$/, ""), true, d => brl(d).replace(/,\d\d$/, ""),
-      k => (P.itens[k].coleta || "coleta de " + dia(P.coletado_em)) + (P.itens[k].suspeito ? " · preço suspeito" : ""), true);
+  const rotPreco = "Coleta";
+  num(rotPreco, "data em cada coluna", k => P.itens[k].preco, k => brl(P.itens[k].preco).replace(/,\d\d$/, ""), true, d => brl(d).replace(/,\d\d$/, ""),
+      k => rotuloColeta(P.itens[k]) + (P.itens[k].preco_origem === "motorola" ? " · Motorola" : " · Amazon") + (P.itens[k].suspeito ? " · preço a conferir" : "") + (coletaVelha(isoColeta(P.itens[k])) ? " · mais de 7 dias" : ""), true);
   num("Espessura", "menos é melhor · dobráveis dobrados", k => aparelhos[k].esp, k => fmt(aparelhos[k].esp) + " mm", true, d => fmt(Math.round(d * 100) / 100) + " mm");
   num("Peso", "menos é melhor", k => aparelhos[k].peso, k => aparelhos[k].peso + " g", true, d => d + " g");
   txt("Altura × largura", "dobráveis dobrados", k => [fmt(aparelhos[k].alt) + " × " + fmt(aparelhos[k].larg) + " mm"]);
@@ -246,10 +247,10 @@ function desenhaBilheteria(){
   t.innerHTML = CHAVES.map((k, i) => {
     const a = aparelhos[k], it = P.itens[k];
     const cap = capTxt(it) || "capacidade não conferida";
-    return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + ' · ' + htmlEsc(it.condicao || "") +
-      (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(it.suspeito) + '</span>' : '') + '</p>' +
-      '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(it.coleta || "coleta de " + dia(P.coletado_em)) + '</small></div>' +
-      '<a class="comprar" href="' + link(k) + '" target="_blank" rel="noopener sponsored nofollow">Ver na Amazon</a></article>';
+    return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + (condicaoPublica(it) ? ' · ' + htmlEsc(condicaoPublica(it)) : '') +
+      (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
+      '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(rotuloColeta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
+      '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a></article>';
   }).join("");
 }
 

@@ -1,0 +1,905 @@
+{
+  "_leia": "Um campo por aparelho e por loja. amazon_curto recebe só o link curto amzn.to ou https://link.amazon/... gerado no SiteStripe com a tag fernandoan0ad-20. Não cole URL longa com ?tag=. Não use as tags nocautecel-20 nem achadospraz01-20. Enquanto algum amazon_curto estiver vazio, o aviso de demo fica ligado e o botão usa amazon_produto, sem tag. As outras lojas recebem o link de afiliado (Awin ou Rakuten) quando existir. Vazio significa que ainda não há link.",
+  "aparelhos": {
+    "edge": {
+      "nome": "Galaxy S25 Edge",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F8PHM63K",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "pura": {
+      "nome": "Huawei Pura 80 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FDKNBCQ8",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ultra": {
+      "nome": "Galaxy S26 Ultra 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GKQK9ZVT",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s26u1t": {
+      "nome": "Galaxy S26 Ultra 1 TB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GKQNSB9Z",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "matext": {
+      "nome": "Huawei Mate XT Ultimate Design",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DXKVSX1H",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip17pm": {
+      "nome": "iPhone 17 Pro Max",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FQHFV3WB",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip17p": {
+      "nome": "iPhone 17 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FQJ7JHVP",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip16pm": {
+      "nome": "iPhone 16 Pro Max",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGLY8XBK",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip16p": {
+      "nome": "iPhone 16 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGM8MJ4Y",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip16plus": {
+      "nome": "iPhone 16 Plus",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGMCLRKS",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip13pm": {
+      "nome": "iPhone 13 Pro Max",
+      "amazon_produto": "https://www.amazon.com.br/dp/B09V4L4PVV",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "fold8u": {
+      "nome": "Galaxy Z Fold8 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HCX3269F",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "flip8": {
+      "nome": "Galaxy Z Flip8",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HCZXDFXS",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "razr70u": {
+      "nome": "Motorola Razr 70 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GZQYL93G",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "oppox9p": {
+      "nome": "OPPO Find X9 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GPZ9MRP4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ipair": {
+      "nome": "iPhone Air",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FQGYPXK9",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip11": {
+      "nome": "iPhone 11",
+      "amazon_produto": "https://www.amazon.com.br/dp/B08M3KL2JK",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip12": {
+      "nome": "iPhone 12",
+      "amazon_produto": "https://www.amazon.com.br/dp/B09B2T7GT4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip13": {
+      "nome": "iPhone 13",
+      "amazon_produto": "https://www.amazon.com.br/dp/B09T4YK6QK",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip13mini": {
+      "nome": "iPhone 13 mini",
+      "amazon_produto": "https://www.amazon.com.br/dp/B09V45V2GN",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip13p": {
+      "nome": "iPhone 13 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B09V4711WT",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip14": {
+      "nome": "iPhone 14",
+      "amazon_produto": "https://www.amazon.com.br/dp/B00CLP06OW",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip14plus": {
+      "nome": "iPhone 14 Plus",
+      "amazon_produto": "https://www.amazon.com.br/dp/B00CLP163C",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip15": {
+      "nome": "iPhone 15",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CP6CR795",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip15p": {
+      "nome": "iPhone 15 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CHXRHSLC",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip16": {
+      "nome": "iPhone 16",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGML9C16",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip16e": {
+      "nome": "iPhone 16e",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DXR7GNWJ",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip17": {
+      "nome": "iPhone 17",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GQW2J4SK",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip17e": {
+      "nome": "iPhone 17e",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GTRWMZWZ",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip18p": {
+      "nome": "iPhone 18 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HJB9YV1F",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "ip18pm": {
+      "nome": "iPhone 18 Pro Max",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HJB895X8",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s26": {
+      "nome": "Galaxy S26",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GKQNGV23",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s26plus": {
+      "nome": "Galaxy S26+",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GS7C9QSW",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s25": {
+      "nome": "Galaxy S25",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DSXX6XB3",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s25u": {
+      "nome": "Galaxy S25 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HDYTBVQ5",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s25fe": {
+      "nome": "Galaxy S25 FE",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTCYVMVC",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s24u": {
+      "nome": "Galaxy S24 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTKK795F",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s24": {
+      "nome": "Galaxy S24",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GCBGH9VF",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s23u": {
+      "nome": "Galaxy S23 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GD8WZ2C4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s23plus": {
+      "nome": "Galaxy S23+",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTP44T6K",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s23": {
+      "nome": "Galaxy S23",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0G6GJZJDL",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "fold8": {
+      "nome": "Galaxy Z Fold8",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HCX8S4R4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "fold7": {
+      "nome": "Galaxy Z Fold7",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FDJ1KHX5",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "fold6": {
+      "nome": "Galaxy Z Fold6",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0D9332XX9",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "flip7": {
+      "nome": "Galaxy Z Flip7",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FDHQRQ33",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "flip7fe": {
+      "nome": "Galaxy Z Flip7 FE",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FDHZP6B8",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a57": {
+      "nome": "Galaxy A57 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GVT1T3PB",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a56": {
+      "nome": "Galaxy A56 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DYVPCX34",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a55": {
+      "nome": "Galaxy A55 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTMS4KP1",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a37": {
+      "nome": "Galaxy A37 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GVT65QTG",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a36": {
+      "nome": "Galaxy A36 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DYVNRG3B",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a27": {
+      "nome": "Galaxy A27 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HC817324",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a23": {
+      "nome": "Galaxy A23 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0G6FPM9JW",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a17g5": {
+      "nome": "Galaxy A17 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FPPMWNLW",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a17": {
+      "nome": "Galaxy A17",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FPYS7W21",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a16g5": {
+      "nome": "Galaxy A16 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DNRFQMKD",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a16": {
+      "nome": "Galaxy A16",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DNRD4QVQ",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a15g5": {
+      "nome": "Galaxy A15 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CVSFHCVS",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a07": {
+      "nome": "Galaxy A07",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FPHXJQPF",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge60": {
+      "nome": "Motorola Edge 60",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F51KRTX1",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge60p": {
+      "nome": "Motorola Edge 60 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0H37ZQQFP",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge60n": {
+      "nome": "Motorola Edge 60 Neo",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FVZQNT34",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge60f": {
+      "nome": "Motorola Edge 60 Fusion",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F1GVZ8H4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge70": {
+      "nome": "Motorola Edge 70",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GLTJ4MYM",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge70p": {
+      "nome": "Motorola Edge 70 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GZLL5D74",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge70f": {
+      "nome": "Motorola Edge 70 Fusion",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0H6C2HGYN",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "signature": {
+      "nome": "Motorola Signature",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GMKS98D5",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "https://www.motorola.com.br/smartphone-motorola-signature/p",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge50u": {
+      "nome": "Motorola Edge 50 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DJPMR1G5",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge50p": {
+      "nome": "Motorola Edge 50 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0H6NJQ73H",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge50f": {
+      "nome": "Motorola Edge 50 Fusion",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0D54KKDGV",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "edge40n": {
+      "nome": "Motorola Edge 40 Neo",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HGZZZ9XR",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "razr60": {
+      "nome": "Motorola Razr 60",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F8LJSC9B",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "razr50u": {
+      "nome": "Motorola Razr 50 Ultra",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0D96XQGZ4",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "gmax": {
+      "nome": "Moto g max",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GZPXYC9G",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g86": {
+      "nome": "Moto g86 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0G26XRKV7",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g84": {
+      "nome": "Moto g84 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CGVYYF4K",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g77": {
+      "nome": "Moto g77",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GLSLLGZL",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g67": {
+      "nome": "Moto g67",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GLQXJFBD",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g54": {
+      "nome": "Moto g54 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTPR5CZ7",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g47": {
+      "nome": "Moto g47",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GYPQBXVX",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g35": {
+      "nome": "Moto g35 5G",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DHWFBYVC",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g24": {
+      "nome": "Moto g24",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CTKY4CCB",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g17": {
+      "nome": "Moto g17",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GKD2XXVJ",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g15": {
+      "nome": "Moto g15",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DV7F1MY9",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g06": {
+      "nome": "Moto g06",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FR5NSCF7",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g05": {
+      "nome": "Moto g05",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FR499B9P",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g04": {
+      "nome": "Moto g04",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CTKXMH3Z",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "e13": {
+      "nome": "Moto e13",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0BSXR3YCB",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "mate80p": {
+      "nome": "Huawei Mate 80 Pro",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GVS1PS5D",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "matex6": {
+      "nome": "Huawei Mate X6",
+      "amazon_produto": "https://www.amazon.com.br/dp/B093SVTYNB",
+      "amazon_curto": "",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    }
+  }
+}

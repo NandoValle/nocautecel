@@ -1,0 +1,461 @@
+{
+  "_leia": "abertura fica vazia até existir um clipe mudo de 6 a 10 s em MP4 e WebM, hospedado no site (não baixar do YouTube). aparelhos.youtube recebe só o ID de 11 caracteres de um vídeo oficial do fabricante, já conferido. Vazio esconde o bloco.",
+  "abertura": {
+    "mp4": "",
+    "webm": "",
+    "poster": "",
+    "legenda": ""
+  },
+  "aparelhos": {
+    "edge": {
+      "youtube": "BEESbo9P6_o",
+      "titulo": "Unboxing Galaxy S25 Edge",
+      "canal": "Samsung"
+    },
+    "pura": {
+      "youtube": "NtE5BpMGj68",
+      "titulo": "HUAWEI Pura 80 Series - Grace of Glaze",
+      "canal": "Huawei Mobile"
+    },
+    "ultra": {
+      "youtube": "2gYqEi8-am4",
+      "titulo": "Introducing Galaxy S26 Ultra",
+      "canal": "Samsung"
+    },
+    "s26u1t": {
+      "youtube": "2gYqEi8-am4",
+      "titulo": "Introducing Galaxy S26 Ultra",
+      "canal": "Samsung"
+    },
+    "matext": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip17pm": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip17p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip16pm": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip16p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip16plus": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip13pm": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "fold8u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "flip8": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "razr70u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "oppox9p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ipair": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip11": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip12": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip13": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip13mini": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip13p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip14": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip14plus": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip15": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip15p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip16": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip16e": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip17": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip17e": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip18p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "ip18pm": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s26": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s26plus": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s25": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s25u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s25fe": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s24u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s24": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s23u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s23plus": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "s23": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "fold8": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "fold7": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "fold6": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "flip7": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "flip7fe": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a57": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a56": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a55": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a37": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a36": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a27": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a23": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a17g5": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a17": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a16g5": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a16": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a15g5": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "a07": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge60": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge60p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge60n": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge60f": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge70": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge70p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge70f": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "signature": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge50u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge50p": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge50f": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "edge40n": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "razr60": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "razr50u": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "gmax": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g86": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g84": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g77": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g67": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g54": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g47": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g35": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g24": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g17": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g15": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g06": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g05": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "g04": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "e13": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    },
+    "mate80p": {
+      "youtube": "st9KIwSC3Bo",
+      "titulo": "HUAWEI Mate 80 Pro - Ingenious Craftsmanship",
+      "canal": "Huawei Mobile"
+    },
+    "matex6": {
+      "youtube": "",
+      "titulo": "",
+      "canal": ""
+    }
+  }
+}
