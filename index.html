@@ -1,4 +1,750 @@
-[... earlier output omitted: 747 lines, 57266 characters dropped from the start ...]
+<!doctype html>
+<html lang="pt-BR" data-foco="edge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocautecel — escolha 2 ou 3 celulares e veja quem leva o cinturão</title>
+<meta name="description" content="Compare 2 ou 3 celulares para comprar no Brasil: ficha oficial, preço com data da coleta e link para a loja.">
+<link rel="canonical" href="https://nocautecel.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Nocautecel">
+<meta property="og:title" content="Nocautecel — compare 2 ou 3 celulares">
+<meta property="og:description" content="Compare 2 ou 3 celulares para comprar no Brasil: ficha oficial, preço com data da coleta e link para a loja.">
+<meta property="og:url" content="https://nocautecel.com/">
+<meta property="og:image" content="https://nocautecel.com/fotos/edge.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fontes/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/chivo-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fontes.css">
+<style>
+  :root{
+    --poster:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+    --texto:"Archivo","Segoe UI",system-ui,-apple-system,sans-serif;
+    --dado:"Chivo Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --edge:#8CD8FF; --pura:#FF6B86; --ultra:#C4A8FF;
+    --s0:var(--edge); --s1:var(--pura); --s2:var(--ultra);   /* cor por posição na arena */
+    --arena:#07090D; --lona:#0D1117; --lona-2:#131922;
+    --corda:#222C3A; --corda-forte:#3A4A5E; --hairline:1px;
+    --scan:#00E5FF; --ciano:#00E5FF; --incerteza:#8494A5;
+    --giz:#E7EDF4; --giz-2:#B7C2CE; --fumaca:#8C98A6;
+    --ouro:#D9B872;
+    --raio:2px;
+    --sai-rapido:cubic-bezier(.25,1,.5,1); --sai-longo:cubic-bezier(.16,1,.3,1);
+    --t-load:0ms; --t-criterio:200ms; --fora-op:.55;
+    --cor-ativa:var(--edge);
+    --metal-1:#E6D4A3; --metal-2:#C9B07A; --metal-3:#9C8250; --metal-borda:#6E5A33; --metal-tinta:#241C0E;
+  }
+  @media (prefers-reduced-motion:reduce){ :root{--t-load:1ms; --t-criterio:1ms} }
+  .edge{--c:var(--edge)} .pura{--c:var(--pura)} .ultra{--c:var(--ultra)}
+  *{box-sizing:border-box}
+  html{background:var(--arena); overflow-x:clip}
+  body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip;
+    background:radial-gradient(1100px 520px at 45% 78%, rgba(90,140,190,.10), transparent 70%), var(--arena)}
+  a{color:inherit}
+  p{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
+  :focus-visible{outline:2px solid var(--scan); outline-offset:3px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .moldura{max-width:1320px; min-width:0; margin:0 auto; padding:0 clamp(1rem,3vw,2rem); display:flex; flex-direction:column}
+  .moldura > .topo{order:1}
+  .moldura > .video-abertura{order:2}
+  .moldura > .slip{order:3}
+  .moldura > .palco{order:4}
+  .moldura > .instrumentos{order:5}
+  .moldura > #fita{order:6}
+  .moldura > #replay{order:7}
+  .moldura > #bilheteria{order:8}
+  .moldura > .laudo{order:9}
+
+  /* ---------- Cabeçalho de laboratório ---------- */
+  .topo{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto); align-items:center; gap:1rem 2rem; padding:1rem 0; border-bottom:var(--hairline) solid var(--corda)}
+  .topo>*{min-width:0}
+  .marca{display:flex; align-items:center; gap:.85rem; text-decoration:none}
+  .marca svg{width:44px; height:44px}
+  .marca b{display:block; font-family:var(--texto); font-weight:500; font-size:1.35rem; letter-spacing:.32em; line-height:1}
+  .marca b span{color:var(--scan)}
+  .marca small{display:block; font-family:var(--dado); font-size:.7rem; letter-spacing:.2em; color:var(--fumaca); margin-top:.35rem}
+  .nav{display:flex; justify-content:center; gap:.25rem 1.5rem; flex-wrap:wrap; min-width:0}
+  .nav a{font-family:var(--dado); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--giz-2); padding:.5rem 0; border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--giz)}
+  .nav a[aria-current="page"]{color:var(--scan); border-bottom-color:var(--scan)}
+  .selo{display:grid; justify-items:end; gap:.4rem}
+  .selo .caixa{display:flex; align-items:center; gap:.7rem; border:var(--hairline) solid var(--corda-forte); padding:.5rem .8rem; font-family:var(--dado); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--giz-2)}
+  .selo .pesagem-hora{font-family:var(--dado); font-size:.9rem; letter-spacing:.1em; color:var(--giz-2)}
+  /* Versões A/B/C: fora da experiência principal, ficam no rodapé. */
+  .versoes{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; font-family:var(--dado); font-size:.74rem; color:var(--incerteza)}
+  .versoes a{text-decoration:none; padding:.15rem .45rem; border:var(--hairline) solid var(--corda); color:var(--giz-2)}
+  .versoes a[aria-current="page"]{color:var(--arena); background:var(--corda-forte); border-color:var(--corda-forte)}
+
+  /* ---------- Palco ---------- */
+  .palco{position:relative; margin-top:.5rem}
+  .palco-rolo{position:relative}
+  .palco-trilho{position:relative}
+  .palco svg{display:block; width:100%; height:auto}
+  .ancora{display:none}
+  .t-titulo{font-family:var(--poster); font-weight:700; fill:none; stroke:var(--giz); stroke-width:1.3; stroke-opacity:.85}
+  .mono{font-family:var(--dado)}
+  .regua-linha{stroke:var(--corda-forte)}
+  .regua-num{fill:var(--giz-2); font-family:var(--dado)}
+  .corpo{transform-box:fill-box; transform-origin:50% 100%}
+  :root[data-foco="edge"] .corpo:not(.edge),
+  :root[data-foco="pura"] .corpo:not(.pura),
+  :root[data-foco="ultra"] .corpo:not(.ultra){opacity:var(--fora-op)}
+  .corpo .face{fill:var(--c); fill-opacity:.06; stroke:var(--c); stroke-width:1.4}
+  .corpo .lado{fill:var(--c); fill-opacity:.14; stroke:var(--c); stroke-width:1; stroke-opacity:.8}
+  .corpo .grade{stroke:var(--c); stroke-opacity:.16; stroke-width:.7}
+  .corpo .cam{fill:#06080C; stroke:var(--c); stroke-width:1.3}
+  .corpo .cam-in{fill:none; stroke:var(--c); stroke-opacity:.5; stroke-width:.8}
+  .corpo .mira{stroke:var(--c); stroke-opacity:.5; stroke-width:.8}
+  .corpo .contorno{fill:none; stroke:var(--c); stroke-width:1.4}
+  .corpo .rotulo-nome{fill:var(--c); font-family:var(--dado); letter-spacing:.06em}
+  .corpo .rotulo-dado{fill:var(--giz-2); font-family:var(--dado)}
+  .plataforma-topo{fill:url(#disco)}
+  .anel{fill:none; stroke:var(--giz); stroke-opacity:.14}
+  .tabela-t{fill:var(--giz); font-family:var(--dado); letter-spacing:.14em}
+  .tabela-cab{fill:var(--fumaca); font-family:var(--dado); letter-spacing:.08em}
+  .tabela-v{fill:var(--giz-2); font-family:var(--dado)}
+  .tabela-linha{stroke:var(--corda-forte)}
+  .leitura{transform:translateY(var(--leitura-y,-348px))}
+  .leitura line{stroke:var(--cor-ativa); stroke-width:1; filter:drop-shadow(0 0 5px var(--cor-ativa))}
+
+  /* ---------- Faixa de instrumentos ---------- */
+  .instrumentos{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(15rem,1.1fr); border-top:var(--hairline) solid var(--corda); border-bottom:var(--hairline) solid var(--corda); margin-top:.25rem}
+  .inst{display:flex; align-items:center; gap:1rem; padding:1.1rem 1.2rem; border-right:var(--hairline) solid var(--corda)}
+  .inst svg{flex:none; width:40px; height:40px; color:var(--giz-2)}
+  .inst b{display:block; font-family:var(--dado); font-weight:500; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase}
+  .inst span{display:block; font-family:var(--dado); font-size:.78rem; color:var(--fumaca); margin-top:.2rem}
+  .lema{display:flex; align-items:center; justify-content:center; padding:1rem 1.2rem}
+  .lema p{margin:0; width:100%; display:flex; justify-content:space-between; align-items:center; gap:1rem; border:var(--hairline) solid var(--corda-forte); padding:1rem 1.2rem; font-family:var(--dado); font-size:.82rem; letter-spacing:.1em; text-transform:uppercase}
+  .lema p span{color:var(--scan); font-size:1.1rem}
+
+  /* ---------- Cinturão ---------- */
+  section{padding-top:clamp(2.5rem,6vw,4.5rem)}
+  .sec-topo{display:flex; justify-content:space-between; align-items:flex-end; gap:.75rem 2rem; flex-wrap:wrap; margin-bottom:1.1rem}
+  h2{font-family:var(--poster); font-weight:800; letter-spacing:-.01em; text-transform:uppercase; font-size:clamp(2rem,4.5vw,3.2rem); line-height:.95; margin:0}
+  .sec-topo p{margin:0; max-width:36rem; color:var(--giz-2)}
+  .comprar{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.7rem 1.1rem; border-radius:var(--raio); text-decoration:none; font-weight:600; color:#07090D; background:#00E5FF; white-space:nowrap}
+  .comprar:hover,.comprar:focus-visible{filter:brightness(1.08)}
+  .comprar:active{transform:scale(.98)}
+  .comprar .num{font-family:var(--dado); font-size:.875rem}
+
+  /* ---------- Telemetria ---------- */
+  .telemetria{border-top:var(--hairline) solid var(--giz)}
+  .tl{display:grid; grid-template-columns:minmax(10rem,1.15fr) repeat(var(--n,3),minmax(0,1fr)); border-bottom:var(--hairline) solid var(--corda)}
+  .tl > div{padding:.8rem .9rem .85rem}
+  .tl.cab .lutador{font-family:var(--poster); font-weight:800; font-size:1.35rem; line-height:1; text-transform:uppercase; color:var(--c)}
+  .tl .rot{color:var(--giz-2); font-size:.9375rem}
+  .tl .rot small{display:block; color:var(--incerteza); font-family:var(--dado); font-size:.8125rem}
+  .v{display:flex; flex-direction:column; gap:.3rem; min-width:0}
+  .v .val{font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:.9375rem}
+  .val-linha{display:flex; align-items:center; gap:.45rem; min-width:0}
+  .val-linha .val{flex:none}
+  .trilho{flex:1; min-width:1.5rem; height:4px; background:var(--corda-forte); border-radius:2px}
+  .trilho i{display:block; height:100%; width:var(--p,0%); background:var(--c, var(--ciano)); border-radius:2px}
+  .v .delta{font-family:var(--dado); font-size:.875rem; color:var(--fumaca)}
+  .v .nota{font-family:var(--dado); font-size:.8125rem; color:var(--incerteza)}
+  .v .barra{display:block; height:2px; width:var(--p,0%); background:var(--corda-forte); margin-top:.15rem}
+  .v.ganha .val{color:var(--c); font-weight:500}
+  .v.ganha .barra{background:var(--c); box-shadow:0 0 10px color-mix(in srgb, var(--c) 45%, transparent)}
+  .v.sem .val{color:var(--fumaca)}
+  .tl.grande .val{font-family:var(--poster); font-weight:800; font-size:2.2rem; line-height:1}
+  .tl.grande .v.sem .val{font-family:var(--dado); font-weight:400; font-size:.9375rem; line-height:1.4}
+
+  /* ---------- Bilheteria ---------- */
+  .bilheteria{border-top:var(--hairline) solid var(--giz)}
+  .ingresso{display:grid; grid-template-columns:minmax(10rem,1.15fr) 1.5fr 1fr auto; gap:.75rem 1.5rem; align-items:center; padding:1rem .9rem; border-bottom:var(--hairline) solid var(--corda); opacity:.55; transition:opacity var(--t-criterio) var(--sai-rapido)}
+  .ingresso:hover,.ingresso:focus-within{opacity:1}
+  :root[data-foco="edge"] .ingresso.edge,:root[data-foco="pura"] .ingresso.pura,:root[data-foco="ultra"] .ingresso.ultra{opacity:1; background:color-mix(in srgb, var(--c) 7%, transparent); box-shadow:inset 0 0 0 var(--hairline) var(--c)}
+  .ingresso h3{margin:0; font-family:var(--poster); font-weight:800; font-size:1.45rem; text-transform:uppercase; line-height:1; color:var(--c)}
+  .ingresso .obs{margin:0; color:var(--fumaca); font-size:.9375rem}
+  .ingresso .preco{font-family:var(--poster); font-weight:900; font-size:2.2rem; line-height:1; font-variant-numeric:tabular-nums}
+  .ingresso .preco small{display:block; font-family:var(--dado); font-weight:400; font-size:.8125rem; color:var(--incerteza); margin-top:.3rem}
+
+  /* ---------- Laudo ---------- */
+  .laudo{margin-top:clamp(2.5rem,6vw,4.5rem); border-top:var(--hairline) solid var(--giz); padding:1.25rem 0 3rem}
+  .laudo h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+  .laudo dl{display:grid; grid-template-columns:minmax(9rem,12rem) 1fr; margin:1rem 0 1.5rem; border-top:var(--hairline) solid var(--corda)}
+  .laudo dt,.laudo dd{padding:.7rem 0; border-bottom:var(--hairline) solid var(--corda); margin:0}
+  .laudo dt{font-family:var(--dado); font-size:.8125rem; color:var(--incerteza); padding-right:1rem}
+  .laudo dd{color:var(--giz-2); font-size:.9375rem; overflow-wrap:anywhere}
+  .laudo-acoes{display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem}
+  .baixar{min-height:48px; font:inherit; font-weight:600; color:var(--giz); background:transparent; border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio); padding:.65rem 1.1rem; cursor:pointer}
+  .baixar:hover{border-color:var(--scan); background:var(--lona)}
+  .aviso{font-family:var(--dado); font-size:.8125rem; color:var(--giz-2); border:1px dashed var(--corda-forte); border-radius:var(--raio); padding:.35rem .7rem}
+  .laudo .fecho{color:var(--fumaca); font-size:.9375rem; max-width:75ch; margin:1.25rem 0 0}
+
+  @media (max-width:1100px){
+    .topo{grid-template-columns:1fr auto}
+    .nav{grid-column:1/-1; grid-row:2; justify-content:flex-start}
+    .instrumentos{grid-template-columns:1fr 1fr}
+    .inst:nth-child(2){border-right:0}
+    .lema{grid-column:1/-1; border-top:var(--hairline) solid var(--corda)}
+  }
+  @media (max-width:900px){
+    .ingresso{grid-template-columns:1fr auto}
+    .ingresso .obs{grid-column:1/-1; grid-row:2}
+  }
+  @media (max-width:760px){
+    .palco-rolo{overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
+    .palco-rolo::-webkit-scrollbar{display:none}
+    .palco-trilho{width:1100px}
+    .ancora{display:block; position:absolute; top:0; bottom:0; width:1px; scroll-snap-align:center}
+    .selo .caixa{display:none}
+    .instrumentos{grid-template-columns:1fr}
+    .inst{border-right:0; border-bottom:var(--hairline) solid var(--corda)}
+    .tl{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+    .tl.cab > div:first-child{display:none}
+    .tl > div{padding:.5rem .45rem .75rem}
+    .tl .rot{grid-column:1/-1; padding:.75rem .45rem 0}
+    .tl.cab .lutador{font-size:1.05rem}
+    .v .val{font-size:.875rem; overflow-wrap:anywhere}
+    .tl.grande .val{font-size:1.6rem}
+    .ingresso{grid-template-columns:1fr; padding:1rem .75rem}
+    .ingresso .comprar{justify-self:stretch}
+    .laudo dl{grid-template-columns:1fr}
+    .laudo dt{border-bottom:0; padding-bottom:0}
+  }
+  @media (max-width:47.99rem){
+    .nav{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:1.1rem; max-width:100%; -webkit-overflow-scrolling:touch; mask-image:linear-gradient(to right, #000 calc(100% - 1.6rem), transparent)}
+    .topo{grid-template-columns:minmax(0,1fr); align-items:start; padding:.7rem 0}
+    .topo .nav{grid-column:auto; grid-row:auto}
+    .selo{justify-items:start}
+    .selo .caixa{display:none}
+    .selo .pesagem-hora{font-size:.75rem; letter-spacing:.04em; white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){ .corpo,.leitura,.placa.salta{animation:none} }
+  /* ---------- Bilhete: o palpite acima da dobra ---------- */
+  .slip{padding:1.25rem 0 .25rem; border-bottom:var(--hairline) solid var(--corda)}
+  .slip h2{font-size:clamp(1.9rem,7vw,3rem); line-height:.95}
+  .slip .sub{margin:.35rem 0 .9rem; font-family:var(--dado); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--fumaca)}
+  .chips{display:flex; gap:.5rem; overflow-x:auto; overflow-y:hidden; padding-bottom:.5rem; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
+  .chips button{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.45rem; font:inherit; font-size:.9375rem; color:var(--giz-2); background:var(--lona); border:var(--hairline) solid var(--corda); border-radius:999px; padding:.55rem 1rem; cursor:pointer; white-space:nowrap; transition:color var(--t-criterio) var(--sai-rapido), border-color var(--t-criterio) var(--sai-rapido), background-color var(--t-criterio) var(--sai-rapido)}
+  .chips button:hover{color:var(--giz); border-color:var(--corda-forte)}
+  .chips button[aria-pressed="true"]{color:#07090D; background:#00E5FF; border-color:#00E5FF; font-weight:600}
+  .bilhete{margin-top:.9rem; padding:1.1rem 1.1rem 1.25rem; background:var(--lona); border:var(--hairline) solid var(--c,var(--cor-ativa)); border-radius:var(--raio); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c,var(--cor-ativa)) 22%, transparent)}
+  .bilhete .faixa{margin:0 0 .5rem; display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:baseline; font-family:var(--dado); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro)}
+  .bilhete .estado{color:var(--incerteza)}
+  .bilhete .estado[data-t="ameacado"]{color:var(--ouro)}
+  .bilhete .campeao{display:block; font-family:var(--poster); font-weight:900; font-size:clamp(2rem,8vw,3rem); line-height:.95; text-transform:uppercase; color:var(--c,var(--cor-ativa))}
+  .bilhete .linha{margin:.3rem 0 0; font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:1rem; color:var(--giz)}
+  .bilhete .frase{margin:.55rem 0 .9rem; color:var(--giz-2)}
+  .bilhete .comprar{display:flex; width:100%}
+  .mercado,.conta{margin:.8rem 0 0; font-family:var(--dado); font-size:.82rem; line-height:1.5; color:var(--incerteza)}
+  .conta{color:var(--giz-2)}
+  .acoes{display:grid; gap:.5rem; margin-top:.9rem}
+  .acoes button,.acoes a{min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font:inherit; font-size:.9375rem; color:var(--giz-2); background:transparent; border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio); padding:.6rem 1rem; cursor:pointer; text-decoration:none}
+  .acoes button:hover,.acoes a:hover{color:var(--giz); border-color:var(--giz-2)}
+  .bilhete .topo-cartao{display:grid; grid-template-columns:auto 1fr; gap:.9rem; align-items:center}
+  .bilhete .foto{width:72px; height:auto; aspect-ratio:3/4; object-fit:cover; border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio); background:var(--lona-2)}
+  /* ---------- Os três desafiantes ---------- */
+  .desafiantes{list-style:none; display:grid; grid-template-columns:repeat(var(--n,3),minmax(0,1fr)); gap:1rem; margin:1.25rem 0 0; padding:0}
+  .desafiante{--c:var(--corda-forte); position:relative; display:flex; flex-direction:column; padding:.9rem .95rem 1rem;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--c) 8%, var(--lona)) 0, var(--lona) 62%);
+    border:var(--hairline) solid var(--corda); border-radius:var(--raio); overflow:hidden;
+    transition:border-color var(--t-criterio) var(--sai-rapido), background var(--t-criterio) var(--sai-rapido), opacity var(--t-criterio) var(--sai-rapido)}
+  .desafiante.lider{border-color:color-mix(in srgb, var(--c) 60%, var(--corda)); box-shadow:0 20px 50px -38px var(--c)}
+  .desafiante.fora{opacity:var(--fora-op)}
+  .ordem{display:flex; justify-content:space-between; align-items:center; gap:.75rem; margin:0 0 .5rem;
+    font-family:var(--dado); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fumaca)}
+  .ordem .num{color:var(--c)}
+  .ordem .selo{display:inline-flex; align-items:center; gap:.35rem; font-weight:400; color:var(--incerteza); white-space:nowrap}
+  .lider .ordem .selo{color:var(--metal-1); border:var(--hairline) solid color-mix(in srgb, var(--ouro) 55%, transparent);
+    background:color-mix(in srgb, var(--ouro) 12%, transparent); border-radius:999px; padding:.15rem .55rem}
+  .lider .ordem .selo svg{width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:1.6}
+  .vitrine{position:relative; display:grid; place-items:center; padding:.35rem 0 .6rem}
+  .vitrine::before{content:""; position:absolute; inset:6% 12% 12%; border-radius:50%;
+    background:radial-gradient(closest-side, color-mix(in srgb, var(--c) 24%, transparent), transparent)}
+  .dagua{position:absolute; inset:auto 0 14% 0; text-align:center; font-family:var(--poster); font-weight:900;
+    font-size:clamp(3rem,7vw,4.6rem); line-height:1; letter-spacing:.02em; color:var(--c); opacity:.13; user-select:none}
+  .vitrine img{position:relative; width:auto; height:clamp(9rem,17vw,12.5rem); aspect-ratio:3/4; object-fit:cover;
+    border-radius:var(--raio); border:var(--hairline) solid color-mix(in srgb, var(--c) 35%, var(--corda)); background:var(--lona-2)}
+  .fabricante{margin:.2rem 0 .1rem; font-family:var(--dado); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fumaca)}
+  .desafiante h3{margin:0; font-family:var(--poster); font-weight:800; font-size:clamp(1.3rem,2.4vw,1.65rem); line-height:1.05; text-transform:none}
+  .ficha-curta{margin:.25rem 0 .7rem; font-family:var(--dado); font-size:.8rem; color:var(--incerteza)}
+  .medida{margin:auto 0 0; padding-top:.7rem; border-top:var(--hairline) solid var(--corda);
+    font-family:var(--poster); font-weight:900; font-size:clamp(1.5rem,3vw,1.95rem); line-height:1; color:var(--c)}
+  .medida small{display:block; margin-top:.35rem; font-family:var(--dado); font-weight:400; font-size:.75rem; color:var(--incerteza)}
+  .situacao{margin:.5rem 0 0; font-family:var(--dado); font-size:.78rem; color:var(--giz-2)}
+  .lider .situacao{color:var(--c)}
+  .desafiante .b{display:block; height:3px; width:var(--p,0%); min-width:2px; margin-top:.55rem; border-radius:2px;
+    background:var(--corda-forte); transition:width var(--t-criterio) var(--sai-longo)}
+  .lider .b{background:var(--c); box-shadow:0 0 10px color-mix(in srgb, var(--c) 45%, transparent)}
+  .credito{margin:.6rem 0 0; font-family:var(--dado); font-size:.68rem; line-height:1.4; color:var(--fumaca)}
+
+  /* ---------- Exigências: dois requisitos, não um pacote ---------- */
+  .exigencias{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:.85rem}
+  .exigencias .rot{font-family:var(--dado); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fumaca)}
+  .exigencias > div{display:flex; flex-wrap:wrap; gap:.5rem}
+  .round-rot{margin-left:auto; font-family:var(--dado); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--cor-ativa)}
+  .trava{display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:.3rem .75rem .3rem .5rem; cursor:pointer;
+    border:var(--hairline) solid var(--corda); border-radius:999px; font-size:.9rem; color:var(--giz-2);
+    transition:border-color var(--t-criterio) var(--sai-rapido), color var(--t-criterio) var(--sai-rapido)}
+  .trava:hover{border-color:var(--corda-forte); color:var(--giz)}
+  .trava input{appearance:none; flex:none; width:2.1rem; height:1.15rem; margin:0; border-radius:999px; cursor:pointer;
+    background:var(--corda); border:var(--hairline) solid var(--corda-forte); position:relative;
+    transition:background-color var(--t-criterio) var(--sai-rapido)}
+  .trava input::after{content:""; position:absolute; top:50%; left:2px; width:.85rem; height:.85rem; border-radius:50%;
+    background:var(--giz-2); transform:translateY(-50%); transition:transform var(--t-criterio) var(--sai-rapido), background-color var(--t-criterio) var(--sai-rapido)}
+  .trava input:checked{background:color-mix(in srgb, var(--cor-ativa) 45%, transparent); border-color:var(--cor-ativa)}
+  .trava input:checked::after{transform:translate(.95rem,-50%); background:var(--cor-ativa)}
+  .trava:has(input:checked){border-color:var(--cor-ativa); color:var(--giz)}
+  .chips button svg{flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+  .round{margin:0 0 .8rem; padding:.6rem .75rem; border-left:2px solid var(--corda-forte); font-family:var(--dado); font-size:.82rem; line-height:1.55; color:var(--giz-2); background:color-mix(in srgb, var(--lona-2) 70%, transparent)}
+  .round b{display:block; color:var(--giz); font-weight:600; letter-spacing:.01em}
+  .round[data-t="encostou"]{border-left-color:var(--ouro); color:var(--giz)}
+  .round[data-t="nocaute"]{border-left-color:var(--c,var(--cor-ativa)); color:var(--giz)}
+  .quase{margin:.7rem 0 0; padding:.55rem .75rem; border-left:2px solid var(--ouro); font-family:var(--dado); font-size:.88rem; color:var(--giz); background:color-mix(in srgb, var(--ouro) 7%, transparent)}
+  .bilhete[data-estado="nocaute"] .faixa{color:var(--c,var(--cor-ativa))}
+  .outras-lojas{display:flex; flex-wrap:wrap; gap:.25rem .9rem; margin:.2rem 0 0}
+  .outras-lojas[hidden]{display:none}
+  .outras-lojas a,.loja-extra{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; color:var(--ciano)}
+  .medidor{display:flex; align-items:center; gap:.55rem; margin:.55rem 0 0; min-width:0}
+  .medidor .rot{flex:none; font-family:var(--dado); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--fumaca)}
+  .medidor .num{flex:none; font-family:var(--dado); font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--giz)}
+  .aviso-arena{margin:.7rem 0 0; padding:.55rem .7rem; border:1px solid var(--ouro); color:var(--giz); font-family:var(--dado); font-size:.82rem}
+  .preco-velho{margin:.45rem 0 0; font-family:var(--dado); font-size:.78rem; color:var(--ouro)}
+  .rola{overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch}
+  .rola-dica{display:none; margin:.35rem 0 .2rem; font-family:var(--dado); font-size:.75rem; letter-spacing:.04em; color:var(--fumaca)}
+  .laudo a{display:inline-flex; align-items:center; min-height:44px; padding:0 .15rem}
+  .rodape{display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin:.4rem 0 .8rem}
+  .rodape a{display:inline-flex; align-items:center; min-height:44px; font-family:var(--dado); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--giz-2)}
+  .rodape a:hover,.rodape a:focus-visible{color:var(--ciano)}
+  .autor{font-family:var(--dado); font-size:.8rem; color:var(--fumaca)}
+  .autor a{color:var(--ciano)}
+  .comissao{margin:.35rem 0 0; font-family:var(--dado); font-size:.75rem; color:var(--fumaca)}
+  .video-abertura,.video-aparelho,.clipe{margin:.75rem 0 0}
+  .clipe,.video-abertura{position:relative}
+  .clipe video,.clipe img,.video-abertura video,.video-abertura img{width:100%; height:auto; background:#07090D; object-fit:contain}
+  .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:block; aspect-ratio:16/9}
+  .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:none; aspect-ratio:9/16}
+  .selo-ia{position:absolute; z-index:2; left:.55rem; top:.55rem; background:#07090D; color:#00E5FF; border:1px solid #00E5FF; font-family:var(--dado); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:.35rem .55rem}
+  .yt-oficial{margin-top:.45rem}
+  .video-aparelho iframe,.capa-video{display:block; width:100%; max-width:28rem; aspect-ratio:16/9; border:0; background:#0D1117}
+  .capa-video{position:relative; padding:0; cursor:pointer; color:#07090D}
+  .capa-video img{width:100%; height:100%; object-fit:cover}
+  .capa-video span{position:absolute; left:.6rem; bottom:.6rem; background:#00E5FF; color:#07090D; font-family:var(--dado); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; padding:.45rem .7rem; min-height:44px; display:inline-flex; align-items:center}
+  .palco,.palco-rolo{max-width:100%; min-width:0}
+  @media (max-width:760px){
+    .slip{padding:.55rem 0 .15rem}
+    .slip .sub{margin:.2rem 0 .45rem}
+    .exigencias{margin-top:.4rem}
+    .bilhete{margin-top:.55rem; padding:.75rem .8rem .85rem}
+    .round{margin:0 0 .4rem; padding:.35rem .55rem}
+    .bilhete .frase{margin:.35rem 0 .5rem}
+    .rola-dica{display:block}
+    .topo .marca b{letter-spacing:.16em}
+    .moldura > .video-abertura{order:4}
+    .moldura > .palco{order:5}
+    .moldura > .instrumentos{order:6}
+    .moldura > #fita{order:7}
+    .moldura > #replay{order:8}
+    .moldura > #bilheteria{order:9}
+    .moldura > .laudo{order:10}
+    .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:none}
+    .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+  }
+
+  /* ---------- Luz da arena: a cor do campeão acende o palco ---------- */
+  .bilhete{background:linear-gradient(180deg, color-mix(in srgb, var(--c,var(--cor-ativa)) 9%, var(--lona)) 0, var(--lona) 55%);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c,var(--cor-ativa)) 22%, transparent), 0 24px 60px -40px color-mix(in srgb, var(--c,var(--cor-ativa)) 70%, transparent);
+    transition:background var(--t-criterio) var(--sai-rapido), border-color var(--t-criterio) var(--sai-rapido)}
+  .palco-trilho{background:radial-gradient(50% 42% at 50% 72%, color-mix(in srgb, var(--cor-ativa) 11%, transparent), transparent 72%); transition:background var(--t-criterio) var(--sai-rapido)}
+  .vitrine img{filter:saturate(.92)}
+  .desafiante:not(.lider) .vitrine img{filter:saturate(.55) brightness(.88)}
+
+  /* ---------- O que ele ganha, do que ele abre mão ---------- */
+  .saldo{list-style:none; display:grid; gap:.45rem; margin:.9rem 0 0; padding:.75rem .8rem; border:var(--hairline) solid var(--corda); border-radius:var(--raio)}
+  .saldo li{display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:.25rem .8rem; align-items:baseline; font-size:.9375rem; color:var(--giz-2)}
+  @media (max-width:30rem){ .saldo li{grid-template-columns:1fr; gap:.1rem} }
+  .saldo .rot{font-family:var(--dado); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--incerteza)}
+  .saldo b{font-weight:600; color:var(--giz)}
+  .saldo .mais .rot{color:var(--c,var(--cor-ativa))}
+
+  /* ---------- Blocos recolhíveis: o técnico fica, mas não atropela ---------- */
+  .detalhe{margin:.9rem 0 0; border-top:var(--hairline) solid var(--corda)}
+  .detalhe>summary{display:flex; align-items:center; gap:.5rem; min-height:44px; list-style:none; cursor:pointer; font-family:var(--dado); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--incerteza)}
+  .detalhe>summary::-webkit-details-marker{display:none}
+  .detalhe>summary::after{content:"+"; margin-left:auto; font-size:1.1rem; line-height:1}
+  .detalhe[open]>summary::after{content:"–"}
+  .detalhe>summary:hover{color:var(--giz-2)}
+  .detalhe .mini{margin-top:0}
+
+  /* ---------- Resumo do campeão, sempre à mão no celular ---------- */
+  .resumo{position:fixed; inset:auto 0 0 0; z-index:30; display:none; align-items:center; gap:.75rem;
+    padding:.55rem clamp(.75rem,3vw,1rem); padding-bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
+    background:#0D1117; border-top:1px solid #00E5FF; transform:translateY(110%); transition:transform .2s var(--sai-rapido)}
+  .resumo.vem{transform:none}
+  .resumo[hidden], #s-medidor[hidden], #s-saldo[hidden], #s-preco[hidden]{display:none}
+  .resumo .quem{flex:1; min-width:0}
+  .resumo b{display:block; font-family:var(--poster); font-weight:800; font-size:1.15rem; line-height:1.05; text-transform:uppercase; color:var(--c,var(--cor-ativa)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .resumo span{display:block; font-family:var(--dado); font-size:.76rem; color:var(--giz-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .resumo .comprar{min-height:44px; padding:.5rem .85rem; font-size:.9375rem}
+  .palco-dica{display:none}
+
+  @media (max-width:760px){
+    /* Os desafiantes viram carrossel: um por tela, o polegar arrasta. */
+    .desafiantes{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:82%;
+      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:.35rem}
+    .desafiantes::-webkit-scrollbar{display:none}
+    .desafiante{scroll-snap-align:center}
+    .ordem{font-size:.62rem; letter-spacing:.1em}
+    .ordem .num{white-space:nowrap}
+    .round-rot{margin-left:0; flex-basis:100%}
+    .resumo{display:flex}
+    body{padding-bottom:4.6rem}
+    .palco-dica{display:flex; align-items:center; gap:.45rem; margin:.4rem 0 0; font-family:var(--dado); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--incerteza)}
+    .palco-dica svg{flex:none; width:14px; height:14px}
+  }
+  @media (prefers-reduced-motion:reduce){ .resumo{transition:none} }
+
+  /* ---------- Cores por posição na arena, não por aparelho ---------- */
+  :root[data-foco="s0"] .corpo:not(.s0), :root[data-foco="s1"] .corpo:not(.s1), :root[data-foco="s2"] .corpo:not(.s2){opacity:var(--fora-op)}
+  :root[data-foco="s0"] .ingresso.s0, :root[data-foco="s1"] .ingresso.s1, :root[data-foco="s2"] .ingresso.s2{opacity:1; background:color-mix(in srgb, var(--c) 7%, transparent); box-shadow:inset 0 0 0 var(--hairline) var(--c)}
+  .corpo.s1{animation-delay:90ms} .corpo.s2{animation-delay:180ms}
+  .vitrine-silhueta{position:relative; display:block; height:clamp(9rem,17vw,12.5rem); aspect-ratio:3/4}
+  .ingresso .suspeito{display:block}
+  .s0{--c:var(--edge)} .s1{--c:var(--pura)} .s2{--c:var(--ultra)}
+
+  /* ---------- Escolha da disputa: 2 ou 3 do catálogo ---------- */
+  .escolha{margin-top:1rem; border:var(--hairline) solid var(--corda); border-radius:var(--raio); background:var(--lona)}
+  .escolha>summary{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .9rem; min-height:48px; padding:.6rem .9rem; cursor:pointer; list-style:none}
+  .escolha>summary::-webkit-details-marker{display:none}
+  .escolha>summary b{font-family:var(--dado); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--giz)}
+  .escolha>summary span{font-family:var(--dado); font-size:.78rem; color:var(--incerteza)}
+  .escolha>summary::after{content:"Trocar"; margin-left:auto; font-family:var(--dado); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--scan)}
+  .escolha[open]>summary::after{content:"Fechar"}
+  .escolha .aviso-sel{margin:0 .9rem .6rem; font-family:var(--dado); font-size:.78rem; color:var(--ouro)}
+  .catalogo{list-style:none; margin:0; padding:.3rem .9rem .9rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr)); gap:.5rem; max-height:min(34rem,62vh); overflow-y:auto; overscroll-behavior:contain}
+  .filtro-cat{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.2rem .9rem .5rem}
+  .filtro-cat input{flex:1 1 12rem; min-height:44px; padding:.4rem .7rem; font:inherit; font-size:.9rem; color:var(--giz); background:var(--lona-2); border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio)}
+  .filtro-cat input:focus-visible{outline:2px solid var(--scan); outline-offset:1px}
+  .filtro-cat .marcas{display:flex; flex-wrap:wrap; gap:.35rem}
+  .filtro-cat button{min-height:44px; padding:.3rem .7rem; font-family:var(--dado); font-size:.75rem; letter-spacing:.06em; color:var(--giz-2); background:transparent; border:var(--hairline) solid var(--corda); border-radius:var(--raio); cursor:pointer}
+  .filtro-cat button small{color:var(--incerteza)}
+  .filtro-cat button[aria-pressed="true"]{color:var(--arena); background:var(--scan); border-color:var(--scan)}
+  .filtro-cat button[aria-pressed="true"] small{color:var(--arena)}
+  .filtro-cat .conta{width:100%; margin:0; font-family:var(--dado); font-size:.72rem; color:var(--incerteza)}
+  .opcao{display:grid; grid-template-columns:auto 2.4rem 1fr; gap:.2rem .6rem; align-items:center; min-height:56px; padding:.45rem .6rem;
+    border:var(--hairline) solid var(--corda); border-radius:var(--raio); cursor:pointer; transition:border-color var(--t-criterio) var(--sai-rapido)}
+  .opcao:hover{border-color:var(--corda-forte)}
+  .opcao input{width:1.1rem; height:1.1rem; margin:0; accent-color:var(--scan)}
+  .opcao:has(input:checked){border-color:var(--c,var(--scan)); background:color-mix(in srgb, var(--c,var(--scan)) 8%, transparent)}
+  .opcao:has(input:disabled:not(:checked)){opacity:.5; cursor:not-allowed}
+  .opcao .mini-foto{width:2.4rem; height:3.2rem; object-fit:cover; border-radius:var(--raio); background:var(--lona-2)}
+  .opcao .txt{min-width:0; font-size:.88rem; line-height:1.25; color:var(--giz)}
+  .opcao .txt small{display:block; font-family:var(--dado); font-size:.72rem; color:var(--incerteza)}
+  .opcao .txt em{font-style:normal; color:var(--ouro)}
+  .silhueta{display:block; width:100%; height:100%}
+  .silhueta rect{fill:var(--lona-2); stroke:var(--c,var(--corda-forte)); stroke-width:2}
+  .silhueta text{fill:var(--incerteza); font-family:var(--dado)}
+  .suspeito{margin:.4rem 0 0; font-family:var(--dado); font-size:.74rem; line-height:1.4; color:var(--ouro)}
+  @media (min-width:48rem){
+    .acoes{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bilhete .comprar{width:auto; display:inline-flex}
+  }
+</style>
+<link rel="stylesheet" href="visual-v3.css">
+</head>
+<body>
+
+<div class="moldura">
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Nocautecel, início">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#E7EDF4" stroke-width="1.2"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z"/><path d="M24 3v42M6 13.5l36 21M42 13.5 6 34.5"/><path d="M24 14l9 5.2v10.4L24 34.8l-9-5.2V19.2Z" stroke-opacity=".6"/></svg>
+      <span><b>NOCAUTE<span>CEL</span></b><small>COMPARADOR DE SMARTPHONES</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#" aria-current="page">Início</a>
+      <a href="#palpite">Palpite</a>
+      <a href="#fita">Especificações</a>
+      <a href="#replay">Testes</a>
+      <a href="#laudo">Metodologia</a>
+    </nav>
+    <div class="selo">
+      <div class="caixa">Comparador Nocautecel · medidas declaradas
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#B7C2CE" stroke-width="1.1"><path d="M8 1v10M3 5h10M4 5 2 10h4Zm8 0-2 5h4ZM5 14h6"/></svg>
+      </div>
+      <div class="pesagem-hora" id="coleta-stamp">ÚLTIMA COLETA 11.09.2026 14h45</div>
+    </div>
+  </header>
+  <figure class="video-abertura" id="video-abertura" hidden></figure>
+
+  <section class="slip" id="palpite" aria-labelledby="t-palpite">
+    <h2 id="t-palpite">Qual merece o seu dinheiro?</h2>
+    <p class="sub">Escolha o que importa. Veja quem leva o cinturão.</p>
+    <p class="aviso-arena" id="arena-aviso" hidden></p>
+    <p class="preco-velho" id="preco-velho" hidden></p>
+    <details class="escolha" id="escolha">
+      <summary><b>Na arena</b><span id="escolha-resumo">S25 Edge × Pura 80 Pro × S26 Ultra</span></summary>
+      <p class="aviso-sel" id="escolha-aviso" hidden></p>
+      <ul class="catalogo" id="catalogo" aria-label="Escolha 2 ou 3 celulares"></ul>
+    </details>
+    <div class="chips" role="group" aria-label="Critério do palpite">
+      <button type="button" data-uso="economia" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM3 11h18M7 15h3"/></svg>Gastar menos</button>
+      <button type="button" data-uso="leveza" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M6 8h12M8 8l-3 7h6ZM16 8l-3 7h6ZM9 20h6"/></svg>No bolso</button>
+      <button type="button" data-uso="foto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 18V8h4l2-3h6l2 3h4v10z"/></svg>Zoom</button>
+      <button type="button" data-uso="bateria" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15v9H3zM18 11h3v3h-3zM6 11v3"/></svg>Capacidade da bateria</button>
+      <button type="button" data-uso="anos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Durar anos</button>
+    </div>
+    <p class="rola-dica">Deslize para o lado para ver todos os critérios.</p>
+
+    <div class="exigencias">
+      <span class="rot" id="rot-exig">Indispensável para mim</span>
+      <div role="group" aria-labelledby="rot-exig">
+        <label class="trava"><input type="checkbox" id="req-google"><span>Play Store ou App Store</span></label>
+        <label class="trava"><input type="checkbox" id="req-5g"><span>5G</span></label>
+      </div>
+      <span class="round-rot" id="round-rot">Round 01 · Menor preço</span>
+    </div>
+
+    <div class="bilhete" id="bilhete" aria-live="polite">
+      <p class="faixa"><span id="s-titulo">Comparação de preços</span><span class="estado" id="s-estado"></span></p>
+      <div class="topo-cartao">
+        <img class="foto" id="s-foto" hidden src="fotos/edge.webp" width="495" height="660" alt="Traseira do Galaxy S25 Edge, em foto de loja." decoding="async" fetchpriority="high">
+        <div>
+          <strong class="campeao" id="s-quem">Sem comparação de preço atual</strong>
+          <p class="linha" id="s-linha">São necessárias duas ofertas recentes e comparáveis.</p>
+        </div>
+      </div>
+      <p class="frase" id="s-frase"></p>
+      <a class="comprar" id="s-comprar" href="#bilheteria">Consultar nas lojas <span class="num" id="s-preco" hidden></span></a>
+      <p class="comissao" id="s-comissao" hidden>(link de afiliado: ganhamos comissão)</p>
+      <p class="outras-lojas" id="s-lojas" hidden></p>
+      <p class="round" id="s-round"></p>
+      <div class="medidor" id="s-medidor">
+        <span class="rot" id="s-medidor-rot">Critério</span>
+        <span class="trilho" aria-hidden="true"><i id="s-medidor-barra"></i></span>
+        <span class="num" id="s-medidor-num"></span>
+      </div>
+      <div class="video-aparelho" id="video-aparelho" hidden></div>
+      <ul class="saldo" id="s-saldo">
+        <li class="mais"><span class="rot">Leva também</span><span id="s-mais">—</span></li>
+        <li class="menos"><span class="rot">Abre mão de</span><span id="s-menos">—</span></li>
+      </ul>
+      <p class="quase" id="s-quase" hidden></p>
+      <div class="acoes">
+        <button type="button" id="s-cartao">Cartão do meu campeão</button>
+        <button type="button" id="s-link">Copiar link desta disputa</button>
+        <button type="button" id="s-copiar">Copiar placar</button>
+        <a href="#pesagem">Ver a pesagem</a>
+      </div>
+      <details class="detalhe">
+        <summary>De onde vem o preço · afiliação</summary>
+        <p class="mercado" id="s-mercado"></p>
+        <p class="mercado" id="s-proxima"></p>
+        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Enquanto um aparelho não tiver o link curto de afiliado, o botão abre a página do produto na Amazon com a tag de afiliado nocautecel-20.</span></p>
+      </details>
+    </div>
+
+    <!-- Os três desafiantes: cada card mostra a medida do critério em disputa. Montados no script. -->
+    <ol class="desafiantes" id="desafiantes" aria-label="Os três aparelhos na disputa"></ol>
+  </section>
+
+  <h1 class="sr" id="titulo-h1">Comparador de celulares: escolha 2 ou 3 e veja quem leva o cinturão</h1>
+
+  <div class="palco" id="pesagem">
+    <div class="palco-rolo">
+      <div class="palco-trilho">
+        <span class="ancora" style="left:25%"></span>
+        <span class="ancora" style="left:42%"></span>
+        <span class="ancora" style="left:60%"></span>
+        <span class="ancora" style="left:85%"></span>
+        <!-- 1 mm = 2,2 unidades · chão em y=600 · medidas declaradas pelos fabricantes -->
+        <svg viewBox="0 0 1200 760" role="img" id="palco-svg" aria-label="Pesagem em escala dos aparelhos escolhidos.">
+          <defs>
+            <radialGradient id="disco" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1A2230"/><stop offset=".7" stop-color="#0E131B"/><stop offset="1" stop-color="#080B10"/></radialGradient>
+            <linearGradient id="borda-disco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3646"/><stop offset="1" stop-color="#07090D"/></linearGradient>
+            <radialGradient id="brilho" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7EC8E8" stop-opacity=".22"/><stop offset="1" stop-color="#7EC8E8" stop-opacity="0"/></radialGradient>
+          </defs>
+
+          <!-- título em contorno -->
+          <text class="t-titulo" id="palco-titulo" x="640" y="158" text-anchor="middle" font-size="156" textLength="960" lengthAdjust="spacing" aria-hidden="true">TRÊS NA BALANÇA</text>
+
+          <!-- trilho da régua -->
+          <text class="mono" x="22" y="40" font-size="15" fill="#E7EDF4" letter-spacing="2">RÉGUA LASER</text>
+          <text class="mono" x="22" y="62" font-size="12.5" fill="#8C98A6" letter-spacing="2">EIXO Z</text>
+          <line class="regua-linha" x1="40" y1="600" x2="40" y2="226" stroke-width="1.2"/>
+          <line x1="150" y1="90" x2="150" y2="690" stroke="#222C3A"/>
+          <g id="regua" class="regua-num" font-size="12"></g>
+          <text class="mono" x="22" y="628" font-size="12" fill="#8C98A6">mm</text>
+          <g aria-hidden="true" stroke="#E7EDF4" stroke-width="1" fill="none">
+            <circle cx="118" cy="600" r="11"/><line x1="100" y1="600" x2="136" y2="600"/><line x1="118" y1="582" x2="118" y2="618"/>
+          </g>
+          <text class="mono" x="118" y="636" font-size="10.5" fill="#8C98A6" text-anchor="middle" letter-spacing="1">ZERO</text>
+
+          <!-- plataforma de calibração -->
+          <ellipse cx="512" cy="636" rx="372" ry="52" fill="url(#brilho)"/>
+          <path d="M140 614 A372 50 0 0 0 884 614 L884 630 A372 50 0 0 1 140 630 Z" fill="url(#borda-disco)"/>
+          <ellipse class="plataforma-topo" cx="512" cy="614" rx="372" ry="50" stroke="#3A4A5E" stroke-width="1"/>
+          <ellipse class="anel" cx="512" cy="614" rx="300" ry="40"/>
+          <ellipse class="anel" cx="512" cy="614" rx="222" ry="30"/>
+          <ellipse class="anel" cx="512" cy="614" rx="140" ry="19"/>
+          <g id="raios" stroke="#E7EDF4" stroke-opacity=".12"></g>
+          <text class="mono" x="512" y="704" font-size="13" fill="#B7C2CE" text-anchor="middle" letter-spacing="3">PLATAFORMA DE CALIBRAÇÃO</text>
+          <g id="eixo-x" class="regua-num" font-size="12.5"></g>
+
+          <g id="corpos"></g>
+
+          <!-- plano de leitura na altura do aparelho em foco -->
+          <g class="leitura" id="leitura"><line x1="40" y1="600" x2="830" y2="600"/></g>
+
+          <g id="tabela-palco"></g>
+        </svg>
+      </div>
+    </div>
+    <p class="palco-dica" id="palco-dica" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>
+      Arraste para ver todos na mesma escala
+    </p>
+  </div>
+
+    <div class="instrumentos" role="list">
+    <div class="inst" role="listitem">
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-fonte"/></svg>
+      <div><b>Fonte: fichas oficiais</b><span>fabricante de cada aparelho · acesso 11 e 12/09/2026</span></div>
+    </div>
+    <div class="inst" role="listitem">
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-metodo"/></svg>
+      <div><b>Escala única</b><span>1 mm = 2,2 unidades · a mesma para todos</span></div>
+    </div>
+    <div class="inst" role="listitem">
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-coleta"/></svg>
+      <div><b id="rot-preco">Coleta 11/09/2026, 14h45</b><span id="rot-preco-sub">Amazon · confira a data de cada aparelho</span></div>
+    </div>
+    <div class="lema"><p>Precisão não é opinião. É fonte. <span aria-hidden="true">✦</span></p></div>
+  </div>
+
+
+  <section id="fita" aria-labelledby="t-fita">
+    <div class="sec-topo">
+      <h2 id="t-fita"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-aparelho"/></svg>A fita métrica</h2>
+      <p>O que o fabricante declara. Em cada linha, o melhor aparece na cor dele; os outros mostram a distância até o melhor. A barra segue o valor, na mesma escala da linha.</p>
+    </div>
+    <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
+    <div class="telemetria rola" id="fita-tabela" role="table" aria-label="Ficha oficial comparada"></div>
+  </section>
+
+  <section id="replay" aria-labelledby="t-replay">
+    <div class="sec-topo">
+      <h2 id="t-replay"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-camera"/></svg>O que a ficha não mostra</h2>
+      <p>O que não é tamanho nem preço. "Sem dado" = não consta na ficha oficial ou não foi conferido.</p>
+    </div>
+    <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
+    <div class="telemetria rola" id="replay-tabela" role="table" aria-label="Fatos fora da ficha"></div>
+  </section>
+
+  <section id="bilheteria" aria-labelledby="t-bilheteria">
+    <div class="sec-topo">
+      <h2 id="t-bilheteria"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-lojas"/></svg>Bilheteria</h2>
+      <p>Valores registrados para consulta, não cotações em tempo real. Confira o preço final na loja.</p>
+    </div>
+    <p class="rola-dica">Deslize para o lado para ver os preços.</p>
+    <div class="bilheteria rola" id="bilheteria-lista"></div>
+  </section>
+
+  <footer class="laudo" id="laudo" aria-labelledby="t-laudo">
+    <h2 id="t-laudo">Metodologia e laudo</h2>
+    <details class="detalhe" open>
+      <summary>Método, escala, preço, bateria, fontes e fotos</summary>
+    <dl>
+      <dt>Método</dt><dd>Comparação das fichas oficiais de cada fabricante, sem medição em bancada. Não somos laboratório acreditado. A régua desenha as medidas declaradas, na mesma escala para todos os aparelhos da arena; dobráveis aparecem dobrados.</dd>
+      <dt>Escala</dt><dd>1 mm = 2,2 unidades do desenho; zero da régua no chão da plataforma. O tamanho de cada corpo vem das medidas declaradas. Quando há foto do aparelho, ela preenche o corpo; sem foto, fica só o contorno.</dd>
+      <dt>Preço</dt><dd id="laudo-preco">Cada preço mostra a data da coleta. Em 15/12/2026 a Amazon bloqueou a leitura automática, então os preços da Amazon continuam os de 11/09/2026 14h45 e de 12/09/2026 à noite. O Motorola Signature 512 GB foi lido na loja oficial em 15/12/2026 às 14h28. Treze anúncios seguem marcados: o preço estava acima de um modelo mais novo da mesma marca.</dd>
+      <dt>Bateria</dt><dd>O critério chama-se <b>capacidade da bateria</b> porque compara mAh declarados, não autonomia: mAh não é hora de tela. Há fabricantes que informam capacidade típica e outros nominal, que são medidas diferentes. A Apple não declara mAh, só horas de vídeo — por isso iPhone aparece "sem mAh declarado" nesse critério, em vez de uma estimativa. "Autonomia" fica reservada a teste comparável, e o único conferido é o do Tom's Guide com o S25 Edge.</dd>
+      <dt>Fontes</dt><dd id="laudo-fontes"></dd>
+      <dt>Fotos</dt><dd id="laudo-fotos"></dd>
+      <dt>Cinturão</dt><dd>Veredito editorial por critério de uso, não nota de qualidade. O preço só dá cinturão com pelo menos duas ofertas verificadas nos últimos sete dias, para as variantes anunciadas e sob as mesmas condições de pagamento, entrega e estado do aparelho. O cartão indica a fonte e data do registro; o link reabre a disputa com os dados disponíveis no momento da visita.</dd>
+      <dt>Fotos, limite</dt><dd>As fotos são de loja ou de uso, de autores diferentes, com fundo e luz diferentes. Padronizamos moldura, proporção e tratamento, não a fotografia. As ilustrações geradas por IA são identificadas e podem divergir em detalhes e cor; confira o produto na fonte oficial. Elas não comprovam medidas nem componentes internos. Sem foto ou ilustração disponível, usamos silhuetas das medidas declaradas.</dd>
+    </dl>
+    </details>
+    <div class="laudo-acoes">
+      <button type="button" class="baixar" id="baixar">Baixar a pesagem (.txt)</button>
+      <span class="aviso" id="aviso-demo">Demo: links ainda sem o link curto de afiliado</span>
+    </div>
+    <nav class="rodape" aria-label="Institucional">
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="divulgacao.html">Divulgação de afiliado</a>
+    </nav>
+    <p class="autor">Feito por Fernando Vale · <a href="mailto:fernando@hermesia.ia.br">fernando@hermesia.ia.br</a></p>
+    <p class="fecho" id="fecho-afiliado">Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Comprar pelos links desta página não custa nada a mais para você. Os preços e a disponibilidade valem para a data e a hora indicadas em cada coleta e podem mudar.</p>
+  </footer>
+</div>
+
+<!-- Resumo do campeão: no celular, o resultado nunca fica longe do polegar. -->
+<div class="resumo" id="resumo" hidden aria-hidden="true">
+  <div class="quem">
+    <b id="r-quem">Galaxy S25 Edge</b>
+    <span id="r-nota">Cinturão · gastar menos</span>
+  </div>
+  <a class="comprar" id="r-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K?tag=nocautecel-20" target="_blank" rel="noopener sponsored nofollow" tabindex="-1">Ver na Amazon</a>
+</div>
+
+<script src="catalogo.js"></script>
+<script src="arena.js"></script>
+<script>
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const K = 2.2, CHAO = 600;
+
+  // Régua vertical: marca a cada 5 mm, número a cada 10 mm
+  (function(){
+    const g = document.getElementById("regua");
+    for (let mm = 0; mm <= 170; mm += 5){
+      const y = CHAO - mm * K, maior = mm % 10 === 0;
+      g.appendChild(el("line", {x1: 40, x2: maior ? 54 : 48, y1: y, y2: y, class: "regua-linha"}));
+      if (mm % 20 === 0){ const t = el("text", {x: 62, y: y + 4}); t.textContent = mm; g.appendChild(t); }
+    }
+  })();
+
+  // Eixo horizontal da plataforma: -80 a +80 mm na mesma escala
+  (function(){
+    const g = document.getElementById("eixo-x"), cx = 512, y = 726;
+    g.appendChild(el("line", {x1: cx - 80 * K, x2: cx + 80 * K, y1: y, y2: y, class: "regua-linha"}));
+    for (let mm = -80; mm <= 80; mm += 10){
+      const x = cx + mm * K, maior = mm % 40 === 0;
+      g.appendChild(el("line", {x1: x, x2: x, y1: y, y2: y - (maior ? 10 : 5), class: "regua-linha"}));
+      if (maior){ const t = el("text", {x: x, y: y + 18, "text-anchor": "middle"}); t.textContent = (mm > 0 ? "+" : mm < 0 ? "−" : "") + Math.abs(mm) + (mm === 80 ? " mm" : ""); g.appendChild(t); }
+    }
+    // raios do disco
+    const r = document.getElementById("raios");
+    for (let a = 0; a < 360; a += 10){
+      const rad = a * Math.PI / 180;
+      r.appendChild(el("line", {x1: 512 + Math.cos(rad) * 140, y1: 614 + Math.sin(rad) * 19, x2: 512 + Math.cos(rad) * 372, y2: 614 + Math.sin(rad) * 50}));
+    }
+  })();
+
+
+  // ---------- Bilhete: palpite, mercado (pesagem.json) e conferência do round ----------
+  // Os preços vivem em pesagem.json e são coletados à mão. O que está aqui é só a cópia de
+  // segurança, usada quando o arquivo não carrega (abrir o HTML direto do disco, por exemplo).
+  const PESAGEM_LOCAL = {
+    coletado_em:"2026-09-11T14:45:00-03:00", proxima:null, fonte:"amazon.com.br, CEP padrão de São Paulo",
+    itens:{
+      edge:{preco:3799.05, asin:"B0F8PHM63K", tipo:"produto", gb:512, condicao:"novo, vendedor Magalu. na Amazon; conferir reputação"},
+      pura:{preco:3999.00, asin:"B0FDKNBCQ8", tipo:"produto", gb:512, condicao:"novo, cor preta; enviado pela Amazon, vendido por Imagem Hitech FULL"},
+      ultra:{preco:6749.10, asin:"B0GKQK9ZVT", tipo:"produto", gb:256, condicao:"novo, cor branca, vendido e enviado por Amazon.com.br"}
+    },
+    anterior:{coletado_em:"2026-09-10T00:00:00-03:00", itens:{edge:{preco:3799.05}, pura:{preco:3999.00}, ultra:{preco:10092.90}}}
+  };
+
+  const brl = n => n == null || Number.isNaN(Number(n)) ? "preço indisponível" : "R$ " + Number(n).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+  const dia = iso => new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit", timeZone:"America/Sao_Paulo"});
+  const hora = iso => new Date(iso).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"}).replace(":", "h");
+
+  // Ficha: vem de catalogo.js (lida na ficha oficial de cada fabricante). Preço entra pela pesagem.
+  // A arena usa só os escolhidos (2 ou 3); a cor segue a posição, não o aparelho.
+  const PADRAO = ["edge","pura","ultra"];
+  const aparelhos = window.CATALOGO || {};
+  let CHAVES = PADRAO.slice();
+  const cor = k => "var(--s" + Math.max(0, CHAVES.indexOf(k)) + ")";
+  const corHex = k => ["#8CD8FF","#FF6B86","#C4A8FF"][Math.max(0, CHAVES.indexOf(k))];
+  const fotoDe = k => aparelhos[k] && aparelhos[k].foto ? "fotos/" + (aparelhos[k].foto.arquivoLocal || k) + ".webp" : null;
   const dataBR = iso => iso.split("-").reverse().join("/");
   const fmt = n => n.toLocaleString("pt-BR");
   const busca = {};
