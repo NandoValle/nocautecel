@@ -7,7 +7,7 @@ const NUCLEO_FIXO = [
   "/catalogo.js", "/arena.js",
   "/fontes/big-shoulders-display-latin.woff2", "/fontes/archivo-latin.woff2", "/fontes/chivo-mono-latin.woff2",
   "/fundos/tech-hex.svg", "/icones.svg", "/fotos/edge.webp",
-  "/icones/icone-192.png", "/icones/icone-512.png", "/icones/icone-maskable-512.png", "/icones/apple-touch-icon.png",
+  "/icones/icone.svg", "/icones/icone-maskable.svg",
   "/manifest.webmanifest"
 ];
 const NUCLEO_REDE = [
