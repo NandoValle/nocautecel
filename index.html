@@ -662,7 +662,7 @@
     </dl>
     </details>
     <div class="laudo-acoes">
-      <button type="button" class="baixar" id="baixar">Baixar a pesagem (.txt)</button>
+      <button type="button" class="baixar" id="baixar">Baixar a pesagem (PDF)</button>
       <span class="aviso" id="aviso-demo">Demo: links ainda sem o link curto de afiliado</span>
     </div>
     <nav class="rodape" aria-label="Institucional">
@@ -1734,9 +1734,9 @@
   });
 
   document.getElementById("baixar").addEventListener("click", () => {
-    const blob = new Blob([textoPesagem()], {type:"text/plain;charset=utf-8"});
+    const blob = pdfPesagem();
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "nocautecel-" + CHAVES.join("-") + ".txt";
+    a.href = URL.createObjectURL(blob); a.download = "nocautecel-pesagem-" + CHAVES.join("-") + ".pdf";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });

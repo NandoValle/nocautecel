@@ -289,3 +289,134 @@ function textoPesagem(){
   L.push("", "(!) preço acima de um modelo mais novo da mesma marca. Confira o anúncio antes de comprar.", "Preço muda. Confira na loja antes de pagar.");
   return L.join("\r\n");
 }
+
+// ---------- Laudo em PDF (gerado no navegador, sem biblioteca) ----------
+// Fontes padrão Helvetica/Helvetica-Bold com WinAnsiEncoding (acentos do PT-BR e "·" saem certos).
+const PDF_W = [
+[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,500,556,500,222,556,333,1000,556,556,333,1000,667,333,1000,500,611,500,500,222,222,333,333,350,556,1000,333,1000,500,333,944,500,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],
+[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,500,556,500,278,556,500,1000,556,556,333,1000,667,333,1000,500,611,500,500,278,278,500,500,350,556,1000,333,1000,556,333,944,500,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+// Texto -> bytes WinAnsi. O que não existe na WinAnsi vira equivalente seguro.
+function pdfBytes(t){
+  const troca = {"\u2013":"-","\u2014":"-","\u2212":"-","\u2010":"-","\u2011":"-","\u201c":'"',"\u201d":'"',"\u201e":'"',"\u2018":"'","\u2019":"'","\u2192":"->","\u2190":"<-","\u2026":"...","\u00a0":" ","\u2022":"·","\u26a0":"(!)","\u2715":"x","\u2716":"x","\u2248":"~"};
+  const out = [];
+  for (const ch of String(t).normalize("NFC").replace(/[\u2010-\u2015\u2212\u201c\u201d\u201e\u2018\u2019\u2192\u2190\u2026\u00a0\u2022\u26a0\ufe0f\u2715\u2716\u2248]/g, c => troca[c] || "")){
+    const n = ch.codePointAt(0);
+    if (n === 9) { out.push(32); continue; }
+    if (n >= 32 && n <= 126 || n >= 160 && n <= 255) out.push(n);
+    else if (n === 0x20ac) out.push(128);
+    else { const s = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); for (const c2 of s){ const m = c2.codePointAt(0); out.push(m >= 32 && m <= 126 ? m : 63); } }
+  }
+  return out;
+}
+function pdfLarg(bytes, negrito, tam){ let w = 0; const T = PDF_W[negrito ? 1 : 0]; for (const b of bytes) w += T[b - 32] || 500; return w * tam / 1000; }
+function pdfEsc(bytes){ let s = ""; for (const b of bytes) s += (b === 40 || b === 41 || b === 92) ? "\\" + String.fromCharCode(b) : b < 32 || b > 126 ? "\\" + b.toString(8).padStart(3, "0") : String.fromCharCode(b); return s; }
+// Quebra em linhas que cabem na largura; palavras longas (URLs) quebram depois de "/" ou no caractere.
+function pdfQuebra(texto, negrito, tam, larg){
+  const cabe = b => pdfLarg(b, negrito, tam) <= larg;
+  const linhas = []; let atual = [];
+  for (const palavra of String(texto).split(/\s+/).filter(Boolean)){
+    let p = pdfBytes(palavra);
+    const tenta = atual.length ? atual.concat([32], p) : p;
+    if (cabe(tenta)) { atual = tenta; continue; }
+    if (atual.length) linhas.push(atual);
+    atual = [];
+    while (!cabe(p)){
+      let corte = 0, barra = 0;
+      for (let i = 1; i <= p.length; i++){ if (!cabe(p.slice(0, i))) break; corte = i; if (p[i - 1] === 47) barra = i; }
+      corte = Math.max(1, barra > corte * 0.5 ? barra : corte);
+      linhas.push(p.slice(0, corte)); p = p.slice(corte);
+    }
+    atual = p;
+  }
+  if (atual.length || !linhas.length) linhas.push(atual);
+  return linhas;
+}
+function pdfPesagem(){
+  const A4 = [595.28, 841.89], M = 46, LARG = A4[0] - 2 * M, BASE = 52;
+  const paginas = []; let ops = [], y = 0;
+  const nova = () => { ops = []; paginas.push(ops); y = A4[1] - M; };
+  const espaco = h => { if (y - h < BASE) nova(); };
+  const escreve = (bytes, x, yy, negrito, tam, cor) => ops.push((cor || "0 0 0") + " rg BT /" + (negrito ? "F2" : "F1") + " " + tam + " Tf " + x.toFixed(1) + " " + yy.toFixed(1) + " Td (" + pdfEsc(bytes) + ") Tj ET");
+  const linha = (x1, yy, x2, cor, lw) => ops.push((cor || "0.75 0.77 0.8") + " RG " + (lw || 0.6) + " w " + x1.toFixed(1) + " " + yy.toFixed(1) + " m " + x2.toFixed(1) + " " + yy.toFixed(1) + " l S");
+  const par = (texto, o) => {
+    o = o || {}; const tam = o.tam || 9.5, alt = tam * 1.35, recuo = o.recuo || 0;
+    for (const l of pdfQuebra(texto, o.b, tam, LARG - recuo)){ espaco(alt); y -= alt; escreve(l, M + recuo, y, o.b, tam, o.cor); }
+    y -= o.depois || 0;
+  };
+  const secao = texto => { espaco(40); y -= 12; par(texto.toUpperCase(), {b:true, tam:11, depois:3}); linha(M, y, M + LARG, "0.1 0.12 0.16", 1); y -= 4; };
+  nova();
+  escreve(pdfBytes("NOCAUTECEL"), M, y - 10, true, 10, "0.35 0.38 0.43");
+  y -= 36; escreve(pdfBytes("Nocautecel - Pesagem"), M, y, true, 22);
+  y -= 18; par("Gerado em " + new Date().toLocaleDateString("pt-BR") + " · nocautecel.com", {tam:9, cor:"0.35 0.38 0.43", depois:6});
+  linha(M, y, M + LARG, "0.1 0.12 0.16", 1.4); y -= 6;
+  par("Arena: " + CHAVES.map(k => aparelhos[k].nome).join(" × "), {b:true, tam:11, depois:2});
+  par("Método: fichas oficiais comparadas, sem medição em bancada. Não somos laboratório acreditado.", {tam:9, cor:"0.25 0.27 0.3"});
+
+  secao("Pesagem");
+  const n = CHAVES.length, ROT = 104, COL = (LARG - ROT) / n, PAD = 5, TAM = 9, ALT = 12.2;
+  const linhasTab = [
+    ["Preço registrado", k => brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k])],
+    ["Coleta", k => rotuloColeta(P.itens[k])],
+    ["A x L x E (mm)", k => fmt(aparelhos[k].alt) + "x" + fmt(aparelhos[k].larg) + "x" + fmt(aparelhos[k].esp)],
+    ["Peso", k => pesoTxt(aparelhos[k])],
+    ["Tela", k => aparelhos[k].tela || "não consta"],
+    ["Bateria", k => aparelhos[k].bateria == null ? "sem mAh declarado" : fmt(aparelhos[k].bateria) + " mAh"],
+    ["Câmera principal", k => aparelhos[k].cam == null ? "não consta" : aparelhos[k].cam + " MP"],
+    ["Zoom óptico", k => aparelhos[k].zoom == null ? "não consta" : aparelhos[k].zoom + "x"],
+    ["5G", k => aparelhos[k].g5 === true ? "sim" : aparelhos[k].g5 === false ? "não" : "não consta"],
+    ["Segurança até", k => aparelhos[k].seg ? dataBR(aparelhos[k].seg) : "não consta"]
+  ];
+  const desenhaLinha = (celulas, negrito, fundo) => {
+    const quebradas = celulas.map((c, i) => pdfQuebra(c, negrito || i === 0, TAM, (i ? COL : ROT) - 2 * PAD));
+    const h = Math.max(...quebradas.map(q => q.length)) * ALT + 2 * PAD - 2;
+    espaco(h);
+    if (fundo) ops.push(fundo + " rg " + M + " " + (y - h).toFixed(1) + " " + LARG.toFixed(1) + " " + h.toFixed(1) + " re f");
+    quebradas.forEach((q, i) => {
+      const x = M + (i ? ROT + (i - 1) * COL : 0) + PAD;
+      q.forEach((l, j) => escreve(l, x, y - PAD - TAM + 1 - j * ALT, negrito || i === 0, TAM, i === 0 && !negrito ? "0.25 0.27 0.3" : "0 0 0"));
+    });
+    y -= h; linha(M, y, M + LARG);
+  };
+  desenhaLinha([""].concat(CHAVES.map(k => aparelhos[k].nome)), true, "0.91 0.92 0.94");
+  linhasTab.forEach(l => desenhaLinha([l[0]].concat(CHAVES.map(l[1]))));
+
+  secao("Fontes");
+  CHAVES.forEach(k => par("- " + aparelhos[k].nome + ": " + aparelhos[k].fonte.url + " (acesso " + aparelhos[k].fonte.acesso + ")", {tam:9, depois:2}));
+
+  secao("Avisos");
+  par("(!) preço acima de um modelo mais novo da mesma marca. Confira o anúncio antes de comprar.", {depois:2});
+  par("Preço muda. Confira na loja antes de pagar.", {depois:2});
+  const afil = document.getElementById("fecho-afiliado");
+  if (afil && afil.textContent.trim()) par(afil.textContent.trim().replace(/\s+/g, " "), {depois:2});
+
+  paginas.forEach((p, i) => {
+    ops = p;
+    linha(M, 40, M + LARG);
+    escreve(pdfBytes("nocautecel.com · Pesagem"), M, 28, false, 8, "0.35 0.38 0.43");
+    const num = pdfBytes("Página " + (i + 1) + " de " + paginas.length);
+    escreve(num, M + LARG - pdfLarg(num, false, 8), 28, false, 8, "0.35 0.38 0.43");
+  });
+
+  const objs = [];
+  const nPag = paginas.length, idFonte1 = 3 + 2 * nPag, idFonte2 = idFonte1 + 1;
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2] = "<< /Type /Pages /Kids [" + paginas.map((_, i) => (3 + 2 * i) + " 0 R").join(" ") + "] /Count " + nPag + " >>";
+  paginas.forEach((p, i) => {
+    const fluxo = p.join("\n");
+    objs[3 + 2 * i] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + A4[0] + " " + A4[1] + "] /Resources << /Font << /F1 " + idFonte1 + " 0 R /F2 " + idFonte2 + " 0 R >> >> /Contents " + (4 + 2 * i) + " 0 R >>";
+    objs[4 + 2 * i] = "<< /Length " + fluxo.length + " >>\nstream\n" + fluxo + "\nendstream";
+  });
+  objs[idFonte1] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[idFonte2] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  const info = idFonte2 + 1;
+  objs[info] = "<< /Title (" + pdfEsc(pdfBytes("Nocautecel - Pesagem")) + ") /Creator (nocautecel.com) >>";
+  let pdf = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"; const pos = [];
+  for (let i = 1; i < objs.length; i++){ pos[i] = pdf.length; pdf += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+  const xref = pdf.length;
+  pdf += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+  for (let i = 1; i < objs.length; i++) pdf += String(pos[i]).padStart(10, "0") + " 00000 n \n";
+  pdf += "trailer\n<< /Size " + objs.length + " /Root 1 0 R /Info " + info + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+  return new Blob([bytes], {type:"application/pdf"});
+}
