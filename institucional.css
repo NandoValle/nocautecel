@@ -20,4 +20,5 @@ p,li{color:var(--giz-2)}
 .rodape a[aria-current="page"]{color:var(--ciano)}
 .contato{display:inline-flex; align-items:center; min-height:48px; padding:.6rem 1rem; background:#00E5FF; color:#07090D; text-decoration:none; font-weight:600}
 .contato:hover,.contato:focus-visible{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--ciano); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}

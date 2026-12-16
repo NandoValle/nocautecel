@@ -21,8 +21,8 @@ body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 }
 
 /* 2) Links de texto: o reset "a{color:inherit}" voltou a valer, então o corpo do texto precisa de destaque próprio */
-.laudo p a, .laudo dd a, .laudo li a, .credito a, .mercado a, .conta a, main p a, .moldura p a{color:var(--ciano); text-decoration-thickness:1px; text-underline-offset:.2em}
-.laudo p a:hover, .laudo dd a:hover, .moldura p a:hover{color:#fff}
+.laudo p a, .laudo dd a, .laudo li a, .credito a, .mercado a, .conta a, main p a, .moldura p a:not(.contato){color:var(--ciano); text-decoration-thickness:1px; text-underline-offset:.2em}
+.laudo p a:hover, .laudo dd a:hover, .moldura p a:hover:not(.contato){color:#fff}
 
 /* 3) Marca */
 .marca b{font-family:var(--poster); font-weight:900; font-size:1.7rem; letter-spacing:.14em}
@@ -52,6 +52,7 @@ h2{position:relative}
 /* 8) Ícones (Envato Elements · "50 Smartphone Line Icons", IconBunny): traço fino em ciano, via sprite icones.svg */
 .ico{flex:none; fill:currentColor; color:var(--ciano); width:1.6rem; height:2.6rem}
 .ico-inst{width:2.1rem; height:3.2rem; margin-right:.2rem; opacity:.95}
+.inst svg.ico-inst{width:2.1rem; height:3.2rem; color:var(--ciano)}
 .ico-h2{display:inline-block; vertical-align:-.1em; width:.5em; height:.8em; margin-right:.3em}
 
 /* 9) Fundo tecnológico (Envato Elements · "Abstract Monochrome Tech Grid Background", NeoSketch): só no topo, sem fixed (barato no celular) */
