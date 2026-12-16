@@ -33,7 +33,7 @@ function montaCatalogo(aoMudar){
     const f = fotoDe(k);
     li.innerHTML = '<label class="opcao"><input type="checkbox" value="' + k + '">' +
       (f ? '<img class="mini-foto" src="' + f + '" alt="' + htmlEsc(a.foto && a.foto.alt ? a.foto.alt : a.nome) + '" loading="lazy" decoding="async" width="60" height="80">' : '<span class="mini-foto">' + silhueta(k) + '</span>') +
-      '<span class="txt">' + htmlEsc(a.nome) + '<small>' + brl(it.preco) + (capTxt(it) ? ' · ' + capTxt(it) : '') +
+      '<span class="txt">' + htmlEsc(a.nome) + '<small>' + brl(it.preco) + ' registrado' + (capTxt(it) ? ' · ' + capTxt(it) : '') +
       (it.suspeito ? ' · <em>preço a conferir</em>' : '') + (a.foto?.tipo === 'ia' ? ' · ilustração IA' : '') + '</small></span></label>';
     li.dataset.marca = a.marca;
     li.dataset.busca = tiraAcento(a.nome + " " + a.curto + " " + a.marca);
@@ -205,9 +205,7 @@ function desenhaFita(){
       CHAVES.map((k, i) => { const r = f(k); return '<div class="v s' + i + (r[1] || '') + '" role="cell"><span class="val">' + htmlEsc(r[0]) + '</span></div>'; }).join("") + '</div>';
   };
 
-  const rotPreco = "Coleta";
-  num(rotPreco, "data em cada coluna", k => P.itens[k].preco, k => brl(P.itens[k].preco).replace(/,\d\d$/, ""), true, d => brl(d).replace(/,\d\d$/, ""),
-      k => rotuloColeta(P.itens[k]) + (P.itens[k].preco_origem === "motorola" ? " · Motorola" : " · Amazon") + (P.itens[k].suspeito ? " · preço a conferir" : "") + (coletaVelha(isoColeta(P.itens[k])) ? " · mais de 7 dias" : ""), true);
+  txt("Preço registrado", "histórico · consulte na loja", k => [brl(P.itens[k].preco) + " · " + carimboOferta(P.itens[k])]);
   num("Espessura", "menos é melhor · dobráveis dobrados", k => aparelhos[k].esp, k => fmt(aparelhos[k].esp) + " mm", true, d => fmt(Math.round(d * 100) / 100) + " mm");
   num("Peso", "menos é melhor", k => aparelhos[k].peso, k => aparelhos[k].peso + " g", true, d => d + " g");
   txt("Altura × largura", "dobráveis dobrados", k => [fmt(aparelhos[k].alt) + " × " + fmt(aparelhos[k].larg) + " mm"]);
@@ -249,7 +247,7 @@ function desenhaBilheteria(){
     const cap = capTxt(it) || "capacidade não conferida";
     return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + (condicaoPublica(it) ? ' · ' + htmlEsc(condicaoPublica(it)) : '') +
       (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
-      '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(rotuloColeta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
+      '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(carimboOferta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
       '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a>' +
       lojasExtras(k).map(l => '<a class="loja-extra" href="' + l.href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(l.nome) + '</a>').join("") +
       '</article>';
@@ -276,8 +274,8 @@ function textoPesagem(){
     "Método: fichas oficiais comparadas, sem medição em bancada. Não somos laboratório acreditado.", ""];
   const lin = (rot, f) => L.push(col(rot, 22) + CHAVES.map(k => col(f(k), 26)).join(""));
   lin("", k => aparelhos[k].curto);
-  lin("Preço", k => brl(P.itens[k].preco) + " · " + (P.itens[k].preco_origem === "motorola" ? "Motorola" : "Amazon") + (P.itens[k].suspeito ? " (!)" : ""));
-  lin("Coleta", k => P.itens[k].coleta || dia(P.coletado_em));
+  lin("Preço registrado", k => brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k]));
+  lin("Coleta", k => rotuloColeta(P.itens[k]));
   lin("A x L x E (mm)", k => fmt(aparelhos[k].alt) + "x" + fmt(aparelhos[k].larg) + "x" + fmt(aparelhos[k].esp));
   lin("Peso", k => pesoTxt(aparelhos[k]));
   lin("Tela", k => aparelhos[k].tela || "não consta");

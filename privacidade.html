@@ -13,10 +13,12 @@
 <meta property="og:description" content="Site estático: sem cadastro, sem formulário e com aviso sobre cookies de afiliado.">
 <meta property="og:url" content="https://nocautecel.com/privacidade.html">
 <meta property="og:image" content="https://nocautecel.com/fotos/edge.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fontes/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/chivo-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fontes.css">
 <link rel="stylesheet" href="institucional.css">
+<link rel="stylesheet" href="visual-v3.css">
 </head>
 <body>
 <div class="moldura">
@@ -28,7 +30,7 @@
   <h2>O que o site guarda</h2>
   <p>O Nocautecel é um site estático. Não há conta, não há formulário e não há servidor nosso recebendo o que você escreve. O palpite da arena fica só no seu navegador, na memória local chamada <span lang="en">localStorage</span>, com a chave <span lang="en">nocautecel:palpite</span>. Apagar os dados do site no navegador apaga esse palpite.</p>
   <h2>Cookies</h2>
-  <p>O Nocautecel não instala cookie de anúncio nem cookie de sessão. As letras da página vêm do Google Fonts. Ao carregar essas letras, o seu navegador fala com os servidores do Google, que podem registrar o endereço de rede da conexão, conforme a política do Google.</p>
+  <p>O Nocautecel não instala cookie de anúncio nem cookie de sessão. As fontes da página são servidas pelo próprio site, então o seu navegador não se conecta aos servidores do Google para carregá-las.</p>
   <p>Quando você clica num link de loja, sai do Nocautecel. Amazon, Awin, Rakuten e as lojas (como KaBuM!, Samsung, Motorola, Fast Shop e LG) podem gravar os cookies deles para saber que a visita veio daqui e, se a compra for qualificada, contar uma comissão. Esses cookies são deles, não nossos. O player de vídeo oficial só é pedido ao YouTube (domínio youtube-nocookie.com) depois que você clica na capa.</p>
   <h2>Links de afiliado</h2>
   <p>Alguns botões são links de afiliado. A comissão não aumenta o preço. A explicação completa está na página <a href="divulgacao.html">Divulgação de afiliado</a>.</p>

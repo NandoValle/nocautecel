@@ -14,9 +14,10 @@
 <meta property="og:url" content="https://nocautecel.com/">
 <meta property="og:image" content="https://nocautecel.com/fotos/edge.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Archivo:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fontes/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/chivo-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fontes.css">
 <style>
   :root{
     --poster:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
@@ -39,7 +40,7 @@
   .edge{--c:var(--edge)} .pura{--c:var(--pura)} .ultra{--c:var(--ultra)}
   *{box-sizing:border-box}
   html{background:var(--arena); overflow-x:clip}
-  body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip}
+  body{margin:0; color:var(--giz); font-family:var(--texto); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip;
     background:radial-gradient(1100px 520px at 45% 78%, rgba(90,140,190,.10), transparent 70%), var(--arena)}
   a{color:inherit}
   p{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
@@ -377,6 +378,7 @@
     padding:.55rem clamp(.75rem,3vw,1rem); padding-bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
     background:#0D1117; border-top:1px solid #00E5FF; transform:translateY(110%); transition:transform .2s var(--sai-rapido)}
   .resumo.vem{transform:none}
+  .resumo[hidden], #s-medidor[hidden], #s-saldo[hidden], #s-preco[hidden]{display:none}
   .resumo .quem{flex:1; min-width:0}
   .resumo b{display:block; font-family:var(--poster); font-weight:800; font-size:1.15rem; line-height:1.05; text-transform:uppercase; color:var(--c,var(--cor-ativa)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .resumo span{display:block; font-family:var(--dado); font-size:.76rem; color:var(--giz-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -445,6 +447,7 @@
     .bilhete .comprar{width:auto; display:inline-flex}
   }
 </style>
+<link rel="stylesheet" href="visual-v3.css">
 </head>
 <body>
 
@@ -499,16 +502,16 @@
     </div>
 
     <div class="bilhete" id="bilhete" aria-live="polite">
-      <p class="faixa"><span id="s-titulo">Cinturão · gastar menos</span><span class="estado" id="s-estado"></span></p>
+      <p class="faixa"><span id="s-titulo">Comparação de preços</span><span class="estado" id="s-estado"></span></p>
       <div class="topo-cartao">
-        <img class="foto" id="s-foto" src="fotos/edge.webp" width="495" height="660" alt="Traseira do Galaxy S25 Edge, em foto de loja." decoding="async" fetchpriority="high">
+        <img class="foto" id="s-foto" hidden src="fotos/edge.webp" width="495" height="660" alt="Traseira do Galaxy S25 Edge, em foto de loja." decoding="async" fetchpriority="high">
         <div>
-          <strong class="campeao" id="s-quem">Galaxy S25 Edge</strong>
-          <p class="linha" id="s-linha">R$ 3.799,05 no Pix · 512 GB</p>
+          <strong class="campeao" id="s-quem">Sem comparação de preço atual</strong>
+          <p class="linha" id="s-linha">São necessárias duas ofertas recentes e comparáveis.</p>
         </div>
       </div>
       <p class="frase" id="s-frase"></p>
-      <a class="comprar" id="s-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K" target="_blank" rel="noopener sponsored nofollow">Ver na Amazon <span class="num" id="s-preco">R$ 3.799,05</span></a>
+      <a class="comprar" id="s-comprar" href="#bilheteria">Consultar nas lojas <span class="num" id="s-preco" hidden></span></a>
       <p class="comissao" id="s-comissao" hidden>(link de afiliado: ganhamos comissão)</p>
       <p class="outras-lojas" id="s-lojas" hidden></p>
       <p class="round" id="s-round"></p>
@@ -601,15 +604,15 @@
 
     <div class="instrumentos" role="list">
     <div class="inst" role="listitem">
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 4h14l8 8v24H10Z"/><path d="M24 4v8h8M15 20h12M15 25h12M15 30h8"/></svg>
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-fonte"/></svg>
       <div><b>Fonte: fichas oficiais</b><span>fabricante de cada aparelho · acesso 11 e 12/09/2026</span></div>
     </div>
     <div class="inst" role="listitem">
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 5v28M8 11h24M11 11 5 23h12Zm18 0-6 12h12ZM13 35h14"/><circle cx="20" cy="7" r="2"/></svg>
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-metodo"/></svg>
       <div><b>Escala única</b><span>1 mm = 2,2 unidades · a mesma para todos</span></div>
     </div>
     <div class="inst" role="listitem">
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10"/></svg>
+      <svg class="ico ico-inst" aria-hidden="true" focusable="false"><use href="icones.svg#i-coleta"/></svg>
       <div><b id="rot-preco">Coleta 11/09/2026, 14h45</b><span id="rot-preco-sub">Amazon · confira a data de cada aparelho</span></div>
     </div>
     <div class="lema"><p>Precisão não é opinião. É fonte. <span aria-hidden="true">✦</span></p></div>
@@ -618,7 +621,7 @@
 
   <section id="fita" aria-labelledby="t-fita">
     <div class="sec-topo">
-      <h2 id="t-fita">A fita métrica</h2>
+      <h2 id="t-fita"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-aparelho"/></svg>A fita métrica</h2>
       <p>O que o fabricante declara. Em cada linha, o melhor aparece na cor dele; os outros mostram a distância até o melhor. A barra segue o valor, na mesma escala da linha.</p>
     </div>
     <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
@@ -627,7 +630,7 @@
 
   <section id="replay" aria-labelledby="t-replay">
     <div class="sec-topo">
-      <h2 id="t-replay">O que a ficha não mostra</h2>
+      <h2 id="t-replay"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-camera"/></svg>O que a ficha não mostra</h2>
       <p>O que não é tamanho nem preço. "Sem dado" = não consta na ficha oficial ou não foi conferido.</p>
     </div>
     <p class="rola-dica">Deslize para o lado para ver a tabela.</p>
@@ -636,8 +639,8 @@
 
   <section id="bilheteria" aria-labelledby="t-bilheteria">
     <div class="sec-topo">
-      <h2 id="t-bilheteria">Bilheteria</h2>
-      <p>O preço aceso é o do seu critério. A data ao lado é a da coleta: confira na loja antes de pagar.</p>
+      <h2 id="t-bilheteria"><svg class="ico ico-h2" aria-hidden="true" focusable="false"><use href="icones.svg#i-lojas"/></svg>Bilheteria</h2>
+      <p>Valores registrados para consulta, não cotações em tempo real. Confira o preço final na loja.</p>
     </div>
     <p class="rola-dica">Deslize para o lado para ver os preços.</p>
     <div class="bilheteria rola" id="bilheteria-lista"></div>
@@ -654,7 +657,7 @@
       <dt>Bateria</dt><dd>O critério chama-se <b>capacidade da bateria</b> porque compara mAh declarados, não autonomia: mAh não é hora de tela. Há fabricantes que informam capacidade típica e outros nominal, que são medidas diferentes. A Apple não declara mAh, só horas de vídeo — por isso iPhone aparece "sem mAh declarado" nesse critério, em vez de uma estimativa. "Autonomia" fica reservada a teste comparável, e o único conferido é o do Tom's Guide com o S25 Edge.</dd>
       <dt>Fontes</dt><dd id="laudo-fontes"></dd>
       <dt>Fotos</dt><dd id="laudo-fotos"></dd>
-      <dt>Cinturão</dt><dd>Veredito editorial por critério de uso, não nota de qualidade. O cartão do campeão e o link da disputa carregam o critério escolhido e a data da coleta: quem receber consegue refazer a mesma comparação.</dd>
+      <dt>Cinturão</dt><dd>Veredito editorial por critério de uso, não nota de qualidade. O preço só dá cinturão com pelo menos duas ofertas verificadas nos últimos sete dias, para as variantes anunciadas e sob as mesmas condições de pagamento, entrega e estado do aparelho. O cartão indica a fonte e data do registro; o link reabre a disputa com os dados disponíveis no momento da visita.</dd>
       <dt>Fotos, limite</dt><dd>As fotos são de loja ou de uso, de autores diferentes, com fundo e luz diferentes. Padronizamos moldura, proporção e tratamento, não a fotografia. As ilustrações geradas por IA são identificadas e podem divergir em detalhes e cor; confira o produto na fonte oficial. Elas não comprovam medidas nem componentes internos. Sem foto ou ilustração disponível, usamos silhuetas das medidas declaradas.</dd>
     </dl>
     </details>
@@ -674,7 +677,7 @@
 </div>
 
 <!-- Resumo do campeão: no celular, o resultado nunca fica longe do polegar. -->
-<div class="resumo" id="resumo" aria-hidden="true">
+<div class="resumo" id="resumo" hidden aria-hidden="true">
   <div class="quem">
     <b id="r-quem">Galaxy S25 Edge</b>
     <span id="r-nota">Cinturão · gastar menos</span>
@@ -835,6 +838,46 @@
     if (Number.isNaN(t)) return false;
     return (Date.now() - t) > 7 * 24 * 60 * 60 * 1000;
   }
+  const SEM_PRECO = "Sem comparação de preço atual";
+  const MOTIVO_PRECO = "O cinturão exige duas ofertas recentes e comparáveis.";
+  function fontePreco(it){
+    const destino = urlHttps(it?.preco_url);
+    if (destino){
+      const h = new URL(destino).hostname.replace(/^www\./, "");
+      if (h === "motorola.com.br") return "Motorola";
+      if (h === "amazon.com.br") return "Amazon";
+      return h;
+    }
+    return it?.preco_origem || "Amazon (registro histórico)";
+  }
+  function carimboOferta(it){
+    return fontePreco(it) + " · " + rotuloColeta(it);
+  }
+  // Só dados editoriais explícitos entram no placar: oferta com variante/capacidade
+  // conferida, preço final e as mesmas condições de compra e entrega. Valores legados
+  // ou de busca continuam visíveis no histórico, mas nunca são tratados como ofertas.
+  function ofertaComparavel(k, fonte = P, agora = Date.now()){
+    const it = fonte.itens?.[k];
+    const t = Date.parse(it?.coleta_iso);
+    const base = it?.base_comparacao;
+    if (it?.tipo !== "produto" || it.suspeito || it.oferta_verificada !== true ||
+        !Number.isFinite(it.preco) || it.preco <= 0 || !Number.isInteger(it.gb) || it.gb <= 0 ||
+        !urlHttps(it.preco_url) || typeof base !== "string" || !base.trim() ||
+        !Number.isFinite(t) || t > agora || agora - t > 7 * 86400000) return null;
+    return {preco: it.preco, base: base.trim()};
+  }
+  function precosComparados(chaves){
+    const ofertas = chaves.map(k => [k, ofertaComparavel(k)]).filter(([,o]) => o);
+    // Compara só o maior grupo de ofertas com a mesma base (ex.: 2 de 3 aparelhos).
+    // As ofertas de outra base ficam de fora, como "Oferta fora da comparação".
+    const porBase = new Map();
+    ofertas.forEach(([k,o]) => { if (!porBase.has(o.base)) porBase.set(o.base, []); porBase.get(o.base).push([k,o.preco]); });
+    const grupos = [...porBase.values()].sort((a, b) => b.length - a.length);
+    if (!grupos.length || grupos[0].length < 2) return new Map();
+    if (grupos[1] && grupos[1].length === grupos[0].length) return new Map();   // empate entre bases: sem comparação
+    return new Map(grupos[0]);
+  }
+
   function condicaoPublica(it){
     if (!it || !it.condicao) return "";
     let t = it.condicao;
@@ -982,9 +1025,9 @@
   // valor null = o dado não consta na ficha: vai para o fim da fila e nunca vira vantagem.
   const criterios = {
     economia:{titulo:"gastar menos", curto:"preço", limiar:250, escala:true, menorGanha:true,
-      valor:(k, f) => { const it = (f || P).itens[k]; return it ? it.preco : null; },
-      medida:k => brl(preco(k)),
-      linha:k => brl(preco(k)) + (capTxt(P.itens[k]) ? " · " + capTxt(P.itens[k]) : ""),
+      valor:k => ofertaComparavel(k)?.preco ?? null,
+      medida:k => ofertaComparavel(k) ? brl(preco(k)) : "Consultar na loja",
+      linha:k => ofertaComparavel(k) ? brl(preco(k)) + " · " + capTxt(P.itens[k]) : "Consultar na loja",
       dist:d => "+" + brl(d), quase:(b,d) => aparelhos[b].curto + " a " + brl(d) + " do nocaute no preço."},
     leveza:{titulo:"no bolso", curto:"peso e espessura", limiar:15, escala:true, menorGanha:true,
       valor:k => aparelhos[k].peso,
@@ -1010,8 +1053,9 @@
   // Frase do cinturão: fato, não adjetivo. Sai do dado, nunca escrita à mão por aparelho.
   function frase(r){
     const a = aparelhos[r.campeao], n = CHAVES.length === 2 ? "dos dois" : "dos três";
-    if (r.c.valor(r.campeao) == null) return "Nenhum dos escolhidos tem esse dado na ficha oficial: não há cinturão aqui.";
-    const t = {economia:"O menor preço " + n + " nesta coleta.",
+    if (r.semPreco) return r.empatePreco ? "As menores ofertas comparáveis têm o mesmo preço." : MOTIVO_PRECO;
+    if (r.valor(r.campeao) == null) return "Nenhum dos escolhidos tem esse dado na ficha oficial: não há cinturão aqui.";
+    const t = {economia:"O menor preço entre as ofertas recentes e comparáveis desta disputa.",
       leveza:"O mais leve " + n + ": " + r.c.medida(r.campeao) + ".",
       foto:"O maior zoom óptico declarado " + n + ": " + a.zoomTxt + ".",
       bateria:"A maior capacidade declarada " + n + ". Capacidade não é autonomia.",
@@ -1037,8 +1081,10 @@
     const ganha = [], perde = [];
     ORDEM_CRIT.forEach(u => {
       if (u === usoEscolhido) return;
-      const c = criterios[u], v = c.valor(campeao);
-      const outros = CHAVES.filter(k => k !== campeao).map(k => c.valor(k));
+      const c = criterios[u];
+      const grupo = u === "economia" ? precosComparados(CHAVES) : null;
+      const valor = k => grupo ? (grupo.get(k) ?? null) : c.valor(k);
+      const v = valor(campeao), outros = CHAVES.filter(k => k !== campeao).map(valor);
       if (v == null || outros.some(x => x == null)) return;      // sem dado de todos: nem vantagem, nem concessão
       const bate = x => c.menorGanha ? v < x : v > x;
       const apanha = x => c.menorGanha ? v > x : v < x;
@@ -1052,10 +1098,10 @@
             menos: junta(perde) || "nada que esta disputa meça"};
   }
 
-  function ordena(uso, reqs, fonte){
+  function ordena(uso, reqs, valor = criterios[uso].valor){
     const c = criterios[uso];
     return CHAVES.filter(k => passaTudo(k, reqs)).sort((a, b) => {
-      const va = c.valor(a, fonte), vb = c.valor(b, fonte);
+      const va = valor(a), vb = valor(b);
       if (va == null) return vb == null ? 0 : 1;
       if (vb == null) return -1;
       return c.menorGanha ? va - vb : vb - va;
@@ -1063,22 +1109,25 @@
   }
 
   function calcula(uso, reqs){
-    const c = criterios[uso];
-    const ordem = ordena(uso, reqs);
-    const campeao = ordem[0], segundo = ordem[1];
+    const c = criterios[uso], economia = uso === "economia";
+    const elegiveis = CHAVES.filter(k => passaTudo(k, reqs));
+    const grupo = economia ? precosComparados(elegiveis) : null;
+    const valor = k => grupo ? (grupo.get(k) ?? null) : c.valor(k);
+    const ordem = ordena(uso, reqs, valor), [campeao, segundo] = ordem;
     const cortados = CHAVES.filter(k => !passaTudo(k, reqs));
-    const semReq = ordena(uso, []);
-    const cortadoLiderava = cortados.indexOf(semReq[0]) >= 0 ? semReq[0] : null;
-    const vc = c.valor(campeao), vs = segundo ? c.valor(segundo) : null;
+    const semReq = economia ? CHAVES : ordena(uso, []);
+    const cortadoLiderava = !economia && cortados.includes(semReq[0]) ? semReq[0] : null;
+    const vc = valor(campeao), vs = segundo ? valor(segundo) : null;
     const delta = vc != null && vs != null ? Math.abs(vs - vc) : null;
-    const temAnterior = uso === "economia" && P.anterior && CHAVES.every(k => P.anterior.itens[k]);
-    const antesCampeao = temAnterior ? ordena(uso, reqs, P.anterior)[0] : campeao;
-    const estado = antesCampeao !== campeao ? "nocaute" : (c.limiar === null || delta === null) ? "sem-disputa" : (delta < c.limiar ? "ameacado" : "firme");
-    return {c, uso, reqs, campeao, segundo, cortados, cortadoLiderava, delta, estado, antesCampeao,
-      resto: semReq.filter(k => k !== campeao)};
+    const empatePreco = economia && delta === 0;
+    const semPreco = economia && (delta == null || empatePreco);
+    const estado = semPreco ? "sem-preco" : (c.limiar === null || delta === null)
+      ? "sem-disputa" : (delta < c.limiar ? "ameacado" : "firme");
+    return {c, uso, reqs, campeao, segundo, cortados, cortadoLiderava, delta, estado, valor,
+      semPreco, empatePreco, resto: semReq.filter(k => k !== campeao)};
   }
 
-  const rotulos = {firme:"título firme", ameacado:"título ameaçado", nocaute:"o cinturão trocou", "sem-disputa":"sem disputa medida"};
+  const rotulos = {firme:"título firme", ameacado:"título ameaçado", "sem-preco":"sem vencedor", "sem-disputa":"sem disputa medida"};
   const raiz = document.documentElement;
   const chips = document.querySelectorAll(".chips button[data-uso]");
   const travas = {google: document.getElementById("req-google"), "5g": document.getElementById("req-5g")};
@@ -1104,11 +1153,11 @@
     if (!caixa) return;
     caixa.textContent = "";
     const emJogo = CHAVES.filter(k => r.cortados.indexOf(k) < 0);
-    const teto = Math.max.apply(null, emJogo.map(k => Math.abs(r.c.valor(k))));
+    const teto = Math.max.apply(null, emJogo.map(k => Math.abs(r.valor(k))));
     const ordem = [r.campeao].concat(r.resto);
 
     ordem.forEach((k, i) => {
-      const a = aparelhos[k], fora = r.cortados.indexOf(k) >= 0, lider = k === r.campeao && r.c.valor(r.campeao) != null;   // sem dado, ninguém leva selo
+      const a = aparelhos[k], fora = r.cortados.indexOf(k) >= 0, lider = !r.semPreco && k === r.campeao && r.valor(r.campeao) != null;   // sem dado, ninguém leva selo
       const li = document.createElement("li");
       li.className = "desafiante " + k + (lider ? " lider" : "") + (fora ? " fora" : "");
       li.style.setProperty("--c", cor(k));
@@ -1164,18 +1213,19 @@
       const sit = document.createElement("p");
       sit.className = "situacao";
       sit.textContent = fora ? "Não atende ao que você exigiu"
+        : r.semPreco ? (r.empatePreco && r.valor(k) != null ? "Sem cinturão por preço" : "Consulte o valor na loja")
         : lider ? "Melhor neste critério"
-        : r.c.valor(k) == null ? "Não consta na ficha oficial"
-        : r.c.valor(r.campeao) == null ? "Sem disputa neste critério"
-        : r.c.dist(Math.abs(r.c.valor(k) - r.c.valor(r.campeao))) + (r.c.escala ? " em relação ao líder" : "");
+        : r.valor(k) == null ? (r.uso === "economia" ? "Oferta fora da comparação" : "Não consta na ficha oficial")
+        : r.valor(r.campeao) == null ? "Sem disputa neste critério"
+        : r.c.dist(Math.abs(r.valor(k) - r.valor(r.campeao))) + (r.c.escala ? " em relação ao líder" : "");
 
       li.append(ordemP, vitrine, marca, h3, ficha, med, sit);
 
-      if (r.c.escala && teto > 0 && !fora && r.c.valor(k) != null){
+      if (!r.semPreco && r.c.escala && teto > 0 && !fora && r.valor(k) != null){
         const b = document.createElement("i");
         b.className = "b";
         b.setAttribute("aria-hidden", "true");
-        b.style.setProperty("--p", (Math.abs(r.c.valor(k)) / teto * 100).toFixed(1) + "%");
+        b.style.setProperty("--p", (Math.abs(r.valor(k)) / teto * 100).toFixed(1) + "%");
         li.appendChild(b);
       }
       const cred = document.createElement("p");
@@ -1194,7 +1244,7 @@
 
   // Legenda sob a medida: preço leva a origem; ficha oficial não muda entre coletas.
   const legendaMedida = k => usoAtual === "economia"
-    ? (P.itens[k].coleta || "no Pix · coleta de " + dia(P.coletado_em))
+    ? "Registro: " + carimboOferta(P.itens[k])
     : "ficha oficial";
 
   function aplica(uso, reqs, animar){
@@ -1208,33 +1258,48 @@
     }
     marcaCatalogo();
 
-    raiz.dataset.foco = "s" + CHAVES.indexOf(r.campeao);
+    raiz.dataset.foco = r.semPreco ? "" : "s" + CHAVES.indexOf(r.campeao);
     raiz.style.setProperty("--cor-ativa", cor(r.campeao));
     bilhete.style.setProperty("--c", cor(r.campeao));
     bilhete.dataset.estado = r.estado;
     if (leitura) leitura.style.setProperty("--leitura-y", alturas[r.campeao] + "px");
 
-    document.getElementById("s-titulo").textContent = "Cinturão · " + r.c.titulo + (reqs.length ? " + " + nomeReqs(reqs) : "");
+    document.getElementById("s-titulo").textContent = (r.semPreco ? "Comparação de preços" : "Cinturão · " + r.c.titulo) + (reqs.length ? " + " + nomeReqs(reqs) : "");
     const est = document.getElementById("s-estado");
     est.textContent = rotulos[r.estado];
     est.dataset.t = r.estado;
     const foto = document.getElementById("s-foto");
-    foto.hidden = !fotoDe(r.campeao);
+    foto.hidden = r.semPreco || !fotoDe(r.campeao);
     if (fotoDe(r.campeao)){ foto.src = fotoDe(r.campeao); foto.alt = a.foto.alt; }
-    document.getElementById("s-quem").textContent = r.c.valor(r.campeao) == null ? "Sem cinturão" : a.nome;
-    document.getElementById("s-linha").textContent = r.c.linha(r.campeao);
+    document.getElementById("s-quem").textContent = r.semPreco ? (r.empatePreco ? "Empate por preço" : SEM_PRECO) : r.valor(r.campeao) == null ? "Sem cinturão" : a.nome;
+    document.getElementById("s-linha").textContent = r.semPreco
+      ? (r.empatePreco ? "Empate: ninguém leva o cinturão por preço." : "São necessárias duas ofertas recentes e comparáveis.")
+      : r.c.linha(r.campeao);
     document.getElementById("s-frase").textContent = frase(r);
-    const dest = destino(r.campeao);
-    document.getElementById("s-preco").textContent = brl(preco(r.campeao));
+    const destBase = destino(r.campeao);
+    const urlOferta = !r.semPreco && uso === "economia" ? urlHttps(P.itens[r.campeao].preco_url) : "";
+    const mesmaLoja = urlOferta && fontePreco(P.itens[r.campeao]) === destBase.nome;
+    const dest = urlOferta && urlOferta !== destBase.href && !mesmaLoja
+      ? {href: urlOferta, nome: fontePreco(P.itens[r.campeao]), afiliado: false}
+      : destBase;
+    const precoCta = document.getElementById("s-preco");
+    precoCta.hidden = r.semPreco || uso !== "economia";
+    precoCta.textContent = precoCta.hidden ? "" : brl(preco(r.campeao));
     const comprar = document.getElementById("s-comprar");
-    comprar.href = dest.href;
-    if (comprar.childNodes[0]) comprar.childNodes[0].nodeValue = "Ver na " + dest.nome + " ";
+    comprar.href = r.semPreco ? "#bilheteria" : dest.href;
+    if (r.semPreco){ comprar.removeAttribute("target"); comprar.removeAttribute("rel"); }
+    else { comprar.target = "_blank"; comprar.rel = "noopener sponsored nofollow"; }
+    if (comprar.childNodes[0]) comprar.childNodes[0].nodeValue = r.semPreco ? "Consultar nas lojas " : "Ver na " + dest.nome + " ";
     const comissao = document.getElementById("s-comissao");
-    if (comissao) comissao.hidden = !dest.afiliado;
+    if (comissao) comissao.hidden = r.semPreco || !dest.afiliado;
     montaLojas(r.campeao);
-    const vals = CHAVES.map(k => r.c.valor(k)).filter(v => v != null).map(v => Math.abs(v));
+    if (r.semPreco) document.getElementById("s-lojas").hidden = true;
+    document.getElementById("s-medidor").hidden = r.semPreco;
+    document.getElementById("s-saldo").hidden = r.semPreco;
+    document.getElementById("s-cartao").textContent = r.semPreco ? "Cartão da disputa" : "Cartão do meu campeão";
+    const vals = CHAVES.map(k => r.valor(k)).filter(v => v != null).map(v => Math.abs(v));
     const topo = vals.length ? Math.max.apply(null, vals) : 0;
-    const meu = r.c.valor(r.campeao);
+    const meu = r.valor(r.campeao);
     const barra = document.getElementById("s-medidor-barra");
     if (barra) barra.style.setProperty("--p", (meu == null || !topo ? 0 : Math.abs(meu) / topo * 100).toFixed(1) + "%");
     const mrot = document.getElementById("s-medidor-rot");
@@ -1244,9 +1309,10 @@
     const quando = document.getElementById("s-coleta-quando");
     if (quando){
       const it = P.itens[r.campeao];
-      quando.textContent = "Coleta em " + rotuloColeta(it) + (it.preco_origem === "motorola" ? ", loja oficial Motorola. " : ", Amazon. ") + "O preço pode mudar. ";
+      quando.textContent = r.semPreco ? "Veja os registros datados na Bilheteria. " : "Preço registrado: " + carimboOferta(it) + ". Confira na loja. ";
     }
-    montaVideoAparelho(r.campeao);
+    if (r.semPreco) document.getElementById("video-aparelho").hidden = true;
+    else montaVideoAparelho(r.campeao);
 
     const quase = document.getElementById("s-quase");
     quase.textContent = r.estado === "ameacado" && r.segundo ? r.c.quase(r.segundo, r.delta) : "";
@@ -1261,18 +1327,9 @@
     document.getElementById("s-saldo").style.setProperty("--c", cor(r.campeao));
 
     const mercado = document.getElementById("s-mercado");
-    let texto = "";
-    if (uso === "economia" && P.anterior && CHAVES.every(k => P.anterior.itens[k])){
-      const movimentos = CHAVES.map(k => {
-        const d = preco(k) - preco(k, P.anterior);
-        return d === 0 ? null : aparelhos[k].curto + " " + (d < 0 ? "−" : "+") + brl(Math.abs(d));
-      }).filter(Boolean);
-      const parados = CHAVES.filter(k => preco(k) - preco(k, P.anterior) === 0).map(k => aparelhos[k].curto);
-      texto = "Desde a coleta de " + dia(P.anterior.coletado_em) + ": " + (movimentos.length ? movimentos.join(", ") : "nenhum preço mudou") +
-              (parados.length && movimentos.length ? ". Parados: " + parados.join(", ") + "." : ".");
-    } else {
-      texto = "Ficha oficial: não muda entre coletas. O que se mexe aqui é o preço.";
-    }
+    let texto = uso === "economia"
+      ? "Preços antigos ou sem condição comparável não contam para o cinturão."
+      : "Ficha oficial: não muda entre coletas. O que se mexe aqui é o preço.";
     if (r.cortadoLiderava) texto = aparelhos[r.cortadoLiderava].curto + " liderava e saiu da disputa, " + porqueCaiu(r.cortadoLiderava, reqs) + ". " + texto;
     mercado.textContent = texto;
 
@@ -1284,6 +1341,7 @@
     // Barra do campeão, no celular
     const res = document.getElementById("resumo");
     if (res){
+      res.hidden = r.semPreco;
       res.style.setProperty("--c", cor(r.campeao));
       document.getElementById("r-quem").textContent = a.nome;
       document.getElementById("r-nota").textContent = "Cinturão · " + r.c.titulo + " · " + r.c.medida(r.campeao);
@@ -1299,7 +1357,7 @@
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
         bilhete.animate([{opacity:.55},{opacity:1}], {duration:180, easing:"cubic-bezier(.25,1,.5,1)"});
       }
-      focaPalco(r.campeao);
+      if (!r.semPreco) focaPalco(r.campeao);
     }
     round(r);
     guarda(r);
@@ -1318,6 +1376,7 @@
   }
 
   function guarda(r){
+    if (r.semPreco) return;
     try {
       localStorage.setItem(CHAVE, JSON.stringify({coleta:marcoColeta(), uso:usoAtual, reqs:reqsAtivos, sel:CHAVES.slice(),
         campeao:r.campeao, segundo:r.segundo || null, delta:r.delta, estado:r.estado, em:new Date().toISOString()}));
@@ -1334,6 +1393,10 @@
       b.textContent = titulo;
       caixa.append(b, corpo);
     };
+    if (r.semPreco || (usoAtual === "economia" && anterior?.uso === "economia" && calcula("economia", reqsSalvos()).semPreco)){
+      escreve("aberto", "Preço sem vencedor nesta disputa.", "O palpite anterior, se houver, não vale como oferta atual.");
+      return;
+    }
     const ok = anterior && CHAVES.indexOf(anterior.campeao) >= 0 && criterios[anterior.uso] && (anterior.sel ? anterior.sel.join() === CHAVES.join() : CHAVES.join() === PADRAO.join());
     if (!ok){
       escreve("novo", "Palpite salvo neste aparelho.", "");
@@ -1351,7 +1414,7 @@
       return;
     }
     const agora = calcula(anterior.uso, reqsSalvos());
-    const quando = legado || typeof anterior.coleta === "number" ? dia(anterior.coleta) : dia(anterior.em);
+    const quando = dia(anterior.em);
     const partes = ["Palpite de " + quando + " · " + c.titulo,
       "Antes: " + aparelhos[anterior.campeao].curto + (anterior.delta != null ? ", folga " + c.dist(anterior.delta).replace(/^[+−]/, "") : "")];
     let t;
@@ -1361,7 +1424,7 @@
     } else {
       const andou = anterior.delta != null && agora.delta != null ? anterior.delta - agora.delta : 0;
       t = agora.estado === "ameacado" ? "encostou" : "aberto";
-      partes.push("Agora: " + aparelhos[agora.campeao].curto + " segue com " + c.dist(agora.delta).replace(/^[+−]/, "") +
+      partes.push("Agora: " + aparelhos[agora.campeao].curto + " segue com " + (agora.delta == null ? "o mesmo critério" : c.dist(agora.delta).replace(/^[+−]/, "")) +
         (andou > 0 ? ". O " + aparelhos[agora.segundo].curto + " andou " + c.dist(andou).replace(/^[+−]/, "") + "." :
          andou < 0 ? ". A folga aumentou." : ". Nada se mexeu neste critério."));
     }
@@ -1406,11 +1469,13 @@
   document.getElementById("s-copiar").addEventListener("click", async (ev) => {
     const r = rodada, botao = ev.currentTarget;
     const linhas = [
-      "NOCAUTECEL · coleta " + dia(P.coletado_em) + " " + hora(P.coletado_em),
+      "NOCAUTECEL",
       "Critério: " + r.c.titulo + (reqsAtivos.length ? " + " + nomeReqs(reqsAtivos) : ""),
-      "Cinturão: " + aparelhos[r.campeao].nome + " — " + r.c.linha(r.campeao),
-      r.segundo && r.delta != null ? "Segundo: " + aparelhos[r.segundo].curto + " " + r.c.dist(r.delta) : "",
-      r.estado === "nocaute" ? "O cinturão trocou nesta coleta." : r.estado === "ameacado" ? "Título ameaçado." : "",
+      r.semPreco ? (r.empatePreco ? "Empate por preço" : SEM_PRECO) : "Cinturão: " + aparelhos[r.campeao].nome + " — " + r.c.linha(r.campeao),
+      r.semPreco ? "Na disputa: " + CHAVES.map(k => aparelhos[k].nome).join(" × ") : "",
+      ...(r.semPreco ? [] : [r.campeao, ...(r.uso === "economia" && r.segundo ? [r.segundo] : [])].map(k => "Preço registrado: " + aparelhos[k].curto + " · " + brl(preco(k)) + " · " + carimboOferta(P.itens[k]))),
+      !r.semPreco && r.segundo && r.delta != null ? "Segundo: " + aparelhos[r.segundo].curto + " " + r.c.dist(r.delta) : "",
+      r.estado === "ameacado" ? "Título ameaçado." : "",
       frase(r),
       location.origin.indexOf("http") === 0 ? location.origin + endereco(usoAtual, reqsAtivos) : "nocautecel.com"
     ].filter(Boolean);
@@ -1446,7 +1511,7 @@
       aplica(usoAtual, reqsAtivos, true);
     });
     aplica(criterios[pedido] ? pedido : "economia", ORDEM_REQ.filter(x => pedidos.indexOf(x) >= 0), false);
-    focaPalco(rodada.campeao);   // no celular o palco já abre no campeão, não no vazio
+    if (!rodada.semPreco) focaPalco(rodada.campeao);   // no celular o palco já abre no campeão, não no vazio
     const res = document.getElementById("resumo");
     if (res && "IntersectionObserver" in window){
       const alvo = document.getElementById("s-comprar");
@@ -1500,7 +1565,7 @@
     const cv = document.createElement("canvas");
     cv.width = L; cv.height = A;
     const x = cv.getContext("2d");
-    const cor = corHex(r.campeao);
+    const cor = r.semPreco ? "#00E5FF" : corHex(r.campeao);
     const giz = tinta("--giz") || "#E7EDF4", giz2 = tinta("--giz-2") || "#B7C2CE", fum = tinta("--incerteza") || "#8494A5";
     const poster = '900 88px "Big Shoulders Display", Impact, sans-serif';
     const dado = n => '500 ' + n + 'px "Chivo Mono", ui-monospace, monospace';
@@ -1521,6 +1586,18 @@
     x.font = dado(20); x.fillStyle = fum;
     x.fillText("COMPARADOR DE SMARTPHONES", M, 146);
     esp("0px");
+
+    if (r.semPreco){
+      x.font = poster; x.fillStyle = cor;
+      let y = escreveEm(x, (r.empatePreco ? "Empate por preço" : SEM_PRECO).toUpperCase(), M, 350, L - 2*M, 94);
+      x.font = texto(38); x.fillStyle = giz;
+      y = escreveEm(x, frase(r), M, y + 28, L - 2*M, 48);
+      x.font = dado(30);
+      for (const k of CHAVES) y = escreveEm(x, aparelhos[k].nome, M, y + 55, L - 2*M, 44);
+      x.fillStyle = fum; x.font = dado(25);
+      x.fillText("Confira o valor na loja · nocautecel.com", M, A - 130);
+      return new Promise((ok, erro) => cv.toBlob(b => b ? ok(b) : erro(new Error("sem blob")), "image/png"));
+    }
 
     // Faixa do cinturão: o dourado só aparece aqui.
     const faixa = x.createLinearGradient(0, 190, 0, 268);
@@ -1576,7 +1653,7 @@
     let y = escreveEm(x, aparelhos[r.campeao].nome.toUpperCase(), cx, fy + 78, cl, 86);
     const bolso = brl(preco(r.campeao)) + (capTxt(P.itens[r.campeao]) ? " · " + capTxt(P.itens[r.campeao]) : "");
     const linhas = [{f:dado(30), c:giz, t: usoAtual === "economia" ? bolso : r.c.medida(r.campeao), h:40}];
-    if (usoAtual !== "economia") linhas.push({f:texto(27), c:giz2, t:bolso, h:36});
+    if (usoAtual !== "economia") linhas.push({f:texto(27), c:giz2, t:"Registro: " + bolso, h:36});
     if (r.segundo && r.delta != null && /[0-9]/.test(String(r.c.dist(r.delta))))
       linhas.push({f:texto(27), c:giz2, t:"Folga para o 2º: " + String(r.c.dist(r.delta)).replace(/^[+−]/, "") + " · " + aparelhos[r.segundo].curto, h:36});
     let yy = y + 18;
@@ -1598,7 +1675,7 @@
     x.beginPath(); x.moveTo(M, A - 268); x.lineTo(L - M, A - 268); x.stroke();
     esp("4px"); x.font = dado(21); x.fillStyle = fum;
     x.fillText("NA DISPUTA: " + CHAVES.map(k => aparelhos[k].curto).join("  ·  ").toUpperCase(), M, A - 212);
-    x.fillText(("PREÇO: " + (P.itens[r.campeao].coleta || "coleta de " + dia(P.coletado_em) + " " + hora(P.coletado_em)) + " · amazon.com.br").toUpperCase(), M, A - 170);
+    escreveEm(x, ("PREÇO REGISTRADO: " + carimboOferta(P.itens[r.campeao])).toUpperCase(), M, A - 170, L - 2*M, 26);
     esp("0px");
     x.font = dado(26); x.fillStyle = cor;
     x.fillText("nocautecel.com" + endereco(usoAtual, reqsAtivos).replace(/^\/?(index\.html)?/, "/"), M, A - 104);
@@ -1609,14 +1686,15 @@
   }
 
   document.getElementById("s-cartao").addEventListener("click", async ev => {
-    const botao = ev.currentTarget, antes = "Cartão do meu campeão";
+    const botao = ev.currentTarget, r = rodada;
+    const antes = r.semPreco ? "Cartão da disputa" : "Cartão do meu campeão";
     botao.disabled = true; botao.textContent = "Montando o cartão…";
     try {
-      const blob = await desenhaCartao(rodada);
-      const nome = "nocautecel-" + rodada.campeao + "-" + usoAtual + ".png";
+      const blob = await desenhaCartao(r);
+      const nome = "nocautecel-" + (r.semPreco ? "disputa" : r.campeao) + "-" + r.uso + ".png";
       const arquivo = new File([blob], nome, {type:"image/png"});
       const alvo = location.origin + endereco(usoAtual, reqsAtivos);
-      const frase = "Meu campeão no Nocautecel: " + aparelhos[rodada.campeao].nome + " em " + rodada.c.titulo + ". E o seu? " + alvo;
+      const frase = r.semPreco ? "Veja a disputa no Nocautecel: " + alvo : "Meu campeão no Nocautecel: " + aparelhos[r.campeao].nome + " em " + r.c.titulo + ". E o seu? " + alvo;
       if (navigator.canShare && navigator.canShare({files:[arquivo]})){
         await navigator.share({files:[arquivo], text:frase});
         botao.textContent = "Cartão enviado";
