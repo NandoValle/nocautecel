@@ -900,6 +900,176 @@
       "motorola": "",
       "fastshop": "",
       "lg": ""
+    },
+    "pocox8p": {
+      "nome": "POCO X8 Pro 512 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GR9QPJV4",
+      "amazon_curto": "https://link.amazon/B0ilgOKje",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g37": {
+      "nome": "Moto G37 5G 128 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HHNDNDX1",
+      "amazon_curto": "https://link.amazon/B0ahK2wRE",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "rn15": {
+      "nome": "Redmi Note 15 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GL9QPQYL",
+      "amazon_curto": "https://link.amazon/B06GPFiYb",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "r15c": {
+      "nome": "Redmi 15C 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FZDM7GT4",
+      "amazon_curto": "https://link.amazon/B0brDh6py",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "g56": {
+      "nome": "Moto g56 5G 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F9MSZ87B",
+      "amazon_curto": "https://link.amazon/B0dhgsFDF",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "rn15p5g": {
+      "nome": "Redmi Note 15 Pro 5G 512 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0H2WRYZYJ",
+      "amazon_curto": "https://link.amazon/B0e6CDuSr",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a08": {
+      "nome": "Galaxy A08 128 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HJRYWSG6",
+      "amazon_curto": "https://link.amazon/B05KwULwJ",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "pococ85": {
+      "nome": "POCO C85 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FVSVGVZW",
+      "amazon_curto": "https://link.amazon/B06AnYgYB",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "reno14f": {
+      "nome": "OPPO Reno 14F 5G 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTG9XN48",
+      "amazon_curto": "https://link.amazon/B05SuxVoK",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "a6t": {
+      "nome": "OPPO A6t 128 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GPYTS5QL",
+      "amazon_curto": "https://link.amazon/B018sXgPm",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "pocom8p": {
+      "nome": "POCO M8 Pro 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GNG35N36",
+      "amazon_curto": "https://link.amazon/B05jMWLvZ",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "s26fe": {
+      "nome": "Galaxy S26 FE 128 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HJ9XLZG5",
+      "amazon_curto": "https://link.amazon/B0agiCgSM",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "pocom8": {
+      "nome": "POCO M8 5G 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0GQCVQG83",
+      "amazon_curto": "https://link.amazon/B07irCeM5",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "rn14": {
+      "nome": "Redmi Note 14 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DT5LHPMX",
+      "amazon_curto": "https://link.amazon/B00uNK0mx",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "pocox7p": {
+      "nome": "POCO X7 Pro 512 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DRD1SBSD",
+      "amazon_curto": "https://link.amazon/B03YuTzWF",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "rn17": {
+      "nome": "Redmi Note 17 4G 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0HQQ8WD9Z",
+      "amazon_curto": "https://link.amazon/B0cV7jJXh",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
+    },
+    "oppoa5": {
+      "nome": "OPPO A5 256 GB",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0FTGDNGRL",
+      "amazon_curto": "https://link.amazon/B0fdt7rzU",
+      "kabum": "",
+      "samsung": "",
+      "motorola": "",
+      "fastshop": "",
+      "lg": ""
     }
   }
 }
