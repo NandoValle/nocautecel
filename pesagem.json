@@ -4,7 +4,7 @@
   "fonte": "amazon.com.br, CEP padrao de Sao Paulo",
   "revisao_em": "2026-12-15T14:28:00-03:00",
   "revisao": "Em 15/12/2026 as 14h28 (horario de Brasilia) a Amazon.com.br devolveu captcha ou erro 503 para leitura automatizada. A busca da KaBuM nao trouxe preco no HTML. Nenhum preco da Amazon foi alterado. Unica excecao: Motorola Signature 512 GB, lido na loja oficial.",
-  "observacao": "Coleta manual. Enquanto proxima for null, a pagina diz que nao ha hora marcada em vez de inventar relogio. ASIN de pura e ultra conferidos em 12/09/2026 07h00, com os mesmos precos da coleta de 11/09 -- por isso coletado_em nao mudou. Em 12/09/2026 à noite entraram 13 aparelhos com preço lido na busca da Amazon (campo coleta por item). Ainda em 12/09/2026 à noite entraram mais 74 aparelhos (iPhone, Samsung, Motorola, Huawei) com preço da busca por marca, todas as páginas; Galaxy A35 5G, S20 FE, A04, Moto g22 e g52 ficaram de fora por falta de ficha oficial lida.",
+  "observacao": "Coleta manual. Enquanto proxima for null, a pagina diz que nao ha hora marcada em vez de inventar relogio. ASIN de pura e ultra conferidos em 12/09/2026 07h00, com os mesmos precos da coleta de 11/09 -- por isso coletado_em nao mudou. Em 12/09/2026 à noite entraram 13 aparelhos com preço lido na busca da Amazon (campo coleta por item). Ainda em 12/09/2026 à noite entraram mais 74 aparelhos (iPhone, Samsung, Motorola, Huawei) com preço da busca por marca, todas as páginas; Galaxy A35 5G, S20 FE, A04, Moto g22 e g52 ficaram de fora por falta de ficha oficial lida. Em 16/12/2026 entraram 17 aparelhos (SDN-8) com o preço exibido na Amazon entre 05h22 e 05h25 (horário de Brasília), campo coleta por item; o Redmi Note 14 estava indisponível e ficou sem preço.",
   "itens": {
     "edge": {
       "preco": 3799.05,
@@ -44,11 +44,11 @@
       "condicao": "preço da página de busca; vendedor e condição não conferidos"
     },
     "ip16pm": {
-      "preco": 15499.0,
-      "asin": "B0DGLY8XBK",
+      "preco": null,
+      "asin": "B0DGMCHV9X",
       "tipo": "busca",
       "gb": 1024,
-      "coleta": "12/09/2026, busca da noite",
+      "coleta": "16/12/2026: link passou a abrir a versão de 256 GB; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor e condição não conferidos",
       "suspeito": "preço acima de modelo mais novo e mais completo da mesma marca; conferir o vendedor"
     },
@@ -86,11 +86,11 @@
       "condicao": "preço da página de busca; vendedor e condição não conferidos"
     },
     "ip16plus": {
-      "preco": 11799.0,
-      "asin": "B0DGMCLRKS",
+      "preco": null,
+      "asin": "B0DGLZC96M",
       "tipo": "busca",
       "gb": 512,
-      "coleta": "12/09/2026, busca da noite",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor e condição não conferidos",
       "suspeito": "preço acima de modelo mais novo e mais completo da mesma marca; conferir o vendedor"
     },
@@ -304,11 +304,11 @@
       "condicao": "preço da página de busca; vendedor, cor e capacidade não conferidos"
     },
     "s24u": {
-      "preco": 4036.55,
-      "asin": "B0FTKK795F",
+      "preco": null,
+      "asin": "B0CQD9VK7X",
       "tipo": "busca",
       "gb": null,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor e capacidade não conferidos"
     },
     "s24": {
@@ -336,11 +336,11 @@
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "s23": {
-      "preco": 1863.27,
-      "asin": "B0G6GJZJDL",
+      "preco": null,
+      "asin": "B0BRT59Y1R",
       "tipo": "busca",
       "gb": null,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor e capacidade não conferidos"
     },
     "fold8": {
@@ -457,11 +457,11 @@
       "condicao": "preço da página de busca; vendedor, cor e capacidade não conferidos"
     },
     "a16g5": {
-      "preco": 1259.0,
-      "asin": "B0DNRFQMKD",
+      "preco": null,
+      "asin": "B0DNRBX198",
       "tipo": "busca",
       "gb": 128,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "a16": {
@@ -497,11 +497,11 @@
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "edge60p": {
-      "preco": 2991.55,
-      "asin": "B0H37ZQQFP",
+      "preco": null,
+      "asin": "B0F7J35H7W",
       "tipo": "busca",
       "gb": null,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor e capacidade não conferidos"
     },
     "edge60n": {
@@ -581,11 +581,11 @@
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "edge40n": {
-      "preco": 1269.0,
-      "asin": "B0HGZZZ9XR",
+      "preco": null,
+      "asin": "B0CTKXC2BR",
       "tipo": "busca",
       "gb": 256,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "razr60": {
@@ -645,11 +645,11 @@
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "g54": {
-      "preco": 946.57,
-      "asin": "B0FTPR5CZ7",
+      "preco": null,
+      "asin": "B0CGVXGT76",
       "tipo": "busca",
       "gb": 256,
-      "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
+      "coleta": "16/12/2026: oferta trocada por outro anúncio; preço ainda não conferido",
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
     },
     "g47": {
@@ -739,6 +739,158 @@
       "gb": 512,
       "coleta": "12/09/2026, busca da noite (todas as páginas da marca)",
       "condicao": "preço da página de busca; vendedor, cor não conferidos"
+    },
+    "pocox8p": {
+      "preco": 3208.0,
+      "asin": "B0GR9QPJV4",
+      "tipo": "busca",
+      "gb": 512,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "g37": {
+      "preco": 1099.0,
+      "asin": "B0HHNDNDX1",
+      "tipo": "busca",
+      "gb": 128,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "rn15": {
+      "preco": 1700.0,
+      "asin": "B0GL9QPQYL",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "r15c": {
+      "preco": 1277.75,
+      "asin": "B0FZDM7GT4",
+      "tipo": "produto",
+      "gb": 256,
+      "coleta": "16/12/2026 05:23-05:24, Amazon página do produto",
+      "coleta_iso": "2026-12-16T05:23:00-03:00",
+      "condicao": "preço exibido na página do produto; vendedor e condição não conferidos"
+    },
+    "g56": {
+      "preco": 1790.75,
+      "asin": "B0F9MSZ87B",
+      "tipo": "produto",
+      "gb": 256,
+      "coleta": "16/12/2026 05:23-05:24, Amazon página do produto",
+      "coleta_iso": "2026-12-16T05:23:00-03:00",
+      "condicao": "preço exibido na página do produto; vendedor e condição não conferidos"
+    },
+    "rn15p5g": {
+      "preco": 2346.44,
+      "asin": "B0H2WRYZYJ",
+      "tipo": "produto",
+      "gb": 512,
+      "coleta": "16/12/2026 05:23-05:24, Amazon página do produto",
+      "coleta_iso": "2026-12-16T05:23:00-03:00",
+      "condicao": "preço exibido na página do produto; vendedor e condição não conferidos"
+    },
+    "a08": {
+      "preco": 996.55,
+      "asin": "B0HJRYWSG6",
+      "tipo": "produto",
+      "gb": 128,
+      "coleta": "16/12/2026 05:23-05:24, Amazon página do produto",
+      "coleta_iso": "2026-12-16T05:23:00-03:00",
+      "condicao": "preço exibido na página do produto; vendedor e condição não conferidos"
+    },
+    "pococ85": {
+      "preco": 1414.55,
+      "asin": "B0FVSVGVZW",
+      "tipo": "produto",
+      "gb": 256,
+      "coleta": "16/12/2026 05:23-05:24, Amazon página do produto",
+      "coleta_iso": "2026-12-16T05:23:00-03:00",
+      "condicao": "preço exibido na página do produto; vendedor e condição não conferidos"
+    },
+    "reno14f": {
+      "preco": 3099.0,
+      "asin": "B0FTG9XN48",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "a6t": {
+      "preco": 877.77,
+      "asin": "B0GPYTS5QL",
+      "tipo": "busca",
+      "gb": 128,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "pocom8p": {
+      "preco": 2248.95,
+      "asin": "B0GNG35N36",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "s26fe": {
+      "preco": 3887.77,
+      "asin": "B0HJ9XLZG5",
+      "tipo": "busca",
+      "gb": 128,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "pocom8": {
+      "preco": 2149.0,
+      "asin": "B0GQCVQG83",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "rn14": {
+      "preco": null,
+      "asin": "B0DT5LHPMX",
+      "tipo": "produto",
+      "gb": 256,
+      "coleta": "16/12/2026 05:25, página do produto: Não disponível",
+      "condicao": "sem preço: anúncio indisponível na leitura de 16/12/2026"
+    },
+    "pocox7p": {
+      "preco": 2900.0,
+      "asin": "B0DRD1SBSD",
+      "tipo": "busca",
+      "gb": 512,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "rn17": {
+      "preco": 1799.0,
+      "asin": "B0HQQ8WD9Z",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
+    },
+    "oppoa5": {
+      "preco": 1165.56,
+      "asin": "B0FTGDNGRL",
+      "tipo": "busca",
+      "gb": 256,
+      "coleta": "16/12/2026 05:22, Amazon Mais Vendidos",
+      "coleta_iso": "2026-12-16T05:22:00-03:00",
+      "condicao": "preço exibido na lista de Mais Vendidos; vendedor e condição não conferidos"
     }
   },
   "anterior": {
