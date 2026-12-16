@@ -448,6 +448,10 @@
   }
 </style>
 <link rel="stylesheet" href="visual-v3.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07090D">
+<link rel="icon" type="image/svg+xml" href="/icones/icone.svg">
+<link rel="apple-touch-icon" href="/icones/icone.svg">
 </head>
 <body>
 
@@ -1740,6 +1744,9 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+</script>
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
 </script>
 </body>
 </html>
