@@ -248,7 +248,7 @@ function desenhaBilheteria(){
     return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + (condicaoPublica(it) ? ' · ' + htmlEsc(condicaoPublica(it)) : '') +
       (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
       '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(carimboOferta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
-      '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a>' +
+      (destino(k).semLink ? '<p class="obs">' + SEM_LINK_TXT + '</p>' : '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a>') +
       lojasExtras(k).map(l => '<a class="loja-extra" href="' + l.href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(l.nome) + '</a>').join("") +
       '</article>';
   }).join("");

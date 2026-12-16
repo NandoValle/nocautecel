@@ -1,10 +1,10 @@
 {
-  "_leia": "Um campo por aparelho e por loja. amazon_curto recebe só o link curto amzn.to ou https://link.amazon/... gerado no SiteStripe com a tag nocautecel-20 (tag escolhida pelo Fernando em 16/12/2026). Não cole URL longa com ?tag=. Não use as tags fernandoan0ad-20 nem achadospraz01-20. Enquanto algum amazon_curto estiver vazio, o aviso de demo fica ligado e o botão usa amazon_produto com ?tag=nocautecel-20, acrescentado pelo código do site. As outras lojas recebem o link de afiliado (Awin ou Rakuten) quando existir. Vazio significa que ainda não há link.",
+  "_leia": "Um campo por aparelho e por loja. amazon_curto recebe só o link curto amzn.to ou https://link.amazon/... gerado no SiteStripe. Links curtos conferidos em 16/12/2026: todos chegam a amazon.com.br/dp/<ASIN> com tag=fernandoan0ad-20. Não cole URL longa com ?tag=. Aparelho com amazon_curto vazio fica sem botão de compra. As outras lojas recebem o link de afiliado (Awin ou Rakuten) quando existir. Vazio significa que ainda não há link.",
   "aparelhos": {
     "edge": {
       "nome": "Galaxy S25 Edge",
       "amazon_produto": "https://www.amazon.com.br/dp/B0F8PHM63K",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B09dRWoQX",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -14,7 +14,7 @@
     "pura": {
       "nome": "Huawei Pura 80 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FDKNBCQ8",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0d0f3trf",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -24,7 +24,7 @@
     "ultra": {
       "nome": "Galaxy S26 Ultra 256 GB",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GKQK9ZVT",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0d5RkK4g",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -34,7 +34,7 @@
     "s26u1t": {
       "nome": "Galaxy S26 Ultra 1 TB",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GKQNSB9Z",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B08UbJjXf",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -44,7 +44,7 @@
     "matext": {
       "nome": "Huawei Mate XT Ultimate Design",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DXKVSX1H",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0ewFOTmP",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -54,7 +54,7 @@
     "ip17pm": {
       "nome": "iPhone 17 Pro Max",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FQHFV3WB",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0h6bQUMH",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -64,7 +64,7 @@
     "ip17p": {
       "nome": "iPhone 17 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FQJ7JHVP",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0aihUjTt",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -73,8 +73,8 @@
     },
     "ip16pm": {
       "nome": "iPhone 16 Pro Max",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0DGLY8XBK",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGMCHV9X",
+      "amazon_curto": "https://link.amazon/B0aHlg9y0",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -84,7 +84,7 @@
     "ip16p": {
       "nome": "iPhone 16 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DGM8MJ4Y",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06TWPkXi",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -93,8 +93,8 @@
     },
     "ip16plus": {
       "nome": "iPhone 16 Plus",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0DGMCLRKS",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DGLZC96M",
+      "amazon_curto": "https://link.amazon/B0hICTOml",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -104,7 +104,7 @@
     "ip13pm": {
       "nome": "iPhone 13 Pro Max",
       "amazon_produto": "https://www.amazon.com.br/dp/B09V4L4PVV",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0gfGexPL",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -114,7 +114,7 @@
     "fold8u": {
       "nome": "Galaxy Z Fold8 Ultra",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HCX3269F",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B01G8Pk9u",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -124,7 +124,7 @@
     "flip8": {
       "nome": "Galaxy Z Flip8",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HCZXDFXS",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0cW0aQ7n",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -134,7 +134,7 @@
     "razr70u": {
       "nome": "Motorola Razr 70 Ultra",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GZQYL93G",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0dvJDLaG",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -144,7 +144,7 @@
     "oppox9p": {
       "nome": "OPPO Find X9 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GPZ9MRP4",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0ahLiKx9",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -154,7 +154,7 @@
     "ipair": {
       "nome": "iPhone Air",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FQGYPXK9",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06p8BPbW",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -164,7 +164,7 @@
     "ip11": {
       "nome": "iPhone 11",
       "amazon_produto": "https://www.amazon.com.br/dp/B08M3KL2JK",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0e6ugS42",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -174,7 +174,7 @@
     "ip12": {
       "nome": "iPhone 12",
       "amazon_produto": "https://www.amazon.com.br/dp/B09B2T7GT4",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B00Xjri7a",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -184,7 +184,7 @@
     "ip13": {
       "nome": "iPhone 13",
       "amazon_produto": "https://www.amazon.com.br/dp/B09T4YK6QK",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0hnYVZIl",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -194,7 +194,7 @@
     "ip13mini": {
       "nome": "iPhone 13 mini",
       "amazon_produto": "https://www.amazon.com.br/dp/B09V45V2GN",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0793fGgc",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -204,7 +204,7 @@
     "ip13p": {
       "nome": "iPhone 13 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B09V4711WT",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B03lGhJg3",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -214,7 +214,7 @@
     "ip14": {
       "nome": "iPhone 14",
       "amazon_produto": "https://www.amazon.com.br/dp/B00CLP06OW",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0f5zBmI0",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -234,7 +234,7 @@
     "ip15": {
       "nome": "iPhone 15",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CP6CR795",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0iClNDnv",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -244,7 +244,7 @@
     "ip15p": {
       "nome": "iPhone 15 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CHXRHSLC",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0hQyWAut",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -254,7 +254,7 @@
     "ip16": {
       "nome": "iPhone 16",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DGML9C16",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0exz7Qum",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -264,7 +264,7 @@
     "ip16e": {
       "nome": "iPhone 16e",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DXR7GNWJ",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0eRjdZEn",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -274,7 +274,7 @@
     "ip17": {
       "nome": "iPhone 17",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GQW2J4SK",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B08akFUns",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -284,7 +284,7 @@
     "ip17e": {
       "nome": "iPhone 17e",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GTRWMZWZ",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B006LrHhB",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -294,7 +294,7 @@
     "ip18p": {
       "nome": "iPhone 18 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HJB9YV1F",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B09H9lWhT",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -304,7 +304,7 @@
     "ip18pm": {
       "nome": "iPhone 18 Pro Max",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HJB895X8",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0gwi8yc2",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -314,7 +314,7 @@
     "s26": {
       "nome": "Galaxy S26",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GKQNGV23",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0fXYlx6m",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -324,7 +324,7 @@
     "s26plus": {
       "nome": "Galaxy S26+",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GS7C9QSW",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06znFwAL",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -334,7 +334,7 @@
     "s25": {
       "nome": "Galaxy S25",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DSXX6XB3",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06aCTgTT",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -344,7 +344,7 @@
     "s25u": {
       "nome": "Galaxy S25 Ultra",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HDYTBVQ5",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0cCWbxAy",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -354,7 +354,7 @@
     "s25fe": {
       "nome": "Galaxy S25 FE",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FTCYVMVC",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0cTTGbKW",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -363,8 +363,8 @@
     },
     "s24u": {
       "nome": "Galaxy S24 Ultra",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0FTKK795F",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CQD9VK7X",
+      "amazon_curto": "https://link.amazon/B09R3Midm",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -403,8 +403,8 @@
     },
     "s23": {
       "nome": "Galaxy S23",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0G6GJZJDL",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0BRT59Y1R",
+      "amazon_curto": "https://link.amazon/B04ygRVAf",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -414,7 +414,7 @@
     "fold8": {
       "nome": "Galaxy Z Fold8",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HCX8S4R4",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0bhA9rUC",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -424,7 +424,7 @@
     "fold7": {
       "nome": "Galaxy Z Fold7",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FDJ1KHX5",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0cRYh9M8",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -434,7 +434,7 @@
     "fold6": {
       "nome": "Galaxy Z Fold6",
       "amazon_produto": "https://www.amazon.com.br/dp/B0D9332XX9",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0dD3d9Zo",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -444,7 +444,7 @@
     "flip7": {
       "nome": "Galaxy Z Flip7",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FDHQRQ33",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0d9OLpIA",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -454,7 +454,7 @@
     "flip7fe": {
       "nome": "Galaxy Z Flip7 FE",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FDHZP6B8",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0ffghjXS",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -464,7 +464,7 @@
     "a57": {
       "nome": "Galaxy A57 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GVT1T3PB",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B01mfUrB1",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -474,7 +474,7 @@
     "a56": {
       "nome": "Galaxy A56 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DYVPCX34",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0ffPvBuj",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -494,7 +494,7 @@
     "a37": {
       "nome": "Galaxy A37 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GVT65QTG",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0d6LIl8r",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -504,7 +504,7 @@
     "a36": {
       "nome": "Galaxy A36 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DYVNRG3B",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B02Cn6A2i",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -514,7 +514,7 @@
     "a27": {
       "nome": "Galaxy A27 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0HC817324",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0awzux6d",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -534,7 +534,7 @@
     "a17g5": {
       "nome": "Galaxy A17 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FPPMWNLW",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B07FCgj7Y",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -544,7 +544,7 @@
     "a17": {
       "nome": "Galaxy A17",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FPYS7W21",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B040EMG9Z",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -553,8 +553,8 @@
     },
     "a16g5": {
       "nome": "Galaxy A16 5G",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0DNRFQMKD",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0DNRBX198",
+      "amazon_curto": "https://link.amazon/B0eBINCcU",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -574,7 +574,7 @@
     "a15g5": {
       "nome": "Galaxy A15 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CVSFHCVS",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B02OBodaV",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -584,7 +584,7 @@
     "a07": {
       "nome": "Galaxy A07",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FPHXJQPF",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B08ZFJH8M",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -594,7 +594,7 @@
     "edge60": {
       "nome": "Motorola Edge 60",
       "amazon_produto": "https://www.amazon.com.br/dp/B0F51KRTX1",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B03cqfqsG",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -603,8 +603,8 @@
     },
     "edge60p": {
       "nome": "Motorola Edge 60 Pro",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0H37ZQQFP",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0F7J35H7W",
+      "amazon_curto": "https://link.amazon/B0a6sRt5I",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -614,7 +614,7 @@
     "edge60n": {
       "nome": "Motorola Edge 60 Neo",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FVZQNT34",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06xpmpr3",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -624,7 +624,7 @@
     "edge60f": {
       "nome": "Motorola Edge 60 Fusion",
       "amazon_produto": "https://www.amazon.com.br/dp/B0F1GVZ8H4",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0dwvBQIV",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -634,7 +634,7 @@
     "edge70": {
       "nome": "Motorola Edge 70",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GLTJ4MYM",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0j4xIdMI",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -644,7 +644,7 @@
     "edge70p": {
       "nome": "Motorola Edge 70 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GZLL5D74",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B09IGkq9k",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -654,7 +654,7 @@
     "edge70f": {
       "nome": "Motorola Edge 70 Fusion",
       "amazon_produto": "https://www.amazon.com.br/dp/B0H6C2HGYN",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06Aw3zJr",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -664,7 +664,7 @@
     "signature": {
       "nome": "Motorola Signature",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GMKS98D5",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B05SYUFRq",
       "kabum": "",
       "samsung": "",
       "motorola": "https://www.motorola.com.br/smartphone-motorola-signature/p",
@@ -674,7 +674,7 @@
     "edge50u": {
       "nome": "Motorola Edge 50 Ultra",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DJPMR1G5",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B03Xiou9l",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -694,7 +694,7 @@
     "edge50f": {
       "nome": "Motorola Edge 50 Fusion",
       "amazon_produto": "https://www.amazon.com.br/dp/B0D54KKDGV",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0iXc5vh4",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -703,8 +703,8 @@
     },
     "edge40n": {
       "nome": "Motorola Edge 40 Neo",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0HGZZZ9XR",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CTKXC2BR",
+      "amazon_curto": "https://link.amazon/B008byTBl",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -714,7 +714,7 @@
     "razr60": {
       "nome": "Motorola Razr 60",
       "amazon_produto": "https://www.amazon.com.br/dp/B0F8LJSC9B",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B08ShHybD",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -724,7 +724,7 @@
     "razr50u": {
       "nome": "Motorola Razr 50 Ultra",
       "amazon_produto": "https://www.amazon.com.br/dp/B0D96XQGZ4",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B03K5vwla",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -734,7 +734,7 @@
     "gmax": {
       "nome": "Moto g max",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GZPXYC9G",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B039LDPcE",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -744,7 +744,7 @@
     "g86": {
       "nome": "Moto g86 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0G26XRKV7",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B06QgUWJn",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -754,7 +754,7 @@
     "g84": {
       "nome": "Moto g84 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CGVYYF4K",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B02V7Zgzw",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -764,7 +764,7 @@
     "g77": {
       "nome": "Moto g77",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GLSLLGZL",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0j8O1bOy",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -774,7 +774,7 @@
     "g67": {
       "nome": "Moto g67",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GLQXJFBD",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0aKcRzmT",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -783,8 +783,8 @@
     },
     "g54": {
       "nome": "Moto g54 5G",
-      "amazon_produto": "https://www.amazon.com.br/dp/B0FTPR5CZ7",
-      "amazon_curto": "",
+      "amazon_produto": "https://www.amazon.com.br/dp/B0CGVXGT76",
+      "amazon_curto": "https://link.amazon/B00NGfEoM",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -794,7 +794,7 @@
     "g47": {
       "nome": "Moto g47",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GYPQBXVX",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0g9GxDCl",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -804,7 +804,7 @@
     "g35": {
       "nome": "Moto g35 5G",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DHWFBYVC",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0iqBZOz1",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -814,7 +814,7 @@
     "g24": {
       "nome": "Moto g24",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CTKY4CCB",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0c5dqwFs",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -824,7 +824,7 @@
     "g17": {
       "nome": "Moto g17",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GKD2XXVJ",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B07PYq5yu",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -834,7 +834,7 @@
     "g15": {
       "nome": "Moto g15",
       "amazon_produto": "https://www.amazon.com.br/dp/B0DV7F1MY9",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0b343kxR",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -844,7 +844,7 @@
     "g06": {
       "nome": "Moto g06",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FR5NSCF7",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B066DPHYN",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -854,7 +854,7 @@
     "g05": {
       "nome": "Moto g05",
       "amazon_produto": "https://www.amazon.com.br/dp/B0FR499B9P",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B02txVgBo",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -864,7 +864,7 @@
     "g04": {
       "nome": "Moto g04",
       "amazon_produto": "https://www.amazon.com.br/dp/B0CTKXMH3Z",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0aePnT28",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -874,7 +874,7 @@
     "e13": {
       "nome": "Moto e13",
       "amazon_produto": "https://www.amazon.com.br/dp/B0BSXR3YCB",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B04mp5MPr",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -884,7 +884,7 @@
     "mate80p": {
       "nome": "Huawei Mate 80 Pro",
       "amazon_produto": "https://www.amazon.com.br/dp/B0GVS1PS5D",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B02zHJN8N",
       "kabum": "",
       "samsung": "",
       "motorola": "",
@@ -894,7 +894,7 @@
     "matex6": {
       "nome": "Huawei Mate X6",
       "amazon_produto": "https://www.amazon.com.br/dp/B093SVTYNB",
-      "amazon_curto": "",
+      "amazon_curto": "https://link.amazon/B0fYeVWck",
       "kabum": "",
       "samsung": "",
       "motorola": "",
