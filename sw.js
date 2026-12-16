@@ -1,5 +1,5 @@
 /* Nocautecel — service worker (PWA). Ao mudar a lista abaixo, troque a versão. */
-const VERSAO = "nocautecel-v1";
+const VERSAO = "nocautecel-v2";
 const CACHE_FIXO = VERSAO + "-fixo";   // fontes, imagens, CSS, JS, ícones
 const CACHE_REDE = VERSAO + "-rede";   // HTML e JSON (network-first)
 const NUCLEO_FIXO = [
