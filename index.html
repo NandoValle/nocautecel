@@ -540,7 +540,7 @@
         <summary>De onde vem o preço · afiliação</summary>
         <p class="mercado" id="s-mercado"></p>
         <p class="mercado" id="s-proxima"></p>
-        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Enquanto um aparelho não tiver o link curto de afiliado, o botão abre a página do produto na Amazon com a tag de afiliado nocautecel-20.</span></p>
+        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Aparelho sem link curto de afiliado conferido fica sem botão de compra.</span></p>
       </details>
     </div>
 
@@ -667,7 +667,7 @@
     </details>
     <div class="laudo-acoes">
       <button type="button" class="baixar" id="baixar">Baixar a pesagem (PDF)</button>
-      <span class="aviso" id="aviso-demo">Demo: links ainda sem o link curto de afiliado</span>
+      <span class="aviso" id="aviso-demo" hidden>Demo: links ainda sem o link curto de afiliado</span>
     </div>
     <nav class="rodape" aria-label="Institucional">
       <a href="sobre.html">Sobre</a>
@@ -685,7 +685,7 @@
     <b id="r-quem">Galaxy S25 Edge</b>
     <span id="r-nota">Cinturão · gastar menos</span>
   </div>
-  <a class="comprar" id="r-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K?tag=nocautecel-20" target="_blank" rel="noopener sponsored nofollow" tabindex="-1">Ver na Amazon</a>
+  <a class="comprar" id="r-comprar" href="#" target="_blank" rel="noopener sponsored nofollow" tabindex="-1">Ver na Amazon</a>
 </div>
 
 <script src="catalogo.js"></script>
@@ -758,13 +758,12 @@
   const preco = (k, fonte) => { const it = (fonte || P).itens[k]; return it ? it.preco : null; };
 
   // Links de compra: só links.json. Preferência: link curto do SiteStripe (amazon_curto).
-  // Sem link curto, a página do produto na Amazon leva a tag nocautecel-20 (escolha do Fernando em 16/12/2026).
-  // A tag achadospraz01-20 continua recusada.
+  // Sem link curto, o aparelho fica sem botão de compra (não usa link longo com tag).
+  // Outras tags de afiliado continuam recusadas.
   const TAG_AMAZON = "nocautecel-20";
   function urlHttps(url){
     if (!url || typeof url !== "string") return "";
     const t = url.trim();
-    if (/achadospraz01-20/i.test(t)) return "";
     if (/amazon\.com\.br/i.test(t) && /[?&]tag=/i.test(t)) return "";
     try {
       const u = new URL(t);
@@ -787,8 +786,7 @@
     if (curto) return curto;
     const produto = urlHttps(item.amazon_produto);
     if (produto) return comTagAmazon(produto);
-    const asin = P.itens[k] && P.itens[k].asin;
-    return asin ? comTagAmazon("https://www.amazon.com.br/dp/" + encodeURIComponent(asin)) : "#";
+    return "#";
   }
   // Põe exatamente uma tag=nocautecel-20 em URL de produto da amazon.com.br. Outras lojas e links curtos não mudam.
   function comTagAmazon(url){
@@ -806,8 +804,7 @@
     const curto = linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto);
     if (it.preco_origem === "motorola" && urlHttps(it.preco_url)) return {nome:"Motorola", href: urlHttps(it.preco_url), afiliado:false};
     if (curto) return {nome:"Amazon", href: curto, afiliado:true};
-    const href = link(k);
-    return {nome:"Amazon", href, afiliado: /[?&]tag=nocautecel-20(?:&|$)/.test(href)};
+    return {nome:"Amazon", href: "#", afiliado:false, semLink:true};
   }
   const LOJAS_EXTRA = [["kabum","KaBuM!"],["samsung","Samsung"],["motorola","Motorola"],["fastshop","Fast Shop"],["lg","LG"]];
   function lojasExtras(k){
@@ -831,14 +828,19 @@
       box.appendChild(a);
     });
   }
+  // Aviso de demo é por aparelho: só quem está sem link curto fica sem botão e com o aviso.
+  function semLinkCurto(k){
+    return !linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto);
+  }
+  const SEM_LINK_TXT = "Sem link de compra conferido";
   function demoAfiliado(){
-    return Object.keys(P.itens).some(k => !linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto));
+    return Object.keys(P.itens).some(k => semLinkCurto(k));
   }
   function afiliado(){
     const demo = demoAfiliado();
     const aviso = document.getElementById("aviso-demo");
     const nota = document.getElementById("s-demo");
-    if (aviso) aviso.hidden = !demo;
+    if (aviso) aviso.hidden = true;
     if (nota) nota.hidden = !demo;
   }
   function isoColeta(it){
@@ -1307,6 +1309,7 @@
     comprar.href = r.semPreco ? "#bilheteria" : dest.href;
     if (r.semPreco){ comprar.removeAttribute("target"); comprar.removeAttribute("rel"); }
     else { comprar.target = "_blank"; comprar.rel = "noopener sponsored nofollow"; }
+    comprar.hidden = !r.semPreco && !!dest.semLink;
     if (comprar.childNodes[0]) comprar.childNodes[0].nodeValue = r.semPreco ? "Consultar nas lojas " : "Ver na " + dest.nome + " ";
     const comissao = document.getElementById("s-comissao");
     if (comissao) comissao.hidden = r.semPreco || !dest.afiliado;
@@ -1366,6 +1369,7 @@
       const rc = document.getElementById("r-comprar");
       rc.href = dest.href;
       rc.textContent = "Ver na " + dest.nome;
+      rc.hidden = !!dest.semLink;
     }
 
     // A URL guarda a disputa: quem receber o link vê a mesma comparação.
