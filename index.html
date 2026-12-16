@@ -536,7 +536,7 @@
         <summary>De onde vem o preço · afiliação</summary>
         <p class="mercado" id="s-mercado"></p>
         <p class="mercado" id="s-proxima"></p>
-        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Nesta demonstração os links ainda não são os links curtos de afiliado, então não rastreiam comissão.</span></p>
+        <p class="mini" id="s-coleta-txt"><span id="s-coleta-quando"></span><span id="s-demo"> Enquanto um aparelho não tiver o link curto de afiliado, o botão abre a página do produto na Amazon com a tag de afiliado nocautecel-20.</span></p>
       </details>
     </div>
 
@@ -682,7 +682,7 @@
     <b id="r-quem">Galaxy S25 Edge</b>
     <span id="r-nota">Cinturão · gastar menos</span>
   </div>
-  <a class="comprar" id="r-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K" target="_blank" rel="noopener sponsored nofollow" tabindex="-1">Ver na Amazon</a>
+  <a class="comprar" id="r-comprar" href="https://www.amazon.com.br/dp/B0F8PHM63K?tag=nocautecel-20" target="_blank" rel="noopener sponsored nofollow" tabindex="-1">Ver na Amazon</a>
 </div>
 
 <script src="catalogo.js"></script>
@@ -754,11 +754,14 @@
   let MIDIA = {abertura:{}, aparelhos:{}};
   const preco = (k, fonte) => { const it = (fonte || P).itens[k]; return it ? it.preco : null; };
 
-  // Links de compra: só links.json. Nunca acrescenta ?tag= e recusa as tags proibidas.
+  // Links de compra: só links.json. Preferência: link curto do SiteStripe (amazon_curto).
+  // Sem link curto, a página do produto na Amazon leva a tag nocautecel-20 (escolha do Fernando em 16/12/2026).
+  // A tag achadospraz01-20 continua recusada.
+  const TAG_AMAZON = "nocautecel-20";
   function urlHttps(url){
     if (!url || typeof url !== "string") return "";
     const t = url.trim();
-    if (/nocautecel-20|achadospraz01-20/i.test(t)) return "";
+    if (/achadospraz01-20/i.test(t)) return "";
     if (/amazon\.com\.br/i.test(t) && /[?&]tag=/i.test(t)) return "";
     try {
       const u = new URL(t);
@@ -780,16 +783,28 @@
     const curto = linkCurtoAmazon(item.amazon_curto);
     if (curto) return curto;
     const produto = urlHttps(item.amazon_produto);
-    if (produto) return produto;
+    if (produto) return comTagAmazon(produto);
     const asin = P.itens[k] && P.itens[k].asin;
-    return asin ? "https://www.amazon.com.br/dp/" + encodeURIComponent(asin) : "#";
+    return asin ? comTagAmazon("https://www.amazon.com.br/dp/" + encodeURIComponent(asin)) : "#";
+  }
+  // Põe exatamente uma tag=nocautecel-20 em URL de produto da amazon.com.br. Outras lojas e links curtos não mudam.
+  function comTagAmazon(url){
+    try {
+      const u = new URL(url);
+      const h = u.hostname.replace(/^www\./, "").toLowerCase();
+      if (u.protocol !== "https:" || h !== "amazon.com.br") return url;
+      u.searchParams.delete("tag");
+      u.searchParams.set("tag", TAG_AMAZON);
+      return u.toString();
+    } catch(e){ return url; }
   }
   function destino(k){
     const it = P.itens[k] || {};
     const curto = linkCurtoAmazon(((LINKS.aparelhos || {})[k] || {}).amazon_curto);
     if (it.preco_origem === "motorola" && urlHttps(it.preco_url)) return {nome:"Motorola", href: urlHttps(it.preco_url), afiliado:false};
     if (curto) return {nome:"Amazon", href: curto, afiliado:true};
-    return {nome:"Amazon", href: link(k), afiliado:false};
+    const href = link(k);
+    return {nome:"Amazon", href, afiliado: /[?&]tag=nocautecel-20(?:&|$)/.test(href)};
   }
   const LOJAS_EXTRA = [["kabum","KaBuM!"],["samsung","Samsung"],["motorola","Motorola"],["fastshop","Fast Shop"],["lg","LG"]];
   function lojasExtras(k){

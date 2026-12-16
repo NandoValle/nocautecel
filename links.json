@@ -1,5 +1,5 @@
 {
-  "_leia": "Um campo por aparelho e por loja. amazon_curto recebe só o link curto amzn.to ou https://link.amazon/... gerado no SiteStripe com a tag fernandoan0ad-20. Não cole URL longa com ?tag=. Não use as tags nocautecel-20 nem achadospraz01-20. Enquanto algum amazon_curto estiver vazio, o aviso de demo fica ligado e o botão usa amazon_produto, sem tag. As outras lojas recebem o link de afiliado (Awin ou Rakuten) quando existir. Vazio significa que ainda não há link.",
+  "_leia": "Um campo por aparelho e por loja. amazon_curto recebe só o link curto amzn.to ou https://link.amazon/... gerado no SiteStripe com a tag nocautecel-20 (tag escolhida pelo Fernando em 16/12/2026). Não cole URL longa com ?tag=. Não use as tags fernandoan0ad-20 nem achadospraz01-20. Enquanto algum amazon_curto estiver vazio, o aviso de demo fica ligado e o botão usa amazon_produto com ?tag=nocautecel-20, acrescentado pelo código do site. As outras lojas recebem o link de afiliado (Awin ou Rakuten) quando existir. Vazio significa que ainda não há link.",
   "aparelhos": {
     "edge": {
       "nome": "Galaxy S25 Edge",
