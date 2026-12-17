@@ -30,6 +30,31 @@ if (RM.addEventListener) RM.addEventListener("change", e => { reduzido = e.match
   }
 })();
 
+/* ---------- Site todo em 3D: rolagem move o palco de fundo, placas entram em perspectiva, brilho segue o ponteiro ---------- */
+(function cena(){
+  const raiz = document.documentElement;
+  let raf = 0;
+  const rola = () => { raf = 0; const y = window.scrollY || 0; raiz.style.setProperty("--rolagem", y.toFixed(0) + "px"); raiz.style.setProperty("--rolagem-graus", (reduzido ? 0 : Math.sin(y / 900) * 6).toFixed(2) + "deg"); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(rola); }, {passive:true});
+  rola();
+  const PLACAS = ".slip, #pesagem, .instrumentos, #fita, #replay, #bilheteria, .laudo";
+  const placas = [...document.querySelectorAll(PLACAS)];
+  if ("IntersectionObserver" in window && !reduzido){
+    placas.forEach(p => { if (p.getBoundingClientRect().top > innerHeight) p.classList.add("fora-de-cena"); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove("fora-de-cena"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+    placas.forEach(p => io.observe(p));
+  }
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches){
+    let ev = null, r2 = 0;
+    document.addEventListener("pointermove", e => { ev = e; if (!r2) r2 = requestAnimationFrame(() => {
+      r2 = 0; const n = ev.target && ev.target.closest ? ev.target.closest(PLACAS) : null; if (!n) return;
+      const b = n.getBoundingClientRect();
+      n.style.setProperty("--mx", ((ev.clientX - b.left) / b.width * 100).toFixed(1) + "%");
+      n.style.setProperty("--my", ((ev.clientY - b.top) / b.height * 100).toFixed(1) + "%");
+    }); }, {passive:true});
+  }
+})();
+
 /* ---------- A+B) Ringue 3D ---------- */
 const CDNS = [
   "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -101,6 +126,11 @@ function ringue(sec){
     const q = b.dataset.r3d;
     if (q === "modo"){ alternaModo(); return; }
     if (q === "som"){ som.ligado = !som.ligado; if (som.ligado) som.garante(); b.textContent = "Som: " + (som.ligado ? "ON" : "OFF"); marca("som", som.ligado); return; }
+    if (q === "trocar"){
+      const esc = document.getElementById("escolha");
+      if (esc){ esc.open = true; esc.scrollIntoView({block:"start", behavior: reduzido ? "auto" : "smooth"}); const busca = esc.querySelector("input[type=search],input[type=text]"); if (busca) setTimeout(() => busca.focus({preventScroll:true}), 400); }
+      return;
+    }
     if (modo2d) return;
     if (q === "lutar"){ if (som.ligado) som.garante(); luta(); return; }
     if (q === "giro"){ giro = !giro; marca("giro", giro); liga(); return; }
@@ -134,7 +164,17 @@ function ringue(sec){
     }), {rootMargin:"200px 0px"}).observe(palco);
   } else { visivel = true; carrega(); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) liga(); });
-  addEventListener("nocautecel:arena", ev => sincroniza(ev.detail || {}));
+  addEventListener("nocautecel:arena", ev => { placar(); sincroniza(ev.detail || {}); });
+  function placar(){
+    const el = document.getElementById("r3d-placar"), api = API();
+    if (!el || !api) return;
+    el.textContent = "";
+    api.chaves().forEach((k, i) => {
+      if (i){ const x = document.createElement("i"); x.textContent = "×"; x.setAttribute("aria-hidden", "true"); el.appendChild(x); }
+      const s = document.createElement("span"); s.style.setProperty("--c", CORES[i]); s.textContent = api.aparelhos[k] ? (api.aparelhos[k].curto || api.aparelhos[k].nome) : k; el.appendChild(s);
+    });
+  }
+  placar();
 
   async function carrega(){
     if (pronto || carregando || modo2d) return;
