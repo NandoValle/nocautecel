@@ -48,15 +48,17 @@
   :focus-visible{outline:2px solid var(--scan); outline-offset:3px}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   .moldura{max-width:1320px; min-width:0; margin:0 auto; padding:0 clamp(1rem,3vw,2rem); display:flex; flex-direction:column}
-  .moldura > .topo{order:1}
-  .moldura > .video-abertura{order:2}
-  .moldura > .slip{order:3}
-  .moldura > .palco{order:4}
-  .moldura > .instrumentos{order:5}
-  .moldura > #fita{order:6}
-  .moldura > #replay{order:7}
-  .moldura > #bilheteria{order:8}
-  .moldura > .laudo{order:9}
+  .moldura > .topo, .moldura > #conteudo > .topo{order:1}
+  .moldura > .editorial{order:1}
+  .moldura > .video-abertura, .moldura > #conteudo > .video-abertura{order:2}
+  .moldura > .slip, .moldura > #conteudo > .slip{order:3}
+  .moldura > .palco, .moldura > #conteudo > .palco{order:4}
+  .moldura > .instrumentos, .moldura > #conteudo > .instrumentos{order:5}
+  .moldura > #fita, .moldura > #conteudo > #fita{order:6}
+  .moldura > #replay, .moldura > #conteudo > #replay{order:7}
+  .moldura > #bilheteria, .moldura > #conteudo > #bilheteria{order:8}
+  .moldura > #conteudo > #perguntas{order:8}   /* SDN-13: FAQ depois da Bilheteria e antes do laudo */
+  .moldura > .laudo, .moldura > #conteudo > .laudo{order:9}
 
   /* ---------- Cabeçalho de laboratório ---------- */
   .topo{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto); align-items:center; gap:1rem 2rem; padding:1rem 0; border-bottom:var(--hairline) solid var(--corda)}
@@ -335,13 +337,14 @@
     .bilhete .frase{margin:.35rem 0 .5rem}
     .rola-dica{display:block}
     .topo .marca b{letter-spacing:.16em}
-    .moldura > .video-abertura{order:4}
-    .moldura > .palco{order:5}
-    .moldura > .instrumentos{order:6}
-    .moldura > #fita{order:7}
-    .moldura > #replay{order:8}
-    .moldura > #bilheteria{order:9}
-    .moldura > .laudo{order:10}
+    .moldura > .video-abertura, .moldura > #conteudo > .video-abertura{order:4}
+    .moldura > .palco, .moldura > #conteudo > .palco{order:5}
+    .moldura > .instrumentos, .moldura > #conteudo > .instrumentos{order:6}
+    .moldura > #fita, .moldura > #conteudo > #fita{order:7}
+    .moldura > #replay, .moldura > #conteudo > #replay{order:8}
+    .moldura > #bilheteria, .moldura > #conteudo > #bilheteria{order:9}
+    .moldura > #conteudo > #perguntas{order:9}
+    .moldura > .laudo, .moldura > #conteudo > .laudo{order:10}
     .video-abertura video.clip-largo,.video-abertura img.clip-largo,.clipe video.clip-largo,.clipe img.clip-largo{display:none}
     .video-abertura video.clip-estreito,.video-abertura img.clip-estreito,.clipe video.clip-estreito,.clipe img.clip-estreito{display:block}
   }
@@ -454,9 +457,155 @@
 <meta name="theme-color" content="#07090D">
 <link rel="icon" type="image/svg+xml" href="/icones/icone.svg">
 <link rel="apple-touch-icon" href="/icones/icone.svg">
+<style id="seo-aeo-estilo">
+  /* SDN-13: o elemento main sem caixa própria, para manter o layout flex e a ordem das seções da .moldura */
+  .moldura > #conteudo{display:contents}
+  .pular{position:absolute; left:-9999px; top:0; z-index:10; background:var(--ciano); color:#07090D; padding:.6rem 1rem; font-weight:600}
+  .pular:focus{left:.5rem; top:.5rem}
+  .editorial{margin:.2rem 0 0; font-family:var(--dado); font-size:.78rem; letter-spacing:.06em; color:var(--giz-2); text-transform:uppercase}
+  .editorial time{color:var(--giz)}
+  #perguntas, #ferramenta-comparar{scroll-margin-top:1rem}
+  #perguntas{margin-top:clamp(2.5rem,6vw,4.5rem)}
+  .faq-lista{display:grid; gap:.75rem; margin-top:1.1rem}
+  .faq-item{border:var(--hairline) solid var(--corda); border-left:3px solid var(--ciano); border-radius:var(--raio); background:var(--lona); padding:.9rem 1rem 1rem}
+  .faq-item h3{margin:0 0 .4rem; font-family:var(--poster); font-weight:800; font-size:clamp(1.2rem,2.4vw,1.5rem); line-height:1.1; color:var(--giz); text-transform:none; letter-spacing:0}
+  .faq-item p{margin:0; color:var(--giz-2); font-size:.9375rem; max-width:80ch}
+  .ferramenta{margin-top:1.25rem; border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio); background:var(--lona-2); padding:1rem}
+  .ferramenta h3{margin:0 0 .3rem; font-family:var(--poster); font-weight:800; font-size:clamp(1.2rem,2.4vw,1.5rem); line-height:1.1; color:var(--giz)}
+  .ferramenta > p{margin:0 0 .8rem; color:var(--giz-2); font-size:.9375rem}
+  .ferramenta-campos{display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  .ferramenta label{display:grid; gap:.3rem; font-family:var(--dado); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--giz-2)}
+  .ferramenta select{min-height:48px; width:100%; font:inherit; font-size:.9375rem; text-transform:none; letter-spacing:0; color:var(--giz); background:var(--lona); border:var(--hairline) solid var(--corda-forte); border-radius:var(--raio); padding:.5rem .6rem}
+  .ferramenta button{margin-top:.9rem; min-height:48px; padding:.6rem 1.2rem; font:inherit; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#07090D; background:var(--ciano); border:0; border-radius:var(--raio); cursor:pointer}
+  .ferramenta .ferramenta-status{margin:.6rem 0 0; min-height:1.4em; font-family:var(--dado); font-size:.8125rem; color:var(--ouro)}
+</style>
+<script type="application/ld+json" id="dados-estruturados">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://nocautecel.com/#organizacao",
+   "name": "Nocautecel",
+   "url": "https://nocautecel.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://nocautecel.com/icones/icone.svg"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://nocautecel.com/#site",
+   "name": "Nocautecel",
+   "url": "https://nocautecel.com/",
+   "inLanguage": "pt-BR",
+   "description": "Compare 2 ou 3 celulares para comprar no Brasil: ficha oficial, preço com data da coleta e link para a loja.",
+   "publisher": {
+    "@id": "https://nocautecel.com/#organizacao"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://nocautecel.com/#pagina",
+   "url": "https://nocautecel.com/",
+   "name": "Nocautecel — escolha 2 ou 3 celulares e veja quem leva o cinturão",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://nocautecel.com/#site"
+   },
+   "author": {
+    "@id": "https://nocautecel.com/#organizacao"
+   },
+   "publisher": {
+    "@id": "https://nocautecel.com/#organizacao"
+   },
+   "datePublished": "2026-09-11",
+   "dateModified": "2026-12-17",
+   "mainEntity": {
+    "@id": "https://nocautecel.com/#comparador"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://nocautecel.com/#comparador",
+   "name": "Comparador de celulares Nocautecel",
+   "url": "https://nocautecel.com/",
+   "inLanguage": "pt-BR",
+   "description": "Comparador gratuito de smartphones no navegador: escolha 2 ou 3 entre 107 celulares e veja quem leva o cinturão em rounds por critério (preço, no bolso, zoom, capacidade da bateria e durar anos), com régua de tamanhos em escala real a partir das medidas declaradas pelo fabricante e Ringue 3D.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Qualquer navegador (web)",
+   "browserRequirements": "Requer JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "publisher": {
+    "@id": "https://nocautecel.com/#organizacao"
+   },
+   "author": {
+    "@id": "https://nocautecel.com/#organizacao"
+   },
+   "dateModified": "2026-12-17"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://nocautecel.com/#perguntas",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://nocautecel.com/#pagina"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Como funciona o comparador do Nocautecel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Você escolhe 2 ou 3 celulares em \"Na arena\" e um critério: gastar menos (preço), no bolso (peso e espessura), zoom (zoom óptico declarado), capacidade da bateria (mAh declarado) ou durar anos (prazo de segurança). Quem vence o critério escolhido leva o cinturão. O cinturão é um veredito por critério de uso, não uma nota de qualidade. No critério de preço, só há cinturão com pelo menos duas ofertas verificadas nos últimos sete dias e sob as mesmas condições."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como funciona a comparação de tamanho em escala real?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pesagem (\"A fita métrica\" em desenho) e o Ringue 3D usam a altura, a largura e a espessura declaradas na ficha oficial de cada fabricante, na mesma escala para todos; na régua, 1 mm = 2,2 unidades do desenho. Dobráveis aparecem dobrados, que é o tamanho que vai ao bolso. É comparação das medidas declaradas, sem medição em bancada."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "De onde vêm os preços e as fichas técnicas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As fichas técnicas vêm das páginas oficiais de cada fabricante, e o site não completa o que a ficha não informa: aparece \"não consta\" ou \"sem dado\". Os preços vêm de coletas na Amazon.com.br e cada preço mostra a data da coleta. São valores registrados para consulta, não cotações em tempo real; confira o preço final na loja."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quantos celulares tem o catálogo do Nocautecel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O catálogo tem 107 celulares, de marcas como Samsung, Apple, Motorola, POCO, Redmi, Huawei e OPPO. Você pode escolher qualquer combinação de 2 ou 3 deles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como funcionam os links de afiliado?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Parte dos botões de compra leva à Amazon pelos links curtos de afiliado do Nocautecel (programa de Associados da Amazon). Como participante do Programa de Associados da Amazon, o Nocautecel é remunerado pelas compras qualificadas efetuadas, sem custo a mais para você. Hoje 95 dos 107 celulares têm link curto; aparelho sem link curto conferido fica sem botão de compra. A comparação segue o critério que você escolhe, não a comissão."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="moldura">
   <header class="topo">
     <a class="marca" href="#" aria-label="Nocautecel, início">
@@ -477,6 +626,8 @@
       <div class="pesagem-hora" id="coleta-stamp">ÚLTIMA COLETA 11.09.2026 14h45</div>
     </div>
   </header>
+  <p class="editorial" id="editorial">Por <span rel="author">Equipe Nocautecel</span> · Atualizado em <time datetime="2026-12-17">17/12/2026</time></p>
+  <main id="conteudo" tabindex="-1">
   <figure class="video-abertura" id="video-abertura" hidden></figure>
 
   <section class="slip" id="palpite" aria-labelledby="t-palpite">
@@ -691,6 +842,57 @@
     <div class="bilheteria rola" id="bilheteria-lista"></div>
   </section>
 
+  <!-- Perguntas frequentes (AEO). Texto idêntico ao FAQPage do JSON-LD. -->
+  <section id="perguntas" aria-labelledby="t-perguntas">
+    <div class="sec-topo">
+      <h2 id="t-perguntas">Perguntas frequentes</h2>
+      <p>Respostas curtas sobre como o Nocautecel compara os celulares.</p>
+    </div>
+    <div class="faq-lista">
+      <div class="faq-item">
+        <h3>Como funciona o comparador do Nocautecel?</h3>
+        <p>Você escolhe 2 ou 3 celulares em "Na arena" e um critério: gastar menos (preço), no bolso (peso e espessura), zoom (zoom óptico declarado), capacidade da bateria (mAh declarado) ou durar anos (prazo de segurança). Quem vence o critério escolhido leva o cinturão. O cinturão é um veredito por critério de uso, não uma nota de qualidade. No critério de preço, só há cinturão com pelo menos duas ofertas verificadas nos últimos sete dias e sob as mesmas condições.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Como funciona a comparação de tamanho em escala real?</h3>
+        <p>A pesagem ("A fita métrica" em desenho) e o Ringue 3D usam a altura, a largura e a espessura declaradas na ficha oficial de cada fabricante, na mesma escala para todos; na régua, 1 mm = 2,2 unidades do desenho. Dobráveis aparecem dobrados, que é o tamanho que vai ao bolso. É comparação das medidas declaradas, sem medição em bancada.</p>
+      </div>
+      <div class="faq-item">
+        <h3>De onde vêm os preços e as fichas técnicas?</h3>
+        <p>As fichas técnicas vêm das páginas oficiais de cada fabricante, e o site não completa o que a ficha não informa: aparece "não consta" ou "sem dado". Os preços vêm de coletas na Amazon.com.br e cada preço mostra a data da coleta. São valores registrados para consulta, não cotações em tempo real; confira o preço final na loja.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Quantos celulares tem o catálogo do Nocautecel?</h3>
+        <p>O catálogo tem 107 celulares, de marcas como Samsung, Apple, Motorola, POCO, Redmi, Huawei e OPPO. Você pode escolher qualquer combinação de 2 ou 3 deles.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Como funcionam os links de afiliado?</h3>
+        <p>Parte dos botões de compra leva à Amazon pelos links curtos de afiliado do Nocautecel (programa de Associados da Amazon). Como participante do Programa de Associados da Amazon, o Nocautecel é remunerado pelas compras qualificadas efetuadas, sem custo a mais para você. Hoje 95 dos 107 celulares têm link curto; aparelho sem link curto conferido fica sem botão de compra. A comparação segue o critério que você escolhe, não a comissão.</p>
+      </div>
+    </div>
+    <!-- WebMCP declarativo: formulário visível que também funciona manualmente para qualquer visitante. -->
+    <div class="ferramenta" id="ferramenta-comparar">
+      <h3 id="t-ferramenta">Comparar celulares pelo nome</h3>
+      <p>Escolha 2 celulares (o terceiro é opcional) e toque em Comparar. A arena passa a mostrar esses aparelhos.</p>
+      <form id="form-comparar" toolname="comparar_celulares" tooldescription="Coloca 2 ou 3 celulares do catálogo do Nocautecel na arena e mostra a comparação: quem leva o cinturão em cada critério, medidas, preço registrado e link da loja." aria-labelledby="t-ferramenta" action="./" method="get">
+        <div class="ferramenta-campos">
+          <label for="fc-1">Celular 1
+            <select id="fc-1" name="celular_1" required toolparamdescription="Primeiro celular. Use o código do catálogo (ex.: edge) ou o nome do modelo (ex.: Galaxy S25 Edge)."><option value="">Escolha o celular 1</option></select>
+          </label>
+          <label for="fc-2">Celular 2
+            <select id="fc-2" name="celular_2" required toolparamdescription="Segundo celular. Use o código do catálogo ou o nome do modelo."><option value="">Escolha o celular 2</option></select>
+          </label>
+          <label for="fc-3">Celular 3 (opcional)
+            <select id="fc-3" name="celular_3" toolparamdescription="Terceiro celular, opcional. Use o código do catálogo ou o nome do modelo."><option value="">Nenhum</option></select>
+          </label>
+        </div>
+        <button type="submit">Comparar</button>
+        <p class="ferramenta-status" id="fc-status" role="status" aria-live="polite"></p>
+        <noscript><p>Sem JavaScript, use a lista "Na arena" no topo da página para escolher os celulares.</p></noscript>
+      </form>
+    </div>
+  </section>
+
   <footer class="laudo" id="laudo" aria-labelledby="t-laudo">
     <h2 id="t-laudo">Metodologia e laudo</h2>
     <details class="detalhe" open>
@@ -718,6 +920,7 @@
     </nav>
     <p class="fecho" id="fecho-afiliado">Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Comprar pelos links desta página não custa nada a mais para você. Os preços e a disponibilidade valem para a data e a hora indicadas em cada coleta e podem mudar.</p>
   </footer>
+  </main>
 </div>
 
 <!-- Resumo do campeão: no celular, o resultado nunca fica longe do polegar. -->
@@ -1801,5 +2004,6 @@
 if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
 </script>
 <script type="module" src="arena3d.js"></script>
+<script src="webmcp.js" defer></script>
 </body>
 </html>

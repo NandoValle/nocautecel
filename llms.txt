@@ -1,0 +1,28 @@
+# Nocautecel
+
+> Comparador gratuito de smartphones para quem vai comprar no Brasil. O visitante escolhe 2 ou 3 celulares entre 107 do catálogo e vê quem "leva o cinturão" em rounds por critério, com régua de tamanhos em escala real e links para a loja. Conteúdo em português do Brasil. Responsável editorial: Equipe Nocautecel. Última atualização desta página inicial: 17/12/2026.
+
+## Como funciona
+
+- Escolha: 2 ou 3 celulares em "Na arena". A disputa também pode ser aberta por URL: `https://nocautecel.com/?p=codigo1,codigo2,codigo3` (códigos do catálogo, ex.: `?p=edge,pura,ultra`).
+- Critérios (rounds): gastar menos (preço), no bolso (peso e espessura), zoom (zoom óptico declarado), capacidade da bateria (mAh declarado; capacidade não é autonomia) e durar anos (prazo de segurança).
+- Cinturão: veredito por critério de uso, não nota de qualidade. No preço, só há cinturão com pelo menos duas ofertas verificadas nos últimos sete dias e sob as mesmas condições.
+- Escala real: a pesagem e o Ringue 3D desenham altura, largura e espessura declaradas na ficha oficial de cada fabricante, na mesma escala (1 mm = 2,2 unidades do desenho). Dobráveis aparecem dobrados.
+- Dados: fichas técnicas das páginas oficiais dos fabricantes. O que a ficha não informa aparece como "não consta" ou "sem dado"; o site não completa.
+- Preços: registrados em coletas na Amazon.com.br, cada um com a data da coleta. São valores para consulta, não cotações em tempo real.
+- Links de afiliado: botões de compra usam os links curtos de afiliado da Amazon (Programa de Associados). Hoje 95 dos 107 celulares têm link curto; aparelho sem link curto conferido fica sem botão de compra. A comparação segue o critério escolhido pelo visitante, não a comissão.
+
+## Páginas
+
+- [Início: comparador](https://nocautecel.com/)
+- [Sobre](https://nocautecel.com/sobre.html)
+- [Contato](https://nocautecel.com/contato.html)
+- [Política de Privacidade](https://nocautecel.com/privacidade.html)
+- [Divulgação de afiliado](https://nocautecel.com/divulgacao.html)
+- [Sitemap](https://nocautecel.com/sitemap.xml)
+
+## Dados
+
+- [catalogo.js](https://nocautecel.com/catalogo.js): catálogo com 107 celulares (nome, marca, medidas em mm, peso, tela, bateria, zoom, 5G, prazo de segurança e fonte oficial).
+- [links.json](https://nocautecel.com/links.json): links de compra por aparelho e loja.
+- [pesagem.json](https://nocautecel.com/pesagem.json): preços registrados e dados da coleta.
