@@ -1,0 +1,172 @@
+/* Nocautecel · site todo em 3D (v4). Carrega por último. Só visual: não muda dados, links nem lógica.
+   Ideia: a página inteira é uma arena — chão em perspectiva fixo ao fundo, holofotes, e cada seção é uma
+   placa de vidro e metal com relevo, sombras em camadas e brilho que segue o ponteiro. */
+
+/* ---------- 1) Palco de fundo da página inteira (CSS puro, sem segundo WebGL) ---------- */
+.cena3d{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; contain:strict; perspective:520px; perspective-origin:50% 28%}
+.cena3d .chao{position:absolute; left:-35%; right:-35%; top:46%; height:110%; will-change:transform;
+  transform:rotateX(76deg); transform-origin:50% 0;
+  background:
+    linear-gradient(rgba(0,229,255,.16) 2px, transparent 2px) 0 calc(var(--rolagem,0px) * -.35)/100% 64px,
+    linear-gradient(90deg, rgba(0,229,255,.12) 2px, transparent 2px) 0 0/64px 100%,
+    radial-gradient(60% 55% at 50% 0, rgba(0,229,255,.10), transparent 70%);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 8%, #000 45%, transparent 85%);
+          mask-image:linear-gradient(to bottom, transparent 0, #000 8%, #000 45%, transparent 85%)}
+.cena3d .teto{position:absolute; left:-35%; right:-35%; bottom:62%; height:80%;
+  transform:rotateX(-78deg); transform-origin:50% 100%; opacity:.5;
+  background:linear-gradient(90deg, rgba(217,184,114,.10) 1px, transparent 1px) 0 0/120px 100%;
+  -webkit-mask-image:linear-gradient(to top, #000 0, transparent 60%); mask-image:linear-gradient(to top, #000 0, transparent 60%)}
+.cena3d .luz{position:absolute; top:-12%; width:46vw; height:120vh; transform-origin:50% 0;
+  background:conic-gradient(from 180deg at 50% 0, transparent 0 168deg, rgba(255,236,190,.075) 176deg 184deg, transparent 192deg 360deg)}
+.cena3d .luz.l1{left:-6vw; transform:rotate(calc(-14deg + var(--rolagem-graus,0deg)))}
+.cena3d .luz.l2{right:-6vw; transform:rotate(calc(14deg - var(--rolagem-graus,0deg)))}
+.cena3d .luz.l3{left:27vw; transform:rotate(calc(var(--rolagem-graus,0deg) * .5)); opacity:.7;
+  background:conic-gradient(from 180deg at 50% 0, transparent 0 172deg, rgba(0,229,255,.06) 177deg 183deg, transparent 188deg 360deg)}
+.cena3d .cordas{position:absolute; left:-10%; right:-10%; top:62%; height:120px; transform:perspective(600px) rotateX(58deg); opacity:.35;
+  background:linear-gradient(#E0263F 0 3px, transparent 3px 40px, #D9B872 40px 43px, transparent 43px 80px, #E0263F 80px 83px, transparent 83px);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image:linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent)}
+
+/* ---------- 2) Topo: placar metálico flutuando sobre o ringue ---------- */
+.topo{position:relative; z-index:2; border-bottom:none !important; margin-top:.6rem; padding:.7rem 1rem !important; border-radius:14px;
+  background:linear-gradient(180deg, rgba(30,39,52,.92), rgba(12,16,22,.92));
+  border:1px solid #2f3c4d; box-shadow:0 1px 0 rgba(255,255,255,.10) inset, 0 -2px 0 rgba(0,0,0,.6) inset, 0 6px 0 #05070a, 0 22px 40px -18px rgba(0,0,0,.95), 0 0 0 1px rgba(217,184,114,.10);
+  transform:perspective(900px) rotateX(4deg); transform-origin:50% 100%}
+.marca b{background:linear-gradient(180deg, #ffffff 0, #cfd8e3 45%, #8d99a8 55%, #e9eef4 100%); -webkit-background-clip:text; background-clip:text; color:transparent !important;
+  filter:drop-shadow(0 2px 0 #05070a) drop-shadow(0 0 12px rgba(0,229,255,.25))}
+.marca b span{background:linear-gradient(180deg, #b9f6ff 0, #00E5FF 50%, #008ea0 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+/* Ringue no topo: herói da página */
+.ringue3d.heroi{margin:.9rem auto .5rem; padding:0}
+.ringue3d.heroi .r3d-palco{height:clamp(360px, calc(100vh - 250px), 640px);
+  transform:perspective(1400px) rotateX(2deg); transform-origin:50% 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 8px 0 #04060a, 0 50px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(217,184,114,.18), 0 40px 120px -60px rgba(0,229,255,.55)}
+.r3d-cab{align-items:center}
+.r3d-cab .r3d-placar{display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; margin:0; font-family:var(--poster); font-weight:800; font-size:clamp(1rem,2.2vw,1.35rem); letter-spacing:.06em; text-transform:uppercase}
+.r3d-placar span{padding:.12rem .55rem; border-radius:4px; background:linear-gradient(180deg, #1c2532, #0c1017); border:1px solid color-mix(in srgb, var(--c) 55%, #2a3646);
+  color:var(--c); box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 3px 0 #04060a, 0 0 18px -6px var(--c)}
+.r3d-placar i{font-style:normal; color:var(--ouro); text-shadow:0 0 10px rgba(217,184,114,.6)}
+.r3d-ctrl .trocar{color:#07090D; font-weight:700; background:linear-gradient(180deg, #9ff4ff, #00E5FF 55%, #00a9bd); border-color:#007f8e;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 3px 0 #005f6b, 0 10px 22px -12px rgba(0,229,255,.7)}
+
+/* ---------- 3) Cada seção vira uma placa de vidro e metal com relevo ---------- */
+.slip, #pesagem, .instrumentos, #fita, #replay, #bilheteria, .laudo{
+  position:relative; margin-top:clamp(1.4rem,4vw,2.4rem); padding:clamp(1rem,2.6vw,1.8rem) !important; border-radius:16px;
+  border:1px solid #273343 !important;
+  background:
+    radial-gradient(600px 260px at var(--mx,50%) var(--my,0%), rgba(255,255,255,.055), transparent 70%),
+    linear-gradient(180deg, rgba(22,29,39,.88) 0, rgba(10,13,18,.9) 100%) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 -1px 0 rgba(0,0,0,.7) inset, 0 0 0 1px rgba(0,0,0,.45),
+    0 6px 0 #05070a, 0 30px 60px -30px rgba(0,0,0,.95), 0 60px 90px -70px rgba(0,229,255,.28);
+  transform:perspective(1600px) rotateX(var(--entra,0deg)) translateZ(0); transform-origin:50% 0;
+  transition:transform .7s var(--sai-longo)}
+.slip::after, #fita::after, #replay::after, #bilheteria::after, .laudo::after, #pesagem::after{content:""; position:absolute; left:14px; right:14px; top:-1px; height:2px; border-radius:2px; pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(0,229,255,.7), rgba(217,184,114,.7), transparent); box-shadow:0 0 14px rgba(0,229,255,.45)}
+.fora-de-cena{--entra:9deg}
+section{padding-top:clamp(1rem,2.6vw,1.8rem)}
+h2{text-shadow:0 2px 0 #05070a, 0 0 22px rgba(0,229,255,.18)}
+.slip h2,#fita h2,#replay h2,#bilheteria h2,.laudo h2{transform:translateZ(0)}
+
+/* ---------- 4) Seletor de lutadores (107) no estilo "escolha seu lutador" ---------- */
+.escolha{border-radius:12px !important; border:1px solid #2b3747 !important; background:linear-gradient(180deg, #121821, #0a0e14) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 4px 0 #04060a, 0 18px 30px -18px rgba(0,0,0,.9)}
+.escolha>summary{min-height:52px}
+.opcao{position:relative; border-radius:10px !important; background:linear-gradient(180deg, #18202b, #0d1218) !important; border:1px solid #2a3544 !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 3px 0 #04060a, 0 10px 16px -12px rgba(0,0,0,.9);
+  transition:transform .16s var(--sai-rapido), box-shadow .16s, border-color .16s}
+.opcao:hover{transform:translateY(-3px); box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 6px 0 #04060a, 0 18px 22px -14px rgba(0,229,255,.45)}
+.opcao:has(input:checked){border-color:var(--scan) !important; transform:translateY(-2px);
+  background:
+    linear-gradient(var(--scan),var(--scan)) 0 0/14px 2px no-repeat, linear-gradient(var(--scan),var(--scan)) 0 0/2px 14px no-repeat,
+    linear-gradient(var(--scan),var(--scan)) 100% 100%/14px 2px no-repeat, linear-gradient(var(--scan),var(--scan)) 100% 100%/2px 14px no-repeat,
+    linear-gradient(180deg, #13303a, #0b161c) !important;
+  box-shadow:0 0 0 1px rgba(0,229,255,.35), 0 5px 0 #003c44, 0 16px 26px -12px rgba(0,229,255,.55)}
+.opcao .mini-foto{box-shadow:0 6px 12px -6px rgba(0,0,0,.9)}
+
+/* ---------- 5) Bilhete e desafiantes em camadas de profundidade ---------- */
+.bilhete{transform-style:preserve-3d; border-radius:14px !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 6px 0 #04060a, 0 34px 60px -30px rgba(0,0,0,.95), 0 0 0 1px color-mix(in srgb, var(--c,var(--cor-ativa)) 35%, transparent), 0 30px 80px -50px var(--c,var(--cor-ativa)) !important}
+.bilhete>*{transform:translateZ(8px)}
+.bilhete .faixa{transform:translateZ(18px)}
+.bilhete .campeao{display:inline-block; transform:translateZ(26px); text-shadow:0 3px 0 #04060a, 0 0 20px color-mix(in srgb, var(--c,var(--cor-ativa)) 45%, transparent)}
+.bilhete .foto{transform:translateZ(22px); box-shadow:0 18px 30px -14px rgba(0,0,0,.95)}
+.desafiantes{perspective:1200px}
+.desafiante{overflow:visible !important; transform-style:preserve-3d; border-radius:14px !important; border:1px solid #2a3646 !important}
+.desafiante .dagua{overflow:hidden}
+.desafiante .ordem{transform:translateZ(14px)}
+.desafiante .vitrine{transform:translateZ(34px); transform-style:preserve-3d}
+.desafiante .vitrine img,.desafiante .vitrine .silhueta{box-shadow:0 22px 30px -14px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.06)}
+.desafiante h3{transform:translateZ(26px); text-shadow:0 2px 0 #04060a}
+.desafiante .fabricante{transform:translateZ(16px)}
+.desafiante .comprar,.desafiante a.comprar{transform:translateZ(40px)}
+.desafiante>*:not(.ordem):not(.vitrine):not(h3):not(.fabricante){transform:translateZ(18px)}
+
+/* ---------- 6) Botões extrudados que afundam ao clicar ---------- */
+.acoes button,.acoes a,.baixar,.chips button{background:linear-gradient(180deg, #1a222d, #0e131a) !important; border:1px solid #33414f !important; border-radius:8px !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 4px 0 #04060a, 0 10px 18px -12px rgba(0,0,0,.9) !important; transition:transform .1s, box-shadow .1s}
+.chips button[aria-pressed="true"]{background:linear-gradient(180deg, #9ff4ff, #00E5FF 55%, #00a9bd) !important; color:#07090D !important; border-color:#007f8e !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 4px 0 #005f6b, 0 10px 22px -12px rgba(0,229,255,.7) !important}
+.acoes button:hover,.acoes a:hover,.baixar:hover,.chips button:hover{transform:translateY(-2px)}
+.acoes button:active,.acoes a:active,.baixar:active,.chips button:active,.comprar:active{transform:translateY(3px) !important; box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 1px 0 #04060a !important}
+.comprar{border-radius:8px !important}
+
+/* ---------- 7) Pesagem e fita métrica em profundidade a laser ---------- */
+#pesagem .palco-rolo{perspective:1300px}
+#pesagem .palco-trilho{transform:rotateX(9deg); transform-origin:50% 100%;
+  background:
+    linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px) 0 0/100% 22px,
+    linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px) 0 0/22px 100%,
+    radial-gradient(50% 42% at 50% 72%, color-mix(in srgb, var(--cor-ativa) 14%, transparent), transparent 72%) !important;
+  filter:drop-shadow(0 30px 30px rgba(0,0,0,.65))}
+.instrumentos{display:grid}
+.inst{border-radius:12px; background:linear-gradient(180deg, #161d27, #0c1016); border:1px solid #2a3646;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 4px 0 #04060a, 0 14px 24px -16px rgba(0,0,0,.9)}
+.telemetria{perspective:1400px; border-top:none !important}
+.telemetria .tl{position:relative; transform-style:preserve-3d; border-radius:8px; margin:.35rem 0;
+  background:linear-gradient(90deg, rgba(0,229,255,.05), rgba(255,255,255,.015) 40%, transparent);
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 3px 0 rgba(0,0,0,.55), 0 10px 18px -14px rgba(0,0,0,.9);
+  transition:transform .2s var(--sai-rapido)}
+.telemetria .tl:not(.cab):hover{transform:translateZ(16px) translateY(-2px)}
+.telemetria .tl.cab{background:linear-gradient(180deg, #1b2431, #10151d); box-shadow:0 4px 0 #04060a}
+.telemetria .trilho{height:6px !important; border-radius:3px; background:#0b1016 !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.06)}
+.telemetria .trilho i{box-shadow:0 0 10px var(--c, var(--ciano)); background:linear-gradient(90deg, color-mix(in srgb, var(--c, var(--ciano)) 60%, #000), var(--c, var(--ciano))) !important}
+
+/* ---------- 8) Bilheteria, laudo e rodapé ---------- */
+.bilheteria{border-top:none !important; perspective:1400px}
+.ingresso{opacity:1 !important; margin:.55rem 0; border-radius:12px; border:1px solid #2a3646 !important; transform-style:preserve-3d;
+  background:linear-gradient(180deg, #161d27, #0b0f15);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 5px 0 #04060a, 0 20px 30px -20px rgba(0,0,0,.95)}
+.ingresso h3{transform:translateZ(20px); text-shadow:0 2px 0 #04060a}
+.ingresso .preco{transform:translateZ(26px); text-shadow:0 3px 0 #04060a}
+.ingresso .comprar{transform:translateZ(34px)}
+.laudo dl,.laudo dd,.laudo dt{position:relative}
+.laudo .fecho{padding:.8rem 1rem; border-radius:10px; background:rgba(255,255,255,.03); box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 3px 0 #04060a}
+
+/* ---------- 9) Celular: herói acima da dobra, sem rolagem lateral ---------- */
+@media (max-width:760px){
+  .topo{transform:none; padding:.5rem .7rem !important; gap:.35rem .8rem !important; margin-top:.4rem}
+  .topo .nav{justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:1rem; grid-column:1/-1}
+  .topo .nav::-webkit-scrollbar{display:none}
+  .topo .nav a{padding:.25rem 0; white-space:nowrap}
+  .topo .selo .caixa{display:none}
+  .topo .selo{justify-items:start}
+  .topo .selo .pesagem-hora{font-size:.68rem}
+  .ringue3d.heroi{margin-top:.6rem}
+  .ringue3d.heroi .r3d-palco{height:min(112vw, calc(100svh - 300px)); min-height:330px; transform:none}
+  .r3d-cab{gap:.3rem .6rem; margin-bottom:.45rem}
+  .r3d-cab p:not(.r3d-placar){display:none}
+  .r3d-cab .r3d-placar{font-size:.9rem}
+  .slip, #pesagem, .instrumentos, #fita, #replay, #bilheteria, .laudo{border-radius:12px; padding:.9rem .75rem !important}
+  .cena3d .luz{width:80vw}
+  .desafiante .vitrine{transform:translateZ(20px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fora-de-cena{--entra:0deg}
+  .slip, #pesagem, .instrumentos, #fita, #replay, #bilheteria, .laudo{transition:none}
+  .opcao:hover,.telemetria .tl:not(.cab):hover{transform:none}
+  .cena3d .luz{transform:none !important}
+}
+
+/* Ordem na página: placar (topo) e ringue 3D primeiro; nada vaza para os lados */
+.moldura > .topo{order:-2}
+.moldura > .ringue3d{order:-1}
+.moldura{overflow-x:clip}
