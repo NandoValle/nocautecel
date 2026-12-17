@@ -448,6 +448,7 @@
   }
 </style>
 <link rel="stylesheet" href="visual-v3.css">
+<link rel="stylesheet" href="arena3d.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#07090D">
 <link rel="icon" type="image/svg+xml" href="/icones/icone.svg">
@@ -546,6 +547,45 @@
 
     <!-- Os três desafiantes: cada card mostra a medida do critério em disputa. Montados no script. -->
     <ol class="desafiantes" id="desafiantes" aria-label="Os três aparelhos na disputa"></ol>
+  </section>
+
+  <!-- Ringue 3D: celulares em escala real (mm da ficha oficial), pancadaria por rounds e cinturão. Montado por arena3d.js. -->
+  <section class="ringue3d" id="ringue3d" aria-labelledby="t-ringue3d">
+    <div class="r3d-cab">
+      <h2 id="t-ringue3d">Ringue <span>3D</span></h2>
+      <p>Escala real · altura, largura e espessura da ficha oficial</p>
+    </div>
+    <div class="r3d-palco">
+      <canvas id="r3d-canvas" role="img" tabindex="0" aria-label="Ringue 3D com os celulares escolhidos em escala real entre si."></canvas>
+      <div class="r3d-hud" aria-hidden="true">
+        <div class="r3d-barras"></div>
+        <p class="r3d-grito"></p>
+        <p class="r3d-grito2"></p>
+        <p class="r3d-carimbo">Nocaute!</p>
+        <div class="r3d-flash"></div>
+      </div>
+      <p class="r3d-dica" aria-hidden="true">Arraste para girar 360°</p>
+      <p class="r3d-fallback" hidden></p>
+      <p class="r3d-2d">Modo 2D ligado: a <a href="#pesagem">pesagem em escala</a> logo abaixo mostra as mesmas medidas, sem 3D.</p>
+    </div>
+    <div class="r3d-ctrl" role="toolbar" aria-label="Controles do ringue 3D">
+      <button type="button" class="lutar" data-r3d="lutar">Lutar!</button>
+      <button type="button" data-r3d="frente" aria-pressed="true">Frente</button>
+      <button type="button" data-r3d="costas" aria-pressed="false">Costas</button>
+      <button type="button" data-r3d="perfil" aria-pressed="false">Espessura (escala)</button>
+      <button type="button" data-r3d="giro" aria-pressed="false">Girar 360°</button>
+      <button type="button" data-r3d="modo" aria-pressed="false">Ver em 2D</button>
+      <button type="button" data-r3d="som" aria-pressed="false">Som: OFF</button>
+    </div>
+    <ul class="r3d-rounds" aria-label="Reveja um round no ringue">
+      <li><button type="button" data-uso="economia"><b>Preço</b><small></small></button></li>
+      <li><button type="button" data-uso="leveza"><b>No bolso</b><small></small></button></li>
+      <li><button type="button" data-uso="foto"><b>Zoom</b><small></small></button></li>
+      <li><button type="button" data-uso="bateria"><b>Bateria</b><small></small></button></li>
+      <li><button type="button" data-uso="anos"><b>Durar anos</b><small></small></button></li>
+    </ul>
+    <p class="r3d-nota">A pancadaria é só diversão: cada golpe é dado por quem vence aquele critério nas fichas e na coleta de preço, e a barra de vida não é nota. Só altura, largura e espessura dos celulares 3D são reais; tela, câmera e cor do corpo são desenhos genéricos, sem foto ou logo de fabricante.</p>
+    <p class="sr" id="r3d-live" aria-live="polite"></p>
   </section>
 
   <h1 class="sr" id="titulo-h1">Comparador de celulares: escolha 2 ou 3 e veja quem leva o cinturão</h1>
@@ -1383,6 +1423,7 @@
     }
     round(r);
     guarda(r);
+    try { window.dispatchEvent(new CustomEvent("nocautecel:arena", {detail:{uso, campeao:r.campeao, semPreco:r.semPreco, chaves:CHAVES.slice()}})); } catch(e){}
   }
 
   const endereco = (uso, reqs) => location.pathname + "?p=" + CHAVES.join(",") + "&c=" + uso + (reqs.length ? "&req=" + reqs.join(",") : "");
@@ -1507,6 +1548,12 @@
   });
 
   // Link recebido (?c=criterio&r=1) reabre a mesma disputa.
+  // Ponte de leitura para o ringue 3D (arena3d.js): só expõe o que o comparador já calcula.
+  window.NOCAUTECEL = {
+    chaves: () => CHAVES.slice(), aparelhos, criterios, calcula, brl, rodada: () => rodada,
+    precoTxt: k => { const it = P.itens[k]; return it && it.preco != null ? brl(it.preco) + " · " + rotuloColeta(it) + (it.suspeito ? " · a conferir" : "") : "preço não coletado"; }
+  };
+
   function liga(){
     carimbo();
     afiliado();
@@ -1752,5 +1799,6 @@
 <script>
 if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
 </script>
+<script type="module" src="arena3d.js"></script>
 </body>
 </html>

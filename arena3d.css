@@ -1,0 +1,91 @@
+/* Nocautecel · Ringue 3D (A+B+C híbrido) e profundidade CSS 3D. Carrega depois de visual-v3.css. */
+.ringue3d{position:relative; width:100%; min-width:0; box-sizing:border-box; max-width:1180px; margin:2rem auto 1rem; padding:0 1rem}
+.r3d-cab{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.25rem 1rem; margin-bottom:.6rem}
+.r3d-cab h2{margin:0; font-family:var(--poster); font-weight:900; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:.04em; text-transform:uppercase; line-height:1}
+.r3d-cab h2 span{color:var(--ouro)}
+.r3d-cab p{margin:0; font-family:var(--dado); font-size:.78rem; letter-spacing:.08em; color:var(--giz-2); text-transform:uppercase}
+.r3d-palco{position:relative; height:clamp(380px,62vh,580px); border-radius:14px; overflow:hidden; isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 10%, #141b26 0, #07090D 70%);
+  border:1px solid var(--corda-forte);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(217,184,114,.08), 0 30px 70px -50px rgba(0,229,255,.35)}
+.r3d-palco canvas{position:absolute; inset:0; display:block; width:100%; height:100%; touch-action:pan-y; cursor:grab; outline:none}
+.r3d-palco canvas.pega{cursor:grabbing}
+.r3d-palco canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--ciano)}
+.r3d-hud{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.r3d-barras{position:absolute; top:.6rem; left:.6rem; right:.6rem; display:flex; gap:.6rem 1rem; flex-wrap:wrap}
+.r3d-barra{--c:var(--giz); flex:1 1 9rem; min-width:0; display:flex; flex-direction:column; gap:.2rem}
+.r3d-barra b{font-family:var(--poster); font-weight:800; font-size:.95rem; letter-spacing:.06em; text-transform:uppercase; color:var(--c); text-shadow:0 1px 0 #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.r3d-barra .r3d-vida{position:relative; display:block; height:12px; background:#151b24; border:1px solid rgba(231,237,244,.35); transform:skewX(-16deg); overflow:hidden; box-shadow:0 2px 0 rgba(0,0,0,.6)}
+.r3d-barra i,.r3d-barra u{position:absolute; top:0; bottom:0; left:0; width:100%}
+.r3d-barra u{background:#E0263F; transition:width .9s .25s ease-out}
+.r3d-barra i{background:linear-gradient(180deg, #fff 0, var(--c) 45%, color-mix(in srgb, var(--c) 60%, #000) 100%); transition:width .18s ease-out}
+.r3d-barra.dir{align-items:flex-end; text-align:right}
+.r3d-barra.dir i,.r3d-barra.dir u{left:auto; right:0}
+.r3d-barra.ko b::after{content:" · KO"; color:#E0263F}
+.r3d-grito,.r3d-grito2{position:absolute; left:50%; top:30%; transform:translate(-50%,-50%); margin:0; font-family:var(--poster); font-weight:900; font-size:clamp(1.5rem,5.2vw,3.3rem); letter-spacing:.05em; line-height:1; color:#fff; white-space:nowrap; text-transform:uppercase; opacity:0;
+  text-shadow:0 3px 0 #000, 0 0 22px rgba(217,184,114,.7), 0 0 2px #000}
+.r3d-grito2{top:44%; font-size:clamp(1.2rem,4vw,2.4rem); color:#F3DC97}
+.r3d-grito.vai,.r3d-grito2.vai{animation:r3dGrito 1.25s var(--sai-longo) both}
+@keyframes r3dGrito{0%{opacity:0; transform:translate(-50%,-50%) scale(1.9)} 14%{opacity:1; transform:translate(-50%,-50%) scale(1)} 78%{opacity:1; transform:translate(-50%,-50%) scale(1.02)} 100%{opacity:0; transform:translate(-50%,-62%) scale(.96)}}
+.r3d-carimbo{position:absolute; left:50%; top:58%; margin:0; padding:.15em .45em; font-family:var(--poster); font-weight:900; font-size:clamp(2.2rem,8vw,5rem); letter-spacing:.04em; line-height:1; color:#FFE9A8; text-transform:uppercase;
+  border:.08em solid #E0263F; border-radius:.12em; background:rgba(120,8,20,.55); transform:translate(-50%,-50%) rotate(-8deg); opacity:0; text-shadow:0 3px 0 #000; box-shadow:0 0 40px rgba(224,38,63,.45)}
+.r3d-carimbo.vai{animation:r3dCarimbo 3.2s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes r3dCarimbo{0%{opacity:0; transform:translate(-50%,-50%) rotate(-8deg) scale(3)} 12%{opacity:1; transform:translate(-50%,-50%) rotate(-8deg) scale(1)} 80%{opacity:1} 100%{opacity:0; transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.r3d-pop{--c:var(--ouro); position:absolute; left:0; top:0; padding:.2rem .5rem; font-family:var(--dado); font-weight:700; font-size:clamp(.7rem,1.8vw,.9rem); color:#fff; white-space:nowrap;
+  background:rgba(7,9,13,.82); border:1px solid var(--c); border-radius:3px; box-shadow:0 0 14px color-mix(in srgb, var(--c) 45%, transparent); will-change:transform,opacity}
+.r3d-flash{position:absolute; inset:0; opacity:0; background:radial-gradient(circle at var(--fx,50%) var(--fy,50%), rgba(255,214,150,.75), rgba(255,140,40,.18) 22%, transparent 48%)}
+.r3d-flash.vai{animation:r3dFlash .26s ease-out}
+@keyframes r3dFlash{0%{opacity:1} 100%{opacity:0}}
+.r3d-fallback{position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:1.5rem; text-align:center; color:var(--giz-2); background:rgba(7,9,13,.88)}
+.r3d-fallback[hidden]{display:none}
+.r3d-dica{position:absolute; right:.7rem; bottom:.6rem; margin:0; font-family:var(--dado); font-size:.7rem; color:var(--fumaca); pointer-events:none}
+.r3d-ctrl{display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0 0}
+.r3d-ctrl button,.r3d-rounds button{min-height:44px; padding:.5rem .9rem; font:inherit; font-family:var(--dado); font-size:.82rem; letter-spacing:.04em; color:var(--giz); cursor:pointer;
+  background:linear-gradient(180deg, #19212c, #0f141b); border:1px solid var(--corda-forte); border-radius:6px; box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 3px 0 #05070a, 0 8px 18px -10px rgba(0,0,0,.9)}
+.r3d-ctrl button:active,.r3d-rounds button:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 1px 0 #05070a}
+.r3d-ctrl button[aria-pressed="true"]{color:#fff; border-color:var(--ciano); box-shadow:inset 0 0 0 1px var(--ciano), 0 3px 0 #05070a}
+.r3d-ctrl .lutar{font-family:var(--poster); font-weight:900; font-size:1.15rem; letter-spacing:.08em; text-transform:uppercase; color:#1c1404; padding:.45rem 1.3rem;
+  background:linear-gradient(180deg, #F6E3A6 0, #D9B872 45%, #A98B4C 100%); border-color:#6E5A33; box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 3px 0 #4a3b1d, 0 10px 24px -10px rgba(217,184,114,.65)}
+.r3d-ctrl button:disabled{opacity:.5; cursor:not-allowed}
+.r3d-rounds{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 0; padding:0; list-style:none}
+.r3d-rounds button{display:flex; flex-direction:column; align-items:flex-start; gap:.1rem; text-align:left}
+.r3d-rounds button b{font-family:var(--poster); font-weight:800; font-size:.98rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ouro)}
+.r3d-rounds button small{font-size:.72rem; color:var(--giz-2)}
+.r3d-nota{margin:.6rem 0 0; font-size:.8rem; line-height:1.45; color:var(--fumaca); max-width:70ch}
+.ringue3d.modo-2d .r3d-palco{height:auto; min-height:0; border-style:dashed}
+.ringue3d.modo-2d .r3d-palco canvas,.ringue3d.modo-2d .r3d-hud,.ringue3d.modo-2d .r3d-dica,.ringue3d.modo-2d .r3d-rounds{display:none}
+.ringue3d.modo-2d .r3d-ctrl button:not([data-r3d="modo"]):not([data-r3d="som"]){display:none}
+.r3d-2d{display:none; margin:0; padding:1rem; color:var(--giz-2)}
+.ringue3d.modo-2d .r3d-2d{display:block}
+@media (max-width:760px){
+  .ringue3d{padding:0 .75rem}
+  .r3d-palco{height:min(118vw,500px); border-radius:10px}
+  .r3d-barras{gap:.35rem .6rem}
+  .r3d-barra{flex-basis:7rem}
+  .r3d-barra b{font-size:.8rem}
+  .r3d-barra .r3d-vida{height:9px}
+  .r3d-ctrl button{padding:.45rem .7rem; font-size:.78rem}
+  .r3d-rounds{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
+  .r3d-rounds li{flex:0 0 auto}
+}
+
+/* C) Profundidade CSS 3D: relevo, brilho metálico e inclinação pelo ponteiro (arena3d.js liga só com mouse) */
+.desafiante,.ingresso,.inst,.chips button,.r3d-ctrl button,.r3d-rounds button,.bilhete .comprar,.bilhete .faixa{
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transform-style:preserve-3d; will-change:auto}
+.t3d-on{transition:transform .08s linear, box-shadow .2s, border-color .2s !important}
+.desafiante{box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 18px 34px -22px rgba(0,0,0,.95), 0 2px 0 rgba(0,0,0,.45);
+  background-image:linear-gradient(115deg, transparent 0 calc(var(--mx,30%) - 18%), rgba(255,255,255,.045) var(--mx,30%), transparent calc(var(--mx,30%) + 18%))}
+.desafiante.lider{box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 24px 50px -30px var(--c), 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent)}
+.bilhete .faixa{padding:.35rem .7rem; border-radius:3px; color:#241C0E;
+  background:linear-gradient(180deg, var(--metal-1) 0, var(--metal-2) 50%, var(--metal-3) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 -1px 0 rgba(0,0,0,.35) inset, 0 3px 0 var(--metal-borda), 0 10px 22px -12px rgba(217,184,114,.6)}
+.bilhete .faixa .estado{color:#241C0E}
+.bilhete[data-estado="nocaute"] .faixa{color:#241C0E}
+.bilhete .comprar,.ingresso .comprar{box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 4px 0 #008ea0, 0 14px 26px -12px rgba(0,229,255,.55); font-weight:700}
+.bilhete .comprar:active,.ingresso .comprar:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 1px 0 #008ea0}
+.chips button[aria-pressed="true"]{box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 3px 0 #008ea0, 0 8px 18px -10px rgba(0,229,255,.6)}
+@media (prefers-reduced-motion:reduce){
+  .desafiante,.ingresso,.inst,.chips button,.r3d-ctrl button,.r3d-rounds button,.bilhete .comprar,.bilhete .faixa{transform:none}
+  .r3d-grito.vai,.r3d-grito2.vai{opacity:1}
+  .r3d-carimbo.vai{opacity:1}
+}
