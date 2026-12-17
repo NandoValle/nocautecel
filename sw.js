@@ -4,7 +4,7 @@ const CACHE_FIXO = VERSAO + "-fixo";   // fontes, imagens, CSS, JS, ícones
 const CACHE_REDE = VERSAO + "-rede";   // HTML e JSON (network-first)
 const NUCLEO_FIXO = [
   "/fontes.css", "/visual-v3.css", "/institucional.css",
-  "/catalogo.js", "/arena.js", "/arena3d.js", "/arena3d.css", "/ga4.js",
+  "/catalogo.js", "/arena.js", "/arena3d.js", "/arena3d.css", "/ga4.js", "/webmcp.js",
   "/fontes/big-shoulders-display-latin.woff2", "/fontes/archivo-latin.woff2", "/fontes/chivo-mono-latin.woff2",
   "/fundos/tech-hex.svg", "/icones.svg", "/fotos/edge.webp",
   "/icones/icone.svg", "/icones/icone-maskable.svg",
