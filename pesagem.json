@@ -7,25 +7,37 @@
   "observacao": "Coleta manual. Enquanto proxima for null, a pagina diz que nao ha hora marcada em vez de inventar relogio. ASIN de pura e ultra conferidos em 12/09/2026 07h00, com os mesmos precos da coleta de 11/09 -- por isso coletado_em nao mudou. Em 12/09/2026 à noite entraram 13 aparelhos com preço lido na busca da Amazon (campo coleta por item). Ainda em 12/09/2026 à noite entraram mais 74 aparelhos (iPhone, Samsung, Motorola, Huawei) com preço da busca por marca, todas as páginas; Galaxy A35 5G, S20 FE, A04, Moto g22 e g52 ficaram de fora por falta de ficha oficial lida. Em 16/12/2026 entraram 17 aparelhos (SDN-8) com o preço exibido na Amazon entre 05h22 e 05h25 (horário de Brasília), campo coleta por item; o Redmi Note 14 estava indisponível e ficou sem preço.",
   "itens": {
     "edge": {
-      "preco": 3799.05,
+      "preco": 4206.6,
       "asin": "B0F8PHM63K",
       "tipo": "produto",
       "gb": 512,
-      "condicao": "novo, vendedor Magalu. na Amazon; conferir reputacao"
+      "condicao": "novo, 512 GB, vendido por Loja Mastercell na Amazon; R$ 4.206,60 à vista no Pix ou NuPay, ou R$ 4.428,00 em até 12x",
+      "coleta": "01/01/2027 17h46",
+      "coleta_iso": "2027-01-01T17:46:20-03:00",
+      "preco_origem": "Amazon",
+      "fonte_coleta": "https://www.amazon.com.br/dp/B0F8PHM63K"
     },
     "pura": {
-      "preco": 3999.0,
+      "preco": 4299.0,
       "asin": "B0FDKNBCQ8",
       "tipo": "produto",
       "gb": 512,
-      "condicao": "novo, cor PRETA; enviado pela Amazon, vendido por Imagem Hitech FULL; devolucao em 7 dias. A versao vermelha da foto e outro ASIN (B0FDKT1QLW) e custava R$ 4.399,00"
+      "condicao": "novo, 512 GB, cor preta, vendido por Imagem Hitech FULL na Amazon; em até 12x sem juros (total R$ 4.299,00)",
+      "coleta": "01/01/2027 17h47",
+      "coleta_iso": "2027-01-01T17:47:05-03:00",
+      "preco_origem": "Amazon",
+      "fonte_coleta": "https://www.amazon.com.br/dp/B0FDKNBCQ8"
     },
     "ultra": {
-      "preco": 6749.1,
+      "preco": 8549.05,
       "asin": "B0GKQK9ZVT",
       "tipo": "produto",
       "gb": 256,
-      "condicao": "novo, cor branca, vendido e enviado por Amazon.com.br; a versao preta (B0GKQTTCMM) estava a R$ 7.990,00"
+      "condicao": "novo, 256 GB, cor branca, vendido e enviado por Clickeira na Amazon; R$ 8.549,05 à vista no Pix ou NuPay, ou R$ 8.999,00 em até 12x",
+      "coleta": "01/01/2027 17h47",
+      "coleta_iso": "2027-01-01T17:47:23-03:00",
+      "preco_origem": "Amazon",
+      "fonte_coleta": "https://www.amazon.com.br/dp/B0GKQK9ZVT"
     },
     "matext": {
       "preco": 19996.6,
@@ -906,5 +918,7 @@
         "preco": 10092.9
       }
     }
-  }
+  },
+  "revisao_em_2027": "2027-01-01T17:47:23-03:00",
+  "revisao_2027": "Em 01/01/2027, entre 17h46 e 17h47 (horário de Brasília), foram lidas as páginas de produto da Amazon.com.br de Galaxy S25 Edge 512 GB, Huawei Pura 80 Pro 512 GB e Galaxy S26 Ultra 256 GB, sem bloqueio. Os demais aparelhos não foram conferidos nessa data: o site esconde esses preços antigos e mostra “Consulte na loja”."
 }
