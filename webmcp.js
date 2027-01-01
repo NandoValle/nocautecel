@@ -54,6 +54,16 @@
   }
   function abortado(signal) { return !!(signal && signal.aborted); }
 
+  // Preço só é informado se foi conferido nos últimos 7 dias (mesma regra da página).
+  function precoRecente(it) {
+    if (!it || it.preco == null) return false;
+    var iso = it.coleta_iso;
+    if (!iso && it.coleta) { var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(it.coleta); if (m) iso = m[3] + "-" + m[2] + "-" + m[1] + "T12:00:00-03:00"; }
+    if (!iso && dados.pesagem) iso = dados.pesagem.coletado_em;
+    var t = Date.parse(iso);
+    return isFinite(t) && t <= Date.now() && Date.now() - t <= 7 * 86400000;
+  }
+
   function ficha(k) {
     var a = catalogo()[k] || {};
     var it = dados.pesagem && dados.pesagem.itens ? dados.pesagem.itens[k] : null;
@@ -68,8 +78,9 @@
       zoom_optico: a.zoom == null ? null : a.zoom, zoom_texto: a.zoomTxt || null,
       cinco_g: a.g5 == null ? null : a.g5,
       seguranca_ate: a.seg || null,
-      preco_registrado_brl: it && it.preco != null ? it.preco : null,
-      preco_coleta: it ? (it.coleta || (dados.pesagem && dados.pesagem.coletado_em) || null) : null,
+      preco_registrado_brl: precoRecente(it) ? it.preco : null,
+      preco_coleta: precoRecente(it) ? (it.coleta || (dados.pesagem && dados.pesagem.coletado_em) || null) : null,
+      preco_obs: precoRecente(it) ? null : "Preço não conferido nos últimos 7 dias: consulte na loja.",
       preco_a_conferir: !!(it && it.suspeito),
       link_amazon_afiliado: curto,
       fonte_ficha: a.fonte ? a.fonte.url : null

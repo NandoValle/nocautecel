@@ -170,3 +170,38 @@ h2{text-shadow:0 2px 0 #05070a, 0 0 22px rgba(0,229,255,.18)}
 .moldura > .topo{order:-2}
 .moldura > .ringue3d{order:-1}
 .moldura{overflow-x:clip}
+
+/* ---------- Crítica de design 01/01/2027 ---------- */
+.abertura-titulo{order:-1; margin:.9rem 0 .2rem; text-align:center}
+.moldura > .ringue3d{order:0}
+.abertura-titulo h1{margin:0 0 .6rem; font-family:var(--poster); font-weight:800; text-transform:uppercase; line-height:.98; font-size:clamp(1.7rem,4.2vw,3rem); color:var(--giz)}
+.atalhos-abertura{display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin:0}
+.atalho{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.55rem 1.1rem; border-radius:8px; border:1px solid #33414f; text-decoration:none; font-weight:700; color:var(--giz); background:linear-gradient(180deg, #1a222d, #0e131a); box-shadow:0 3px 0 #05070a}
+.atalho-principal{color:#07090D; border-color:#007f8e; background:linear-gradient(180deg, #9ff4ff, #00E5FF 55%, #00a9bd)}
+.moldura > #conteudo > .video-fim, .moldura > .video-fim{order:20}
+.video-fim{margin:1.4rem 0 0; border:1px solid #2a3646; border-radius:12px; padding:.4rem .9rem; background:linear-gradient(180deg, #121821, #0a0e14)}
+.video-fim > summary, .faq-recolhida > summary{cursor:pointer; min-height:44px; display:flex; align-items:center; gap:.4rem; font-family:var(--poster); font-weight:800; text-transform:uppercase; letter-spacing:.04em; font-size:1.2rem}
+.video-fim > summary small{font-family:var(--dado); font-weight:400; text-transform:none; letter-spacing:0; font-size:.8rem; color:var(--giz-2)}
+.faq-recolhida{margin:.6rem 0 1rem}
+.desafiante .comprar-desafiante{display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:.7rem; width:100%}
+.desafiante .comissao{margin:.3rem 0 0; font-size:.8rem}
+.aviso-afiliado-lista{margin:.3rem 0 .4rem; font-size:.85rem; color:var(--giz-2)}
+.ingresso .preco-consultar{font-size:1.5rem}
+.opcao:has(input:disabled:not(:checked)){opacity:1; cursor:not-allowed}
+.opcao:has(input:disabled:not(:checked)) .txt{color:var(--giz-2)}
+/* Bilheteria no desktop: sem deslocamentos em Z que empurravam nomes e botões para fora do cartão */
+@media (min-width:761px){
+  .bilheteria{perspective:none; padding:0 .4rem}
+  .ingresso h3, .ingresso .preco, .ingresso .comprar{transform:none}
+  .ingresso{overflow:visible}
+  .ingresso .comprar{justify-self:end; max-width:100%}
+}
+/* Menu: alvos de 44 px; no celular, duas linhas com todos os itens visíveis */
+.topo .nav a{display:inline-flex; align-items:center; min-height:44px}
+@media (max-width:760px){
+  .topo .nav{flex-wrap:wrap; overflow-x:visible; mask-image:none; -webkit-mask-image:none; gap:.1rem .9rem}
+  .topo .nav a{padding:.35rem 0; min-height:44px}
+  .abertura-titulo{margin:.6rem 0 .1rem}
+  .abertura-titulo h1{font-size:1.65rem}
+}
+.moldura p a.atalho{color:var(--giz)} .moldura p a.atalho-principal{color:#07090D}

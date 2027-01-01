@@ -94,6 +94,8 @@ function ringue(sec){
   let arrasto = null;
   let faiscas, ondas = [], luzImpacto, luzOuro, luzAura, cinto, regua, estrelas = [], pops = [];
   let cordas = [];
+  const postes = [];
+  function mostraRingue(v){ const vis = v !== "perfil"; postes.forEach(p => p.visible = vis); cordas.forEach(c => c.g.visible = vis); if (regua) regua.visible = vis; }
 
   /* ---- som sintetizado (Web Audio), desligado por padrão ---- */
   const som = {ligado:false, ctx:null,
@@ -287,9 +289,9 @@ function ringue(sec){
     const P = ROPE + 12, metal = new T.MeshStandardMaterial({color:0xb9c3cf, metalness:1, roughness:.25});
     const quinas = [[-P, P, "#8CD8FF"], [P, P, "#FF6B86"], [P, -P, "#C4A8FF"], [-P, -P, "#E7EDF4"]];
     quinas.forEach(([x, z, c]) => {
-      const poste = new T.Mesh(new T.CylinderGeometry(8, 9, 190, 16), metal); poste.position.set(x, 95, z); scene.add(poste);
+      const poste = new T.Mesh(new T.CylinderGeometry(8, 9, 190, 16), metal); poste.position.set(x, 95, z); scene.add(poste); postes.push(poste);
       const pad = new T.Mesh(new T.BoxGeometry(24, 150, 24), new T.MeshStandardMaterial({color:c, roughness:.5, emissive:c, emissiveIntensity:.18}));
-      pad.position.set(x * .985, 100, z * .985); scene.add(pad);
+      pad.position.set(x * .985, 100, z * .985); scene.add(pad); postes.push(pad);
     });
     const cor = [0xE0263F, 0xD9B872, 0xE0263F];
     [[0, P], [P, 0], [0, -P], [-P, 0]].forEach(([x, z], lado) => {
@@ -479,7 +481,9 @@ function ringue(sec){
     const retrato = (palco.clientWidth || 800) < (palco.clientHeight || 450) * 1.05;   // celular em pé: lutadores mais juntos
     const bases = n === 2 ? (retrato ? [[-88, 40], [88, 40]] : [[-120, 40], [120, 40]])
       : (retrato ? [[-98, 70], [98, 70], [0, -85]] : [[-150, 75], [150, 75], [0, -110]]);
-    const cantos = [[-P + 55, P - 55], [P - 55, P - 55], [P - 55, -P + 55]];
+    // Celular em pé: cantos mais perto do centro, para os lutadores caberem no quadro durante o "Lutar!".
+    const cx0 = retrato ? 175 : P - 55, cz0 = retrato ? 150 : P - 55;
+    const cantos = [[-cx0, cz0], [cx0, cz0], [cx0, -cz0]];
     lutadores.forEach((f, i) => {
       f.base.set(bases[i][0], 0, bases[i][1]);
       f.canto.set(cantos[i][0] - bases[i][0], 0, cantos[i][1] - bases[i][1]);
@@ -566,9 +570,13 @@ function ringue(sec){
     if (!camera) return;
     const w = palco.clientWidth || 800, h = palco.clientHeight || 450, asp = w / h;
     const vt = Math.tan(T.MathUtils.degToRad(camera.fov / 2)), ht = vt * asp;
-    const meia = Math.max(...lutadores.map(f => Math.abs(f.base.x) + f.larg * .6), 120) + (asp < 1 ? 70 : 70);
+    // Enquadra também os cantos, de onde os lutadores saem no "Lutar!", e a linha da vista de espessura.
+    const alcance = f => vista === "perfil"
+      ? Math.abs(f.base.x + f.linha.x) + f.larg * .75
+      : Math.max(Math.abs(f.base.x), Math.abs(f.base.x + f.canto.x)) + f.larg * .75;
+    const meia = Math.max(...lutadores.map(alcance), 120) + 70;
     const base = Math.max(meia / ht, 230 / vt);
-    const r = vista === "frente" || vista === "costas" ? base : vista === "perfil" ? base * .82 : base;
+    const r = vista === "frente" || vista === "costas" ? base : vista === "perfil" ? base * (asp < 1 ? .9 : .82) : base;
     cam.alvo.r = Math.min(1700, Math.max(430, r));
   }
   function redimensiona(){
@@ -579,6 +587,7 @@ function ringue(sec){
   }
   function poeVista(v){
     vista = v;
+    mostraRingue(v);   // vista de espessura: sem postes nem cordas na frente
     ["frente", "costas", "perfil"].forEach(n => marca(n, n === v));
     if (!lutadores.length) return;
     if (v === "frente"){ cam.alvo.theta = 0; cam.alvo.phi = 1.18; }

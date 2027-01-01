@@ -27,14 +27,14 @@ function montaCatalogo(aoMudar){
   const lista = document.getElementById("catalogo");
   if (!lista) return;
   lista.textContent = "";
-  const chaves = Object.keys(aparelhos).filter(k => P.itens[k]).sort((a, b) => P.itens[b].preco - P.itens[a].preco);
+  const chaves = Object.keys(aparelhos).filter(k => P.itens[k]).sort((a, b) => aparelhos[a].nome.localeCompare(aparelhos[b].nome, "pt-BR"));
   chaves.forEach(k => {
     const a = aparelhos[k], it = P.itens[k], li = document.createElement("li");
     const f = fotoDe(k);
     li.innerHTML = '<label class="opcao"><input type="checkbox" value="' + k + '">' +
       (f ? '<img class="mini-foto" src="' + f + '" alt="' + htmlEsc(a.foto && a.foto.alt ? a.foto.alt : a.nome) + '" loading="lazy" decoding="async" width="60" height="80">' : '<span class="mini-foto">' + silhueta(k) + '</span>') +
-      '<span class="txt">' + htmlEsc(a.nome) + '<small>' + brl(it.preco) + ' registrado' + (capTxt(it) ? ' · ' + capTxt(it) : '') +
-      (it.suspeito ? ' · <em>preço a conferir</em>' : '') + (a.foto?.tipo === 'ia' ? ' · ilustração IA' : '') + '</small></span></label>';
+      '<span class="txt">' + htmlEsc(a.nome) + '<small>' + (precoVisivel(k) ? brl(it.preco) + ' · ' + htmlEsc(rotuloColeta(it)) : 'consulte o preço na loja') + (capTxt(it) ? ' · ' + capTxt(it) : '') +
+      (it.suspeito && precoVisivel(k) ? ' · <em>preço a conferir</em>' : '') + (a.foto?.tipo === 'ia' ? ' · ilustração IA' : '') + '</small></span></label>';
     li.dataset.marca = a.marca;
     li.dataset.busca = tiraAcento(a.nome + " " + a.curto + " " + a.marca);
     lista.appendChild(li);
@@ -90,7 +90,14 @@ function aplicaFiltro(){
     if (passa) vistos++;
   });
   box.querySelector(".conta").textContent = vistos + (vistos === 1 ? " aparelho na lista" : " aparelhos na lista") +
-    (filtroMarca || termos.length ? " · os já escolhidos continuam visíveis" : " · do mais caro ao mais barato");
+    (filtroMarca || termos.length ? " · os já escolhidos continuam visíveis" : " · em ordem alfabética");
+  const novos = lista.querySelectorAll("li:not([hidden])");
+  let achados = 0;
+  novos.forEach(li => { if (!li.querySelector("input").checked) achados++; });
+  if ((filtroMarca || termos.length) && achados === 0){
+    const busca = (document.querySelector("#catalogo-filtro input") || {}).value || "";
+    box.querySelector(".conta").textContent = "Nenhum celular encontrado" + (busca.trim() ? " para ‘" + busca.trim() + "’" : " nesse filtro") + " · os já escolhidos continuam visíveis";
+  }
 }
 
 function marcaCatalogo(){
@@ -103,6 +110,13 @@ function marcaCatalogo(){
     i.closest(".opcao").className = "opcao" + (pos >= 0 ? " s" + pos : "");
   });
   aplicaFiltro();
+  const avisoLim = document.getElementById("escolha-aviso");
+  if (avisoLim && CHAVES.length >= 3){
+    avisoLim.textContent = "Limite de 3 celulares: desmarque um para trocar.";
+    avisoLim.hidden = false;
+  } else if (avisoLim && avisoLim.textContent.indexOf("Limite de 3") === 0){
+    avisoLim.hidden = true;
+  }
   const resumo = document.getElementById("escolha-resumo");
   if (resumo) resumo.textContent = CHAVES.map(k => aparelhos[k].curto).join(" × ") + (CHAVES.length < 3 ? " · cabe mais 1" : "");
 }
@@ -205,7 +219,7 @@ function desenhaFita(){
       CHAVES.map((k, i) => { const r = f(k); return '<div class="v s' + i + (r[1] || '') + '" role="cell"><span class="val">' + htmlEsc(r[0]) + '</span></div>'; }).join("") + '</div>';
   };
 
-  txt("Preço registrado", "histórico · consulte na loja", k => [brl(P.itens[k].preco) + " · " + carimboOferta(P.itens[k])]);
+  txt("Preço", "só preço conferido nos últimos 7 dias", k => precoVisivel(k) ? [brl(P.itens[k].preco) + " · " + carimboOferta(P.itens[k])] : ["Consulte na loja"]);
   num("Espessura", "menos é melhor · dobráveis dobrados", k => aparelhos[k].esp, k => fmt(aparelhos[k].esp) + " mm", true, d => fmt(Math.round(d * 100) / 100) + " mm");
   num("Peso", "menos é melhor", k => aparelhos[k].peso, k => aparelhos[k].peso + " g", true, d => d + " g");
   txt("Altura × largura", "dobráveis dobrados", k => [fmt(aparelhos[k].alt) + " × " + fmt(aparelhos[k].larg) + " mm"]);
@@ -246,8 +260,8 @@ function desenhaBilheteria(){
     const a = aparelhos[k], it = P.itens[k];
     const cap = capTxt(it) || "capacidade não conferida";
     return '<article class="ingresso s' + i + '"><h3>' + htmlEsc(a.nome) + '</h3><p class="obs">' + cap + (condicaoPublica(it) ? ' · ' + htmlEsc(condicaoPublica(it)) : '') +
-      (it.suspeito ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
-      '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(carimboOferta(it)) + (coletaVelha(isoColeta(it)) ? ' · mais de 7 dias' : '') + '</small></div>' +
+      (it.suspeito && precoVisivel(k) ? '<span class="suspeito">⚠ ' + htmlEsc(avisoSuspeito(it)) + '</span>' : '') + '</p>' +
+      (precoVisivel(k) ? '<div class="preco">' + brl(it.preco) + '<small>' + htmlEsc(carimboOferta(it)) + '</small></div>' : '<div class="preco preco-consultar">Consulte na loja<small>preço não conferido nos últimos 7 dias</small></div>') +
       (destino(k).semLink ? '<p class="obs">' + SEM_LINK_TXT + '</p>' : '<a class="comprar" href="' + destino(k).href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(destino(k).nome) + '</a>') +
       lojasExtras(k).map(l => '<a class="loja-extra" href="' + l.href + '" target="_blank" rel="noopener sponsored nofollow">Ver na ' + htmlEsc(l.nome) + '</a>').join("") +
       '</article>';
@@ -274,7 +288,7 @@ function textoPesagem(){
     "Método: fichas oficiais comparadas, sem medição em bancada. Não somos laboratório acreditado.", ""];
   const lin = (rot, f) => L.push(col(rot, 22) + CHAVES.map(k => col(f(k), 26)).join(""));
   lin("", k => aparelhos[k].curto);
-  lin("Preço registrado", k => brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k]));
+  lin("Preço", k => precoVisivel(k) ? brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k]) : "consulte na loja");
   lin("Coleta", k => rotuloColeta(P.itens[k]));
   lin("A x L x E (mm)", k => fmt(aparelhos[k].alt) + "x" + fmt(aparelhos[k].larg) + "x" + fmt(aparelhos[k].esp));
   lin("Peso", k => pesoTxt(aparelhos[k]));
@@ -355,7 +369,7 @@ function pdfPesagem(){
   secao("Pesagem");
   const n = CHAVES.length, ROT = 104, COL = (LARG - ROT) / n, PAD = 5, TAM = 9, ALT = 12.2;
   const linhasTab = [
-    ["Preço registrado", k => brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k])],
+    ["Preço", k => precoVisivel(k) ? brl(P.itens[k].preco) + " · " + fontePreco(P.itens[k]) : "consulte na loja"],
     ["Coleta", k => rotuloColeta(P.itens[k])],
     ["A x L x E (mm)", k => fmt(aparelhos[k].alt) + "x" + fmt(aparelhos[k].larg) + "x" + fmt(aparelhos[k].esp)],
     ["Peso", k => pesoTxt(aparelhos[k])],

@@ -22,3 +22,9 @@ p,li{color:var(--giz-2)}
 .contato:hover,.contato:focus-visible{filter:brightness(1.08)}
 :focus-visible{outline:2px solid var(--ciano); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+/* Crítica 01/01/2027: alvos de toque de 44 px e volta para a comparação */
+.marca{min-height:44px}
+.rodape a{min-width:44px; justify-content:center}
+main a{display:inline-block; padding:.2rem 0}
+.voltar{margin:2rem 0 0}
+.voltar a{display:inline-flex; align-items:center; min-height:44px; font-weight:600}
