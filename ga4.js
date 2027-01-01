@@ -63,17 +63,23 @@
     return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
   }
 
+  /* #s-quem troca o nome por um estado quando ninguém leva o critério.
+     O aparelho continua em #r-quem. Estado não é nome: omite. */
+  var ESTADO = { "Sem cinturão": 1, "Empate por preço": 1, "Sem comparação de preço atual": 1 };
+
+  function nomeDe(el) {
+    var t = el ? texto(el) : "";
+    return t && !ESTADO[t] ? t : "";
+  }
+
   function aparelhoDe(a) {
     var art = a.closest("article");
     var h3 = art && art.querySelector("h3");
-    if (h3 && texto(h3)) return texto(h3);
-    if (a.closest("#resumo")) {
-      var rq = document.getElementById("r-quem");
-      if (rq && texto(rq)) return texto(rq);
-    }
+    var doCard = nomeDe(h3);
+    if (doCard) return doCard;
+    if (a.closest("#resumo")) return nomeDe(document.getElementById("r-quem"));
     if (a.id === "s-comprar" || a.closest("#bilhete") || a.closest("#s-lojas")) {
-      var sq = document.getElementById("s-quem");
-      if (sq && texto(sq)) return texto(sq);
+      return nomeDe(document.getElementById("s-quem")) || nomeDe(document.getElementById("r-quem"));
     }
     return "";
   }
